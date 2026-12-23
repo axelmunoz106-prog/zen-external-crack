@@ -1,0 +1,20 @@
+name: Analyze IPA
+
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - 'ipa/**'
+      - 'tools/**'
+      - '.github/workflows/**'
+
+jobs:
+  analyze:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - name: Analyze
+        run: python3 tools/analyze.py
