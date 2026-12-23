@@ -37,6 +37,12 @@ with zipfile.ZipFile(DST, "w", zipfile.ZIP_DEFLATED) as z:
         for f in sorted(files):
             p = os.path.join(root, f)
             arc = os.path.relpath(p, WORK)
-            z.write(p, arc)
+            zi = zipfile.ZipInfo(arc, date_time=(2026, 12, 23, 8, 0, 0))
+            zi.compress_type = zipfile.ZIP_DEFLATED
+            zi.create_system = 3
+            mode = os.stat(p).st_mode & 0o777
+            zi.external_attr = (0o100000 | mode) << 16
+            with open(p, "rb") as fh:
+                z.writestr(zi, fh.read())
 rel = os.path.relpath(DST)
 print("wrote", DST, os.path.getsize(DST), "bytes")
