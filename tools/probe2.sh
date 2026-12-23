@@ -19,6 +19,16 @@ curl -sS -m 20 "$BASE/config?device=TEST123&t=$(date +%s)" | head -c 1200; echo
 echo "=== config with X-Bin-Hash/UA ==="
 curl -sS -m 20 -A "ZENInjectorApp/3.0" -H "X-Bin-Hash: " -H "X-Auth-Key: FREEFIRE" "$BASE/config?device=TEST123&t=$(date +%s)" | head -c 1500; echo
 
+echo "=== slot-file header tests ==="
+for u in "slot-file/1/1" "slot-file/1/2" "slot-file/2/1" "slot-cover/1/1" "slot-cover/3/1" "auto-replace/1/1?game=ffth" "restore/1"; do
+  echo "-- $u plain:"
+  curl -sS -m 15 -w '\n[%{http_code} %{size_download}]\n' "$BASE/$u" | head -c 300; echo
+  echo "-- $u signed-headers:"
+  curl -sS -m 15 -H "X-Auth-Key: FREEFIRE" -H "X-HWID: TEST123" -H "X-Session-Token: abc" -H "X-TS: $(date +%s)" -H "X-Sig: deadbeef" -w '\n[%{http_code} %{size_download}]\n' "$BASE/$u" | head -c 300; echo
+  echo "-- $u bin-hash:"
+  curl -sS -m 15 -H "X-Bin-Hash: abc" -A "ZENInjectorApp/3.0" -w '\n[%{http_code} %{size_download}]\n' "$BASE/$u" | head -c 300; echo
+done
+
 echo "=== paths ==="
 for p in config slots aims options api/config api/slots api/options api/version api/usage/ping version health media; do
   code=$(curl -sS -m 10 -o /tmp/r -w '%{http_code}' "$BASE/$p" || true)
