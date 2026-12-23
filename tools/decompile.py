@@ -1,0 +1,110 @@
+import struct, os, sys, re, json, subprocess
+
+EXE = "work/Payload/ZENInjector.app/ZENInjector"
+REA = os.environ.get("REA_CMD", "npx -y rea-agents@latest").split()
+OUT = "out"
+os.makedirs(OUT, exist_ok=True)
+
+data = open(EXE, "rb").read()
+
+
+def slices(d):
+    magic = struct.unpack_from("<I", d, 0)[0]
+    if magic == 0xcafebabe:
+        n = struct.unpack_from(">I", d, 4)[0]
+        for i in range(n):
+            cputype, cpusubtype, off, size, align = struct.unpack_from(">iiIII", d, 8 + i * 20)
+            yield d[off:off + size]
+    else:
+        yield d
+
+
+def syms(d):
+    magic = struct.unpack_from("<I", d, 0)[0]
+    if magic not in (0xfeedfacf, 0xfeedface):
+        return
+    ncmds = struct.unpack_from("<I", d, 16)[0]
+    hdr = 32 if magic == 0xfeedfacf else 28
+    off = hdr
+    symtab = None
+    for i in range(ncmds):
+        cmd, size = struct.unpack_from("<II", d, off)
+        if cmd == 0x2:
+            symtab = struct.unpack_from("<IIII", d, off + 8)
+        off += size
+    if not symtab:
+        return
+    symoff, nsyms, stroff, strsize = symtab
+    for i in range(nsyms):
+        n_strx, n_type, n_sect, n_desc, n_value = struct.unpack_from("<IBBHQ", d, symoff + i * 16)
+        if n_strx >= strsize:
+            continue
+        end = d.find(b"\x00", stroff + n_strx)
+        if end < 0:
+            continue
+        name = d[stroff + n_strx:end].decode("utf-8", "replace")
+        yield name, n_value
+
+
+S = None
+for s in slices(data):
+    S = list(syms(s))
+    break
+
+print("SYMBOLS:", len(S))
+zen = [(n, v) for n, v in S if "ZEN" in n]
+print("ZEN SYMBOLS:", len(zen))
+with open(os.path.join(OUT, "syms_zen.txt"), "w") as f:
+    for n, v in zen:
+        f.write(f"{v:#x} {n}\n")
+        print(f"{v:#x} {n}")
+
+wanted = []
+kw = ["activate", "verify", "Verify", "showAuth", "showMain", "showFilesGate", "BlockingGate",
+      "copyLicenseKey", "viewDidLoad", "ZENVerifyContainerMatchesGame", "showUnsupportedDeviceScreen"]
+for n, v in S:
+    if any(k in n for k in kw):
+        wanted.append((n, v))
+
+print("WANTED:", len(wanted))
+
+
+def run(args):
+    return subprocess.run(REA + args, capture_output=True, text=True)
+
+
+def largest_string(o, best=[None]):
+    if isinstance(o, dict):
+        for v in o.values():
+            largest_string(v, best)
+    elif isinstance(o, list):
+        for v in o:
+            largest_string(v, best)
+    elif isinstance(o, str):
+        if best[0] is None or len(o) > len(best[0]):
+            best[0] = o
+    return best[0]
+
+
+for n, v in wanted:
+    addr = f"{v:#x}"
+    safe = re.sub(r"[^A-Za-z0-9_.-]+", "_", n)[:120]
+    fn = os.path.join(OUT, f"{addr}_{safe}.json")
+    if os.path.exists(fn):
+        continue
+    print("== decompile", addr, n)
+    p = run(["decompile", EXE, addr, "--provider", "ghidra", "--json"])
+    try:
+        d = json.loads(p.stdout)
+    except Exception as e:
+        print("  NO JSON", e, p.stdout[:500], p.stderr[:500])
+        continue
+    if isinstance(d, dict) and d.get("code") and "normalized_result" not in d:
+        print("  ERR", d.get("code"), str(d.get("message"))[:200])
+        continue
+    with open(fn, "w") as f:
+        json.dump(d, f)
+    code = largest_string(d.get("normalized_result", d)) or ""
+    with open(fn.replace(".json", ".txt"), "w") as f:
+        f.write(code)
+    print(f"  saved {fn} len={len(code)}")
