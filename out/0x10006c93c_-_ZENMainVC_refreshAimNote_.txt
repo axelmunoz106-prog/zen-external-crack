@@ -1,0 +1,10 @@
+
+/* Function Stack Size: 0x10 bytes */
+
+void ZENMainVC::refreshAimNote(ID param_1,SEL param_2)
+
+{
+  _objc_msgSend(*(ID *)(param_1 + (long)_methodBtn),"setTitle:forState:",&cf_M,0);
+  return;
+}
+
