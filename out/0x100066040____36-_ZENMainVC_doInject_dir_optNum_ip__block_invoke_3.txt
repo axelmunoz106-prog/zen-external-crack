@@ -1,0 +1,61 @@
+
+/* WARNING: Function: _objc_retain replaced with injection: _objc_retain_fixup */
+/* WARNING: Function: _objc_retainAutoreleasedReturnValue replaced with injection:
+   _objc_retain_fixup */
+/* WARNING: Function: _objc_release replaced with injection: _objc_release_fixup */
+
+undefined8
+___36__ZENMainVC_doInject_dir_optNum_ip___block_invoke_3
+          (long param_1,long param_2,ID param_3,long param_4)
+
+{
+  ID IVar1;
+  cfstringStruct *self;
+  cfstringStruct *pcVar2;
+  ID IVar3;
+  ID IVar4;
+  
+  if (((param_2 != 0) && (param_4 == 0)) &&
+     (IVar1 = _objc_msgSend(param_3,"statusCode"), IVar1 == 200)) {
+    IVar1 = _objc_msgSend(param_3,"allHeaderFields");
+    self = (cfstringStruct *)_objc_msgSend(IVar1,"objectForKeyedSubscript:",&cf_X_File_Name);
+    if (self == (cfstringStruct *)0x0) {
+      IVar1 = _objc_msgSend(param_3,"allHeaderFields");
+      pcVar2 = (cfstringStruct *)_objc_msgSend(IVar1,"objectForKeyedSubscript:",&cf_x_file_name);
+      self = &cf_file;
+      if (pcVar2 != (cfstringStruct *)0x0) {
+        self = pcVar2;
+      }
+    }
+    IVar1 = _objc_msgSend(*(ID *)(param_1 + 0x20),"stringByAppendingPathComponent:",self);
+    IVar3 = _objc_msgSend((ID)&_OBJC_CLASS___NSData,"dataWithContentsOfURL:",param_2);
+    IVar3 = _ZENDecryptPayload(IVar3,param_3);
+    IVar4 = _objc_msgSend((ID)self,"lowercaseString");
+    IVar4 = _objc_msgSend(IVar4,"hasSuffix:",&cf__zip);
+    if (((int)IVar4 == 0) || (IVar3 == 0)) {
+      if (IVar3 == 0) {
+        return 0;
+      }
+    }
+    else {
+      IVar4 = _objc_msgSend(IVar3,"length");
+      if (0x16 < IVar4) {
+        IVar1 = _NSTemporaryDirectory();
+        _objc_msgSend(*(ID *)(param_1 + 0x28),"slotId");
+        IVar4 = _objc_msgSend((ID)&_OBJC_CLASS___NSString,"stringWithFormat:",&cf_temp_ar__ld_zip);
+        IVar1 = _objc_msgSend(IVar1,"stringByAppendingPathComponent:",IVar4);
+        _objc_msgSend(IVar3,"writeToFile:atomically:",IVar1,1);
+        _ZENExtractZipFileWithBackup(IVar1,*(undefined8 *)(param_1 + 0x20),0,0,0);
+        IVar3 = _objc_msgSend((ID)&_OBJC_CLASS___NSFileManager,"defaultManager");
+        _objc_msgSend(IVar3,"removeItemAtPath:error:",IVar1,0);
+        return 0;
+      }
+    }
+    IVar4 = _objc_msgSend(IVar3,"length");
+    if (IVar4 != 0) {
+      _ZENWriteDataToTarget(IVar1,IVar3,0,0);
+    }
+  }
+  return 0;
+}
+
