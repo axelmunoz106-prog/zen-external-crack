@@ -1,0 +1,271 @@
+
+/* WARNING: Function: _objc_retain replaced with injection: _objc_retain_fixup */
+/* WARNING: Function: _objc_retainAutoreleasedReturnValue replaced with injection:
+   _objc_retain_fixup */
+/* WARNING: Function: _objc_release replaced with injection: _objc_release_fixup */
+/* Function Stack Size: 0x20 bytes */
+
+void ZENSlotCell::configure_idx_(ID param_1,SEL param_2,ID param_3,long_long param_4)
+
+{
+  cfstringStruct *pcVar1;
+  ID IVar2;
+  ID IVar3;
+  long lVar4;
+  long lVar5;
+  undefined8 uVar6;
+  undefined8 uVar7;
+  
+  lVar4 = (long)_num;
+  _objc_msgSend(*(ID *)(param_1 + lVar4),"setText:",&cf___);
+  IVar2 = UIImage::systemImageNamed_((ID)&_OBJC_CLASS___UIImage,"systemImageNamed:",&cf_scope);
+  lVar5 = (long)_aimIcon;
+  _objc_msgSend(*(ID *)(param_1 + lVar5),"setImage:",IVar2);
+  IVar2 = UIFont::systemFontOfSize_
+                    ((ID)&_OBJC_CLASS___UIFont,"systemFontOfSize:",0x3ff0000000000000);
+  _objc_msgSend(*(ID *)(param_1 + lVar4),"setFont:",IVar2);
+  IVar2 = _objc_msgSend(param_3,"locked");
+  if ((IVar2 & 1) == 0) {
+    IVar2 = UIColor::colorWithRed_green_blue_alpha_
+                      ((ID)&_OBJC_CLASS___UIColor,"colorWithRed:green:blue:alpha:",
+                       0x3feae147ae147ae1,0x3f9eb851eb851eb8,0x3fb47ae147ae147b,0x3ff0000000000000);
+  }
+  else {
+    IVar2 = UIColor::colorWithWhite_alpha_
+                      ((ID)&_OBJC_CLASS___UIColor,"colorWithWhite:alpha:",0x3fe199999999999a,
+                       0x3ff0000000000000);
+  }
+  _objc_msgSend(*(ID *)(param_1 + lVar5),"setTintColor:",IVar2);
+  lVar4 = (long)_numBadge;
+  _objc_msgSend(*(ID *)(param_1 + lVar4),"setHidden:",0);
+  IVar2 = _objc_msgSend(*(ID *)(param_1 + lVar4),"layer");
+  _objc_msgSend(IVar2,"setCornerRadius:",0x4024000000000000);
+  IVar2 = _objc_msgSend(*(ID *)(param_1 + lVar4),"layer");
+  _objc_msgSend(IVar2,"setBorderWidth:",0x3ff0000000000000);
+  IVar2 = _objc_msgSend(param_3,"locked");
+  if ((IVar2 & 1) == 0) {
+    IVar2 = UIColor::colorWithRed_green_blue_alpha_
+                      ((ID)&_OBJC_CLASS___UIColor,"colorWithRed:green:blue:alpha:",
+                       0x3fee666666666666,0x3fb999999999999a,0x3fd0a3d70a3d70a4,0x3fc47ae147ae147b);
+  }
+  else {
+    IVar2 = UIColor::colorWithWhite_alpha_
+                      ((ID)&_OBJC_CLASS___UIColor,"colorWithWhite:alpha:",0x3ff0000000000000,
+                       0x3fa47ae147ae147b);
+  }
+  _objc_msgSend(*(ID *)(param_1 + lVar4),"setBackgroundColor:",IVar2);
+  IVar2 = _objc_msgSend(param_3,"locked");
+  if ((int)IVar2 == 0) {
+    IVar2 = UIColor::colorWithRed_green_blue_alpha_
+                      ((ID)&_OBJC_CLASS___UIColor,"colorWithRed:green:blue:alpha:",
+                       0x3ff0000000000000,0x3fc999999999999a,0x3fd851eb851eb852,0x3fe3333333333333);
+  }
+  else {
+    IVar2 = UIColor::colorWithWhite_alpha_
+                      ((ID)&_OBJC_CLASS___UIColor,"colorWithWhite:alpha:",0x3ff0000000000000,
+                       0x3fb999999999999a);
+  }
+  IVar2 = _objc_retainAutorelease(IVar2);
+  IVar2 = _objc_msgSend(IVar2,"CGColor");
+  IVar3 = _objc_msgSend(*(ID *)(param_1 + lVar4),"layer");
+  _objc_msgSend(IVar3,"setBorderColor:",IVar2);
+  IVar2 = _objc_msgSend(param_3,"name");
+  lVar4 = (long)_name;
+  _objc_msgSend(*(ID *)(param_1 + lVar4),"setText:",IVar2);
+  IVar2 = UIFont::systemFontOfSize_weight_
+                    ((ID)&_OBJC_CLASS___UIFont,"systemFontOfSize:weight:",0x402e000000000000,
+                     *(undefined8 *)PTR__UIFontWeightBlack_1000a4520);
+  _objc_msgSend(*(ID *)(param_1 + lVar4),"setFont:",IVar2);
+  IVar2 = _objc_msgSend(param_3,"desc");
+  lVar5 = (long)_desc;
+  _objc_msgSend(*(ID *)(param_1 + lVar5),"setText:",IVar2);
+  IVar2 = UIFont::systemFontOfSize_weight_
+                    ((ID)&_OBJC_CLASS___UIFont,"systemFontOfSize:weight:",0x4025000000000000,
+                     *(undefined8 *)PTR__UIFontWeightSemibold_1000a4548);
+  _objc_msgSend(*(ID *)(param_1 + lVar5),"setFont:",IVar2);
+  IVar2 = UIColor::colorWithWhite_alpha_
+                    ((ID)&_OBJC_CLASS___UIColor,"colorWithWhite:alpha:",0x3fd6666666666666,
+                     0x3ff0000000000000);
+  _objc_msgSend(*(ID *)(param_1 + lVar5),"setTextColor:",IVar2);
+  IVar2 = sw(param_1,"sw");
+  _objc_msgSend(IVar2,"setOn:",0);
+  IVar2 = _objc_msgSend(param_3,"locked");
+  IVar3 = sw(param_1,"sw");
+  _objc_msgSend(IVar3,"setEnabled:",(ulong)((uint)IVar2 ^ 1));
+  IVar2 = _objc_msgSend(param_3,"locked");
+  uVar6 = 0x3fd3333333333333;
+  if ((int)IVar2 == 0) {
+    uVar6 = 0x3ff0000000000000;
+  }
+  IVar2 = sw(param_1,"sw");
+  _objc_msgSend(IVar2,"setAlpha:",uVar6);
+  IVar2 = _objc_msgSend(param_3,"locked");
+  pcVar1 = &cf__;
+  if ((int)IVar2 == 0) {
+    pcVar1 = &cf__;
+  }
+  IVar2 = statusLbl(param_1,"statusLbl");
+  _objc_msgSend(IVar2,"setText:",pcVar1);
+  IVar2 = UIFont::monospacedSystemFontOfSize_weight_
+                    ((ID)&_OBJC_CLASS___UIFont,"monospacedSystemFontOfSize:weight:",
+                     0x4023000000000000,*(undefined8 *)PTR__UIFontWeightBold_1000a4538);
+  IVar3 = statusLbl(param_1,"statusLbl");
+  _objc_msgSend(IVar3,"setFont:",IVar2);
+  IVar2 = _objc_msgSend(param_3,"locked");
+  if ((int)IVar2 == 0) {
+    IVar2 = UIColor::colorWithWhite_alpha_
+                      ((ID)&_OBJC_CLASS___UIColor,"colorWithWhite:alpha:",0x3fc47ae147ae147b,
+                       0x3ff0000000000000);
+  }
+  else {
+    IVar2 = UIColor::colorWithRed_green_blue_alpha_
+                      ((ID)&_OBJC_CLASS___UIColor,"colorWithRed:green:blue:alpha:",
+                       0x3fee666666666666,0x3fd0000000000000,0x3fd6666666666666,0x3fee666666666666);
+  }
+  IVar3 = statusLbl(param_1,"statusLbl");
+  _objc_msgSend(IVar3,"setTextColor:",IVar2);
+  lVar5 = (long)_accentStrip;
+  _objc_msgSend(*(ID *)(param_1 + lVar5),"setHidden:",0);
+  IVar2 = _objc_msgSend(param_3,"locked");
+  if ((IVar2 & 1) == 0) {
+    IVar2 = UIColor::colorWithRed_green_blue_alpha_
+                      ((ID)&_OBJC_CLASS___UIColor,"colorWithRed:green:blue:alpha:",
+                       0x3feae147ae147ae1,0x3f9eb851eb851eb8,0x3fb47ae147ae147b,0x3ff0000000000000);
+  }
+  else {
+    IVar2 = UIColor::colorWithWhite_alpha_
+                      ((ID)&_OBJC_CLASS___UIColor,"colorWithWhite:alpha:",0x3fd3333333333333,
+                       0x3fdccccccccccccd);
+  }
+  _objc_msgSend(*(ID *)(param_1 + lVar5),"setBackgroundColor:",IVar2);
+  IVar2 = _objc_msgSend(param_3,"locked");
+  if ((int)IVar2 == 0) {
+    IVar2 = UIColor::colorWithRed_green_blue_alpha_
+                      ((ID)&_OBJC_CLASS___UIColor,"colorWithRed:green:blue:alpha:",
+                       0x3feae147ae147ae1,0x3f9eb851eb851eb8,0x3fb47ae147ae147b,0x3ff0000000000000);
+  }
+  else {
+    IVar2 = UIColor::clearColor((ID)&_OBJC_CLASS___UIColor,"clearColor");
+  }
+  IVar2 = _objc_retainAutorelease(IVar2);
+  IVar2 = _objc_msgSend(IVar2,"CGColor");
+  IVar3 = _objc_msgSend(*(ID *)(param_1 + lVar5),"layer");
+  _objc_msgSend(IVar3,"setShadowColor:",IVar2);
+  IVar2 = _objc_msgSend(*(ID *)(param_1 + lVar5),"layer");
+  _objc_msgSend(IVar2,"setShadowRadius:",0x401c000000000000);
+  IVar2 = _objc_msgSend(param_3,"locked");
+  uVar6 = 0;
+  if ((int)IVar2 == 0) {
+    uVar6 = 0x3f666666;
+  }
+  IVar2 = _objc_msgSend(*(ID *)(param_1 + lVar5),"layer",0x3f666666);
+  _objc_msgSend(IVar2,"setShadowOpacity:",uVar6);
+  uVar6 = *(undefined8 *)PTR__CGSizeZero_1000a4540;
+  uVar7 = *(undefined8 *)(PTR__CGSizeZero_1000a4540 + 8);
+  IVar2 = _objc_msgSend(*(ID *)(param_1 + lVar5),"layer");
+  _objc_msgSend(IVar2,"setShadowOffset:",uVar6,uVar7);
+  IVar2 = _objc_msgSend(param_3,"locked");
+  if ((IVar2 & 1) == 0) {
+    IVar2 = UIColor::whiteColor((ID)&_OBJC_CLASS___UIColor,"whiteColor");
+  }
+  else {
+    IVar2 = UIColor::colorWithWhite_alpha_
+                      ((ID)&_OBJC_CLASS___UIColor,"colorWithWhite:alpha:",0x3feeb851eb851eb8,
+                       0x3ff0000000000000);
+  }
+  lVar5 = (long)_card;
+  _objc_msgSend(*(ID *)(param_1 + lVar5),"setBackgroundColor:",IVar2);
+  IVar2 = _objc_msgSend(param_3,"locked");
+  if ((int)IVar2 == 0) {
+    IVar2 = UIColor::colorWithRed_green_blue_alpha_
+                      ((ID)&_OBJC_CLASS___UIColor,"colorWithRed:green:blue:alpha:",
+                       0x3ff0000000000000,0x3fc70a3d70a3d70a,0x3fd6666666666666,0x3fdae147ae147ae1);
+  }
+  else {
+    IVar2 = UIColor::colorWithWhite_alpha_
+                      ((ID)&_OBJC_CLASS___UIColor,"colorWithWhite:alpha:",0x3ff0000000000000,
+                       0x3fb47ae147ae147b);
+  }
+  IVar2 = _objc_retainAutorelease(IVar2);
+  IVar2 = _objc_msgSend(IVar2,"CGColor");
+  IVar3 = _objc_msgSend(*(ID *)(param_1 + lVar5),"layer");
+  _objc_msgSend(IVar3,"setBorderColor:",IVar2);
+  IVar2 = _objc_msgSend(*(ID *)(param_1 + lVar5),"layer");
+  _objc_msgSend(IVar2,"setBorderWidth:",0x3ff0000000000000);
+  IVar2 = _objc_msgSend(*(ID *)(param_1 + lVar5),"layer");
+  _objc_msgSend(IVar2,"setCornerRadius:",0x4032000000000000);
+  IVar2 = UIColor::colorWithRed_green_blue_alpha_
+                    ((ID)&_OBJC_CLASS___UIColor,"colorWithRed:green:blue:alpha:",0x3feccccccccccccd,
+                     0x3fb999999999999a,0x3fc47ae147ae147b,0x3fcc28f5c28f5c29);
+  IVar2 = _objc_retainAutorelease(IVar2);
+  IVar2 = _objc_msgSend(IVar2,"CGColor");
+  IVar3 = _objc_msgSend(*(ID *)(param_1 + lVar5),"layer");
+  _objc_msgSend(IVar3,"setShadowColor:",IVar2);
+  IVar2 = _objc_msgSend(*(ID *)(param_1 + lVar5),"layer");
+  _objc_msgSend(IVar2,"setShadowRadius:",0x4028000000000000);
+  IVar2 = _objc_msgSend(param_3,"locked");
+  uVar6 = 0;
+  if ((int)IVar2 == 0) {
+    uVar6 = 0x3e800000;
+  }
+  IVar2 = _objc_msgSend(*(ID *)(param_1 + lVar5),"layer",0x3e800000);
+  _objc_msgSend(IVar2,"setShadowOpacity:",uVar6);
+  IVar2 = _objc_msgSend(*(ID *)(param_1 + lVar5),"layer");
+  _objc_msgSend(IVar2,"setShadowOffset:",0,0x4010000000000000);
+  IVar2 = _objc_msgSend(param_3,"locked");
+  uVar6 = 0x3fe199999999999a;
+  if ((int)IVar2 == 0) {
+    uVar6 = 0x3fa47ae147ae147b;
+  }
+  IVar2 = UIColor::colorWithWhite_alpha_
+                    ((ID)&_OBJC_CLASS___UIColor,"colorWithWhite:alpha:",uVar6,0x3ff0000000000000);
+  _objc_msgSend(*(ID *)(param_1 + lVar4),"setTextColor:",IVar2);
+  IVar2 = _objc_msgSend(param_3,"locked");
+  IVar3 = injectBtn(param_1,"injectBtn");
+  _objc_msgSend(IVar3,"setEnabled:",(ulong)((uint)IVar2 ^ 1));
+  IVar2 = _objc_msgSend(param_3,"locked");
+  uVar6 = 0x3fd851eb851eb852;
+  if ((int)IVar2 == 0) {
+    uVar6 = 0x3ff0000000000000;
+  }
+  IVar2 = injectBtn(param_1,"injectBtn");
+  _objc_msgSend(IVar2,"setAlpha:",uVar6);
+  IVar2 = injectBtn(param_1,"injectBtn");
+  IVar3 = _objc_msgSend(param_3,"locked");
+  if ((IVar3 & 1) == 0) {
+    IVar3 = UIColor::colorWithRed_green_blue_alpha_
+                      ((ID)&_OBJC_CLASS___UIColor,"colorWithRed:green:blue:alpha:",
+                       0x3feae147ae147ae1,0x3f9eb851eb851eb8,0x3fb47ae147ae147b,0x3ff0000000000000);
+  }
+  else {
+    IVar3 = UIColor::colorWithWhite_alpha_
+                      ((ID)&_OBJC_CLASS___UIColor,"colorWithWhite:alpha:",0x3fe0000000000000,
+                       0x3ff0000000000000);
+  }
+  _objc_msgSend(IVar2,"setTitleColor:forState:",IVar3,0);
+  IVar2 = _objc_msgSend(param_3,"locked");
+  if ((int)IVar2 == 0) {
+    IVar2 = UIColor::colorWithRed_green_blue_alpha_
+                      ((ID)&_OBJC_CLASS___UIColor,"colorWithRed:green:blue:alpha:",
+                       0x3feae147ae147ae1,0x3f9eb851eb851eb8,0x3fb47ae147ae147b,0x3ff0000000000000);
+    IVar2 = UIColor::colorWithAlphaComponent_(IVar2,"colorWithAlphaComponent:",0x3fb47ae147ae147b);
+  }
+  else {
+    IVar2 = UIColor::colorWithWhite_alpha_
+                      ((ID)&_OBJC_CLASS___UIColor,"colorWithWhite:alpha:",0x3fee147ae147ae14,
+                       0x3ff0000000000000);
+  }
+  IVar3 = injectBtn(param_1,"injectBtn");
+  _objc_msgSend(IVar3,"setBackgroundColor:",IVar2);
+  IVar2 = UIColor::colorWithRed_green_blue_alpha_
+                    ((ID)&_OBJC_CLASS___UIColor,"colorWithRed:green:blue:alpha:",0x3feae147ae147ae1,
+                     0x3f9eb851eb851eb8,0x3fb47ae147ae147b,0x3ff0000000000000);
+  IVar2 = UIColor::colorWithAlphaComponent_(IVar2,"colorWithAlphaComponent:",0x3fe4cccccccccccd);
+  IVar2 = _objc_retainAutorelease(IVar2);
+  IVar2 = _objc_msgSend(IVar2,"CGColor");
+  IVar3 = injectBtn(param_1,"injectBtn");
+  IVar3 = _objc_msgSend(IVar3,"layer");
+  _objc_msgSend(IVar3,"setBorderColor:",IVar2);
+  return;
+}
+
