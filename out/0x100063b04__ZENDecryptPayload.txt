@@ -1,0 +1,244 @@
+
+/* WARNING: Function: _objc_retain replaced with injection: _objc_retain_fixup */
+/* WARNING: Function: _objc_retainAutoreleasedReturnValue replaced with injection:
+   _objc_retain_fixup */
+/* WARNING: Function: _objc_release replaced with injection: _objc_release_fixup */
+/* WARNING: Function: _objc_autoreleaseReturnValue replaced with injection: _objc_retain_fixup */
+
+ID _ZENDecryptPayload(ID param_1,ID param_2)
+
+{
+  ulong uVar1;
+  ulong uVar2;
+  cfstringStruct *self;
+  ulong uVar3;
+  ID IVar4;
+  cfstringStruct *pcVar5;
+  cfstringStruct *pcVar6;
+  ID self_00;
+  ID IVar7;
+  ID IVar8;
+  undefined8 *puVar9;
+  undefined8 *puVar10;
+  void *pvVar11;
+  ulong uVar12;
+  ulong uVar13;
+  ulong uVar14;
+  byte *pbVar15;
+  undefined8 *puVar16;
+  undefined8 *puVar17;
+  undefined8 *puVar18;
+  long lVar19;
+  ulong uVar20;
+  undefined4 uVar21;
+  undefined8 uVar22;
+  undefined8 uVar23;
+  undefined4 uVar24;
+  undefined8 uVar25;
+  undefined8 uVar26;
+  CC_SHA256_CTX CStack_fc;
+  undefined1 local_94;
+  undefined1 local_93;
+  undefined1 local_92;
+  undefined1 local_91;
+  byte local_90 [8];
+  long alStack_88 [5];
+  
+  alStack_88[3] = *(long *)PTR____stack_chk_guard_1000a4088;
+  IVar4 = _objc_msgSend(param_1,"length");
+  IVar8 = param_1;
+  if ((param_2 != 0) && (IVar4 != 0)) {
+    IVar4 = _objc_msgSend(param_2,"allHeaderFields");
+    IVar4 = _objc_msgSend(IVar4,"objectForKeyedSubscript:",&cf_X_Encrypted);
+    IVar4 = _objc_msgSend(IVar4,"description");
+    IVar4 = _objc_msgSend(IVar4,"isEqualToString:",&cf_1);
+    if ((IVar4 & 1) != 0) {
+      IVar4 = NSUserDefaults::standardUserDefaults
+                        ((ID)&_OBJC_CLASS___NSUserDefaults,"standardUserDefaults");
+      pcVar5 = (cfstringStruct *)
+               NSUserDefaults::stringForKey_(IVar4,"stringForKey:",&cf_zen_session_enc_key_v2);
+      self = &cf___;
+      if (pcVar5 != (cfstringStruct *)0x0) {
+        self = pcVar5;
+      }
+      IVar4 = NSUserDefaults::standardUserDefaults
+                        ((ID)&_OBJC_CLASS___NSUserDefaults,"standardUserDefaults");
+      pcVar6 = (cfstringStruct *)
+               NSUserDefaults::stringForKey_(IVar4,"stringForKey:",&cf_zen_session_token_v2);
+      pcVar5 = &cf___;
+      if (pcVar6 != (cfstringStruct *)0x0) {
+        pcVar5 = pcVar6;
+      }
+      IVar4 = _objc_msgSend((ID)self,"length");
+      if ((IVar4 != 0) && (IVar4 = _objc_msgSend((ID)pcVar5,"length"), IVar4 != 0)) {
+        self_00 = _objc_msgSend((ID)self,"dataUsingEncoding:",4);
+        IVar4 = _objc_msgSend((ID)pcVar5,"length");
+        if (0x1f < IVar4) {
+          IVar4 = 0x20;
+        }
+        IVar4 = _objc_msgSend((ID)pcVar5,"substringToIndex:",IVar4);
+        IVar4 = _objc_msgSend(IVar4,"dataUsingEncoding:",4);
+        IVar7 = _objc_msgSend(self_00,"length");
+        if ((IVar7 != 0) && (IVar7 = _objc_msgSend(IVar4,"length"), IVar7 != 0)) {
+          IVar8 = _objc_msgSend(param_1,"length");
+          IVar8 = NSMutableData::dataWithLength_
+                            ((ID)&_OBJC_CLASS___NSMutableData,"dataWithLength:",IVar8);
+          IVar7 = _objc_retainAutorelease(param_1);
+          puVar9 = (undefined8 *)_objc_msgSend(IVar7,"bytes");
+          IVar7 = _objc_retainAutorelease(IVar8);
+          puVar10 = (undefined8 *)_objc_msgSend(IVar7,"mutableBytes");
+          IVar7 = _objc_msgSend(param_1,"length");
+          if (IVar7 != 0) {
+            lVar19 = 0;
+            uVar20 = 0;
+            uVar12 = (long)puVar10 - (long)puVar9;
+            puVar18 = puVar10;
+            do {
+              local_94 = (undefined1)(uVar20 >> 0x1d);
+              local_93 = (undefined1)(uVar20 >> 0x15);
+              local_92 = (undefined1)(uVar20 >> 0xd);
+              local_91 = (undefined1)(uVar20 >> 5);
+              _CC_SHA256_Init(&CStack_fc);
+              IVar7 = _objc_retainAutorelease(self_00);
+              pvVar11 = (void *)_objc_msgSend(IVar7,"bytes");
+              IVar7 = _objc_msgSend(self_00,"length");
+              _CC_SHA256_Update(&CStack_fc,pvVar11,(CC_LONG)IVar7);
+              IVar7 = _objc_retainAutorelease(IVar4);
+              pvVar11 = (void *)_objc_msgSend(IVar7,"bytes");
+              IVar7 = _objc_msgSend(IVar4,"length");
+              _CC_SHA256_Update(&CStack_fc,pvVar11,(CC_LONG)IVar7);
+              _CC_SHA256_Update(&CStack_fc,&local_94,4);
+              _CC_SHA256_Final(local_90,&CStack_fc);
+              IVar7 = _objc_msgSend(param_1,"length");
+              if (IVar7 != uVar20) {
+                uVar13 = 0;
+                uVar1 = IVar7 + lVar19;
+                uVar3 = uVar1;
+                if (uVar1 < 2) {
+                  uVar3 = 1;
+                }
+                if (0x1f < uVar3) {
+                  uVar3 = 0x20;
+                }
+                if (((3 < uVar1) && (0xf < uVar12)) &&
+                   (0xf < (long)puVar10 + (uVar20 - (long)local_90))) {
+                  if (uVar1 < 0x10) {
+                    uVar14 = 0;
+                  }
+                  else {
+                    uVar13 = uVar3 & 0x30;
+                    uVar14 = IVar7 + lVar19;
+                    if (uVar14 < 2) {
+                      uVar14 = 1;
+                    }
+                    if (0x1f < uVar14) {
+                      uVar14 = 0x20;
+                    }
+                    uVar14 = uVar14 & 0x30;
+                    pbVar15 = local_90;
+                    puVar16 = puVar9;
+                    puVar17 = puVar18;
+                    do {
+                      uVar23 = puVar16[1];
+                      uVar22 = *puVar16;
+                      uVar26 = *(undefined8 *)(pbVar15 + 8);
+                      uVar25 = *(undefined8 *)pbVar15;
+                      puVar17[1] = CONCAT17((byte)((ulong)uVar26 >> 0x38) ^
+                                            (byte)((ulong)uVar23 >> 0x38),
+                                            CONCAT16((byte)((ulong)uVar26 >> 0x30) ^
+                                                     (byte)((ulong)uVar23 >> 0x30),
+                                                     CONCAT15((byte)((ulong)uVar26 >> 0x28) ^
+                                                              (byte)((ulong)uVar23 >> 0x28),
+                                                              CONCAT14((byte)((ulong)uVar26 >> 0x20)
+                                                                       ^ (byte)((ulong)uVar23 >>
+                                                                               0x20),
+                                                                       CONCAT13((byte)((ulong)uVar26
+                                                                                      >> 0x18) ^
+                                                                                (byte)((ulong)uVar23
+                                                                                      >> 0x18),
+                                                                                CONCAT12((byte)((
+                                                  ulong)uVar26 >> 0x10) ^
+                                                  (byte)((ulong)uVar23 >> 0x10),
+                                                  CONCAT11((byte)((ulong)uVar26 >> 8) ^
+                                                           (byte)((ulong)uVar23 >> 8),
+                                                           (byte)uVar26 ^ (byte)uVar23)))))));
+                      *puVar17 = CONCAT17((byte)((ulong)uVar25 >> 0x38) ^
+                                          (byte)((ulong)uVar22 >> 0x38),
+                                          CONCAT16((byte)((ulong)uVar25 >> 0x30) ^
+                                                   (byte)((ulong)uVar22 >> 0x30),
+                                                   CONCAT15((byte)((ulong)uVar25 >> 0x28) ^
+                                                            (byte)((ulong)uVar22 >> 0x28),
+                                                            CONCAT14((byte)((ulong)uVar25 >> 0x20) ^
+                                                                     (byte)((ulong)uVar22 >> 0x20),
+                                                                     CONCAT13((byte)((ulong)uVar25
+                                                                                    >> 0x18) ^
+                                                                              (byte)((ulong)uVar22
+                                                                                    >> 0x18),
+                                                                              CONCAT12((byte)((ulong
+                                                  )uVar25 >> 0x10) ^ (byte)((ulong)uVar22 >> 0x10),
+                                                  CONCAT11((byte)((ulong)uVar25 >> 8) ^
+                                                           (byte)((ulong)uVar22 >> 8),
+                                                           (byte)uVar25 ^ (byte)uVar22)))))));
+                      uVar14 = uVar14 - 0x10;
+                      pbVar15 = pbVar15 + 0x10;
+                      puVar16 = puVar16 + 2;
+                      puVar17 = puVar17 + 2;
+                    } while (uVar14 != 0);
+                    if (uVar3 == uVar13) goto LAB_100063e0c;
+                    uVar14 = uVar13;
+                    if ((uVar3 & 0xc) == 0) goto LAB_100064004;
+                  }
+                  uVar13 = uVar3 & 0x3c;
+                  uVar2 = IVar7 + lVar19;
+                  if (uVar2 < 2) {
+                    uVar2 = 1;
+                  }
+                  if (0x1f < uVar2) {
+                    uVar2 = 0x20;
+                  }
+                  do {
+                    uVar21 = *(undefined4 *)((long)puVar9 + uVar14);
+                    uVar24 = *(undefined4 *)(local_90 + uVar14);
+                    *(uint *)((long)puVar18 + uVar14) =
+                         CONCAT13((byte)((uint)uVar24 >> 0x18) ^ (byte)((uint)uVar21 >> 0x18),
+                                  CONCAT12((byte)((uint)uVar24 >> 0x10) ^
+                                           (byte)((uint)uVar21 >> 0x10),
+                                           CONCAT11((byte)((uint)uVar24 >> 8) ^
+                                                    (byte)((uint)uVar21 >> 8),
+                                                    (byte)uVar24 ^ (byte)uVar21)));
+                    uVar14 = uVar14 + 4;
+                  } while ((uVar2 & 0x3c) != uVar14);
+                  if (uVar3 == uVar13) goto LAB_100063e0c;
+                }
+LAB_100064004:
+                if (uVar1 < 2) {
+                  uVar1 = 1;
+                }
+                if (0x1f < uVar1) {
+                  uVar1 = 0x20;
+                }
+                do {
+                  *(byte *)((long)puVar18 + uVar13) =
+                       local_90[uVar13] ^ *(byte *)((long)puVar9 + uVar13);
+                  uVar13 = uVar13 + 1;
+                } while (uVar1 != uVar13);
+              }
+LAB_100063e0c:
+              uVar20 = uVar20 + 0x20;
+              IVar7 = _objc_msgSend(param_1,"length");
+              lVar19 = lVar19 + -0x20;
+              puVar18 = puVar18 + 4;
+              puVar9 = puVar9 + 4;
+            } while (uVar20 < IVar7);
+          }
+        }
+      }
+    }
+  }
+  if (*(long *)PTR____stack_chk_guard_1000a4088 != alStack_88[3]) {
+                    /* WARNING: Subroutine does not return */
+    ___stack_chk_fail(0);
+  }
+  return IVar8;
+}
+
