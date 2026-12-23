@@ -1,0 +1,400 @@
+
+/* WARNING: Function: _objc_loadWeakRetained replaced with injection: _objc_load_fixup */
+/* WARNING: Function: _objc_retainAutoreleasedReturnValue replaced with injection:
+   _objc_retain_fixup */
+/* WARNING: Function: _objc_release replaced with injection: _objc_release_fixup */
+/* WARNING: Function: _objc_retain replaced with injection: _objc_retain_fixup */
+/* WARNING: Function: _objc_retainBlock replaced with injection: _objc_retain_fixup */
+/* WARNING: Restarted to delay deadcode elimination for space: stack */
+
+void ___45__ZENMainVC_tableView_cellForRowAtIndexPath___block_invoke_1697
+               (long param_1,ulong param_2)
+
+{
+  undefined8 uVar1;
+  undefined8 uVar2;
+  ID IVar3;
+  ID IVar4;
+  ID IVar5;
+  ID IVar6;
+  ID IVar7;
+  ID IVar8;
+  ID IVar9;
+  ID IVar10;
+  ID IVar11;
+  dispatch_queue_t pdVar12;
+  cfstringStruct *pcVar13;
+  cfstringStruct *pcVar14;
+  long lVar15;
+  ID IVar16;
+  ID self;
+  long lVar17;
+  char *op;
+  ID IVar18;
+  ID local_390;
+  ID local_328;
+  undefined *local_320;
+  undefined8 local_318;
+  code *local_310;
+  undefined *puStack_308;
+  ID local_300;
+  ID local_2f8;
+  undefined8 local_2f0;
+  undefined **local_2e8;
+  undefined *local_2e0;
+  undefined8 local_2d8;
+  code *local_2d0;
+  undefined *puStack_2c8;
+  ID local_2c0;
+  undefined8 local_2b8;
+  undefined8 local_2b0;
+  undefined8 local_2a8;
+  undefined *local_2a0;
+  undefined8 local_298;
+  code *local_290;
+  undefined *puStack_288;
+  ID local_280;
+  undefined8 local_278;
+  undefined8 local_270;
+  long lStack_268;
+  long *local_260;
+  undefined8 uStack_258;
+  undefined8 local_250;
+  undefined8 uStack_248;
+  undefined8 uStack_240;
+  undefined8 uStack_238;
+  undefined8 local_230;
+  long lStack_228;
+  long *local_220;
+  undefined8 uStack_218;
+  undefined8 local_210;
+  undefined8 uStack_208;
+  undefined8 uStack_200;
+  undefined8 uStack_1f8;
+  undefined *local_1e8;
+  undefined8 local_1e0;
+  code *local_1d8;
+  undefined *local_1d0;
+  ID local_1c8;
+  undefined8 local_1c0;
+  ID local_1b8;
+  undefined8 local_1b0;
+  undefined8 local_1a8;
+  undefined1 auStack_1a0 [128];
+  undefined1 auStack_120 [128];
+  cfstringStruct *local_a0;
+  cfstringStruct *pcStack_98;
+  cfstringStruct *local_90;
+  cfstringStruct *pcStack_88;
+  long local_80;
+  
+  local_80 = *(long *)PTR____stack_chk_guard_1000a4088;
+  IVar11 = *(ID *)(param_1 + 0x30);
+  if (IVar11 == 0) goto LAB_10006a9a4;
+  lVar15 = *(long *)(IVar11 + (long)ZENMainVC::_tab);
+  if (lVar15 == 0) {
+    uVar2 = 1;
+  }
+  else {
+    uVar1 = 3;
+    if (lVar15 != 2) {
+      uVar1 = 5;
+    }
+    uVar2 = 4;
+    if (lVar15 != 1) {
+      uVar2 = uVar1;
+    }
+  }
+  if ((param_2 & 1) == 0) {
+    _ZENPlay(&cf_remove);
+    IVar3 = _objc_msgSend(*(ID *)(IVar11 + (long)ZENMainVC::_tv),"cellForRowAtIndexPath:",
+                          *(undefined8 *)(param_1 + 0x20));
+    if (IVar3 != 0) {
+      IVar4 = UIColor::systemYellowColor((ID)&_OBJC_CLASS___UIColor,"systemYellowColor");
+      _objc_msgSend(IVar3,"setStatus:color:",&cf_Restoringoriginal___,IVar4);
+    }
+    IVar3 = _objc_msgSend(IVar11,"selectedGameMode");
+    pdVar12 = _dispatch_get_global_queue(2,0);
+    local_1e8 = PTR___NSConcreteStackBlock_1000a4028;
+    local_1e0 = 0xc2000000;
+    local_1d8 = ___45__ZENMainVC_tableView_cellForRowAtIndexPath___block_invoke_2_1698;
+    local_1d0 = &___block_descriptor_72_e8_32s40s48s56s_e5_v8__0l;
+    local_1c0 = *(undefined8 *)(param_1 + 0x28);
+    local_1b0 = *(undefined8 *)(param_1 + 0x20);
+    local_1c8 = IVar3;
+    local_1b8 = IVar11;
+    local_1a8 = uVar2;
+    _dispatch_async(pdVar12,&local_1e8);
+    goto LAB_10006a9a4;
+  }
+  IVar3 = _objc_msgSend(*(ID *)(param_1 + 0x28),"name");
+  IVar3 = _objc_msgSend(IVar3,"uppercaseString");
+  IVar4 = _objc_msgSend(IVar3,"containsString:",&cf_C__);
+  if ((((IVar4 & 1) != 0) ||
+      (IVar4 = _objc_msgSend(IVar3,"containsString:",&cf_REMOVEC__), (IVar4 & 1) != 0)) ||
+     (IVar4 = _objc_msgSend(IVar3,"containsString:",&cf_DISABLEC__), (int)IVar4 != 0)) {
+    _ZENPlay(&cf_remove);
+    _objc_msgSend(IVar11,"mcmBase");
+    IVar3 = NSFileManager::defaultManager((ID)&_OBJC_CLASS___NSFileManager,"defaultManager");
+    local_90 = &cf_com_dts_freefireth_Documents;
+    pcStack_88 = &cf_com_dts_freefiremax_Documents;
+    IVar4 = NSArray::arrayWithObjects_count_
+                      ((ID)&_OBJC_CLASS___NSArray,"arrayWithObjects:count:",&local_90,2);
+    local_a0 = &cf_Assembly_CSharp_patch_bytes;
+    pcStack_98 = &cf_localConfig_json;
+    IVar5 = NSArray::arrayWithObjects_count_
+                      ((ID)&_OBJC_CLASS___NSArray,"arrayWithObjects:count:",&local_a0,2);
+    IVar6 = _NSSearchPathForDirectoriesInDomains(9,1,1);
+    IVar6 = _objc_msgSend(IVar6,"firstObject");
+    IVar6 = _objc_msgSend(IVar6,"stringByAppendingPathComponent:",&cf_ZEN_BACKUP_CPP);
+    NSFileManager::createDirectoryAtPath_withIntermediateDirectories_attributes_error_
+              (IVar3,"createDirectoryAtPath:withIntermediateDirectories:attributes:error:",IVar6,1,0
+               ,0);
+    lStack_228 = 0;
+    local_230 = 0;
+    uStack_218 = 0;
+    local_220 = (long *)0x0;
+    uStack_208 = 0;
+    local_210 = 0;
+    uStack_1f8 = 0;
+    uStack_200 = 0;
+    local_390 = NSArray::countByEnumeratingWithState_objects_count_
+                          (IVar4,"countByEnumeratingWithState:objects:count:",&local_230,auStack_120
+                           ,0x10);
+    if (local_390 != 0) {
+      lVar15 = *local_220;
+      do {
+        IVar16 = 0;
+        do {
+          if (*local_220 != lVar15) {
+            _objc_enumerationMutation(IVar4);
+          }
+          self = *(ID *)(lStack_228 + IVar16 * 8);
+          IVar7 = _objc_msgSend(self,"containsString:",&cf_max);
+          pcVar13 = &cf_FFMAX;
+          if ((int)IVar7 == 0) {
+            pcVar13 = &cf_FFTH;
+          }
+          IVar7 = _objc_msgSend(IVar11,"targetPathForSubPath:gameMode:",self,pcVar13);
+          lStack_268 = 0;
+          local_270 = 0;
+          uStack_258 = 0;
+          local_260 = (long *)0x0;
+          uStack_248 = 0;
+          local_250 = 0;
+          uStack_238 = 0;
+          uStack_240 = 0;
+          local_328 = NSArray::countByEnumeratingWithState_objects_count_
+                                (IVar5,"countByEnumeratingWithState:objects:count:",&local_270,
+                                 auStack_1a0,0x10);
+          if (local_328 != 0) {
+            lVar17 = *local_260;
+            do {
+              IVar18 = 0;
+              do {
+                if (*local_260 != lVar17) {
+                  _objc_enumerationMutation(IVar5);
+                }
+                IVar8 = _objc_msgSend(IVar7,"stringByAppendingPathComponent:",
+                                      *(undefined8 *)(lStack_268 + IVar18 * 8));
+                IVar9 = NSFileManager::fileExistsAtPath_(IVar3,"fileExistsAtPath:",IVar8);
+                if ((int)IVar9 != 0) {
+                  _objc_msgSend(self,"containsString:",&cf_max);
+                  IVar9 = NSString::stringWithFormat_
+                                    ((ID)&_OBJC_CLASS___NSString,"stringWithFormat:",&cf______);
+                  IVar9 = _objc_msgSend(IVar6,"stringByAppendingPathComponent:",IVar9);
+                  IVar10 = NSFileManager::fileExistsAtPath_(IVar3,"fileExistsAtPath:",IVar9);
+                  if ((int)IVar10 != 0) {
+                    NSFileManager::removeItemAtPath_error_(IVar3,"removeItemAtPath:error:",IVar9,0);
+                  }
+                  local_278 = 0;
+                  IVar9 = NSFileManager::moveItemAtPath_toPath_error_
+                                    (IVar3,"moveItemAtPath:toPath:error:",IVar8,IVar9,&local_278);
+                  if ((IVar9 & 1) == 0) {
+                    NSFileManager::removeItemAtPath_error_(IVar3,"removeItemAtPath:error:",IVar8,0);
+                  }
+                }
+                IVar18 = IVar18 + 1;
+              } while (local_328 != IVar18);
+              local_328 = NSArray::countByEnumeratingWithState_objects_count_
+                                    (IVar5,"countByEnumeratingWithState:objects:count:",&local_270,
+                                     auStack_1a0,0x10);
+            } while (local_328 != 0);
+          }
+          IVar16 = IVar16 + 1;
+        } while (IVar16 != local_390);
+        local_390 = NSArray::countByEnumeratingWithState_objects_count_
+                              (IVar4,"countByEnumeratingWithState:objects:count:",&local_230,
+                               auStack_120,0x10);
+      } while (local_390 != 0);
+    }
+    IVar3 = _objc_msgSend(*(ID *)(IVar11 + (long)ZENMainVC::_tv),"cellForRowAtIndexPath:",
+                          *(undefined8 *)(param_1 + 0x20));
+    if (IVar3 != 0) {
+      IVar4 = NSString::stringWithFormat_
+                        ((ID)&_OBJC_CLASS___NSString,"stringWithFormat:",&cf_Cleaned_ldfiles);
+      IVar5 = UIColor::colorWithRed_green_blue_alpha_
+                        ((ID)&_OBJC_CLASS___UIColor,"colorWithRed:green:blue:alpha:",
+                         0x3fc70a3d70a3d70a,0x3feae147ae147ae1,0x3fd999999999999a,0x3ff0000000000000
+                        );
+      _objc_msgSend(IVar3,"setStatus:color:",IVar4,IVar5);
+    }
+    _objc_msgSend(IVar11,"showPopup:",&cf_C__REMOVED);
+    goto LAB_10006a9a4;
+  }
+  IVar4 = _objc_msgSend(IVar3,"containsString:",&cf_DNS);
+  if (((IVar4 & 1) != 0) ||
+     (IVar3 = _objc_msgSend(IVar3,"containsString:",&cf_INSTALLDNS), (int)IVar3 != 0)) {
+    IVar11 = _objc_msgSend(*(ID *)(IVar11 + (long)ZENMainVC::_tv),"cellForRowAtIndexPath:",
+                           *(undefined8 *)(param_1 + 0x20));
+    if (IVar11 != 0) {
+      IVar3 = UIColor::systemYellowColor((ID)&_OBJC_CLASS___UIColor,"systemYellowColor");
+      _objc_msgSend(IVar11,"setStatus:color:",&cf_InstallingDNS___,IVar3);
+    }
+    IVar3 = _objc_msgSend(*(ID *)(param_1 + 0x28),"fileUrl");
+    IVar3 = _objc_msgSend(IVar3,"length");
+    if (IVar3 == 0) {
+      _objc_msgSend(*(ID *)(param_1 + 0x28),"slotId");
+      IVar3 = NSString::stringWithFormat_
+                        ((ID)&_OBJC_CLASS___NSString,"stringWithFormat:",&cf____slot_file__ld__ld);
+    }
+    else {
+      IVar3 = _objc_msgSend(*(ID *)(param_1 + 0x28),"fileUrl");
+    }
+    IVar3 = NSURL::URLWithString_((ID)&_OBJC_CLASS___NSURL,"URLWithString:",IVar3);
+    if (IVar3 == 0) {
+      if (IVar11 == 0) goto LAB_10006a9a4;
+      IVar3 = UIColor::systemOrangeColor((ID)&_OBJC_CLASS___UIColor,"systemOrangeColor");
+      pcVar13 = &cf_SetDNSfileinbot;
+    }
+    else {
+      IVar4 = UIApplication::sharedApplication((ID)&_OBJC_CLASS___UIApplication,"sharedApplication")
+      ;
+      IVar4 = UIApplication::canOpenURL_(IVar4,"canOpenURL:",IVar3);
+      IVar5 = UIApplication::sharedApplication((ID)&_OBJC_CLASS___UIApplication,"sharedApplication")
+      ;
+      if ((int)IVar4 != 0) {
+        local_2a0 = PTR___NSConcreteStackBlock_1000a4028;
+        local_298 = 0xc2000000;
+        local_290 = ___45__ZENMainVC_tableView_cellForRowAtIndexPath___block_invoke_1734;
+        puStack_288 = &___block_descriptor_40_e8_32s_e8_v12__0B8l;
+        local_280 = IVar11;
+        UIApplication::openURL_options_completionHandler_
+                  (IVar5,"openURL:options:completionHandler:",IVar3,
+                   *(undefined8 *)PTR____NSDictionary0___1000a4308,&local_2a0);
+        goto LAB_10006a9a4;
+      }
+      UIApplication::openURL_options_completionHandler_
+                (IVar5,"openURL:options:completionHandler:",IVar3,
+                 *(undefined8 *)PTR____NSDictionary0___1000a4308,0);
+      if (IVar11 == 0) goto LAB_10006a9a4;
+      IVar3 = UIColor::colorWithRed_green_blue_alpha_
+                        ((ID)&_OBJC_CLASS___UIColor,"colorWithRed:green:blue:alpha:",
+                         0x3fc70a3d70a3d70a,0x3feae147ae147ae1,0x3fd999999999999a,0x3ff0000000000000
+                        );
+      pcVar13 = &cf_OpeningSafari___;
+    }
+    _objc_msgSend(IVar11,"setStatus:color:",pcVar13,IVar3);
+    goto LAB_10006a9a4;
+  }
+  _objc_msgSend(IVar11,"mcmBase");
+  local_2e0 = PTR___NSConcreteStackBlock_1000a4028;
+  local_2d8 = 0xc2000000;
+  local_2d0 = ___45__ZENMainVC_tableView_cellForRowAtIndexPath___block_invoke_2_1743;
+  puStack_2c8 = &___block_descriptor_64_e8_32s40s48s_e18_v16__0__NSString_8l;
+  local_2b8 = *(undefined8 *)(param_1 + 0x28);
+  local_2b0 = *(undefined8 *)(param_1 + 0x20);
+  local_2c0 = IVar11;
+  local_2a8 = uVar2;
+  IVar3 = _objc_msgSend(IVar11,"selectedGameMode");
+  IVar3 = _objc_msgSend(IVar3,"isEqualToString:",&cf_FFMAX);
+  if ((int)IVar3 == 0) {
+    op = "ffthPath";
+    IVar3 = _objc_msgSend(*(ID *)(param_1 + 0x28),"ffthPath");
+    IVar3 = _objc_msgSend(IVar3,"length");
+    IVar4 = *(ID *)(param_1 + 0x28);
+    if (IVar3 == 0) {
+      IVar3 = _objc_msgSend(IVar4,"ffmaxPath");
+      IVar3 = _objc_msgSend(IVar3,"length");
+      IVar4 = *(ID *)(param_1 + 0x28);
+      if (IVar3 != 0) {
+        IVar3 = _objc_msgSend(IVar4,"ffmaxPath");
+        pcVar13 = &cf_com_dts_freefiremax;
+        pcVar14 = &cf_com_dts_freefireth;
+        goto LAB_10006af28;
+      }
+code_r0x00010006b25c:
+      op = "subPath";
+    }
+LAB_10006aeac:
+    IVar3 = _objc_msgSend(IVar4,op);
+  }
+  else {
+    op = "ffmaxPath";
+    IVar3 = _objc_msgSend(*(ID *)(param_1 + 0x28),"ffmaxPath");
+    IVar3 = _objc_msgSend(IVar3,"length");
+    IVar4 = *(ID *)(param_1 + 0x28);
+    if (IVar3 != 0) goto LAB_10006aeac;
+    IVar3 = _objc_msgSend(IVar4,"ffthPath");
+    IVar3 = _objc_msgSend(IVar3,"length");
+    IVar4 = *(ID *)(param_1 + 0x28);
+    if (IVar3 == 0) goto code_r0x00010006b25c;
+    IVar3 = _objc_msgSend(IVar4,"ffthPath");
+    pcVar13 = &cf_com_dts_freefireth;
+    pcVar14 = &cf_com_dts_freefiremax;
+LAB_10006af28:
+    IVar3 = _objc_msgSend(IVar3,"stringByReplacingOccurrencesOfString:withString:",pcVar13,pcVar14);
+  }
+  IVar4 = _objc_msgSend(IVar3,"length");
+  if (IVar4 == 0) {
+    IVar11 = _objc_msgSend(*(ID *)(IVar11 + (long)ZENMainVC::_tv),"cellForRowAtIndexPath:",
+                           *(undefined8 *)(param_1 + 0x20));
+    IVar3 = _objc_msgSend(IVar11,"sw");
+    _objc_msgSend(IVar3,"setOn:",0);
+    IVar3 = UIColor::systemOrangeColor((ID)&_OBJC_CLASS___UIColor,"systemOrangeColor");
+    _objc_msgSend(IVar11,"setStatus:color:",&cf_SetFFTHorFFMAXpathinbot,IVar3);
+  }
+  else {
+    IVar4 = _objc_msgSend(IVar11,"selectedGameMode");
+    IVar5 = _objc_msgSend(IVar4,"isEqualToString:",&cf_FFMAX);
+    IVar4 = _ZENFoundContainers;
+    pcVar13 = &cf_com_dts_freefiremax;
+    if ((int)IVar5 == 0) {
+      pcVar13 = &cf_com_dts_freefireth;
+    }
+    _objc_sync_enter(_ZENFoundContainers);
+    IVar5 = _objc_msgSend(_ZENFoundContainers,"objectForKeyedSubscript:",pcVar13);
+    _objc_sync_exit(IVar4);
+    IVar4 = _objc_msgSend(IVar5,"length");
+    if (IVar4 != 0) {
+      IVar4 = _objc_msgSend(IVar11,"selectedGameMode");
+      IVar4 = _objc_msgSend(IVar11,"targetPathForSubPath:gameMode:",IVar3,IVar4);
+      IVar5 = _objc_msgSend(IVar4,"length");
+      if (IVar5 != 0) {
+        (*local_2d0)(&local_2e0,IVar4);
+        goto LAB_10006a9a4;
+      }
+    }
+    IVar4 = _objc_msgSend(*(ID *)(IVar11 + (long)ZENMainVC::_tv),"cellForRowAtIndexPath:",
+                          *(undefined8 *)(param_1 + 0x20));
+    IVar5 = UIColor::systemYellowColor((ID)&_OBJC_CLASS___UIColor,"systemYellowColor");
+    _objc_msgSend(IVar4,"setStatus:color:",&cf_Scanninggame___,IVar5);
+    pdVar12 = _dispatch_get_global_queue(2,0);
+    local_320 = PTR___NSConcreteStackBlock_1000a4028;
+    local_318 = 0xc2000000;
+    local_310 = ___45__ZENMainVC_tableView_cellForRowAtIndexPath___block_invoke_3_1746;
+    puStack_308 = &___block_descriptor_64_e8_32s40s48s56bs_e5_v8__0l;
+    local_2f0 = *(undefined8 *)(param_1 + 0x20);
+    local_300 = IVar11;
+    local_2f8 = IVar3;
+    local_2e8 = &local_2e0;
+    _dispatch_async(pdVar12,&local_320);
+  }
+LAB_10006a9a4:
+  if (*(long *)PTR____stack_chk_guard_1000a4088 != local_80) {
+                    /* WARNING: Subroutine does not return */
+    ___stack_chk_fail(0);
+  }
+  return;
+}
+
