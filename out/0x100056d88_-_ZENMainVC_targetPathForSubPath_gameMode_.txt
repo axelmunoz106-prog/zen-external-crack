@@ -1,0 +1,127 @@
+
+/* WARNING: Function: _objc_retain replaced with injection: _objc_retain_fixup */
+/* WARNING: Function: _objc_retainAutoreleasedReturnValue replaced with injection:
+   _objc_retain_fixup */
+/* WARNING: Function: _objc_release replaced with injection: _objc_release_fixup */
+/* WARNING: Function: _objc_autoreleaseReturnValue replaced with injection: _objc_retain_fixup */
+/* Function Stack Size: 0x20 bytes */
+
+ID ZENMainVC::targetPathForSubPath_gameMode_(ID param_1,SEL param_2,ID param_3,ID param_4)
+
+{
+  cfstringStruct *pcVar1;
+  int iVar2;
+  ID IVar3;
+  ID IVar4;
+  long lVar5;
+  char *pcVar6;
+  cfstringStruct *self;
+  long extraout_x1;
+  long extraout_x1_00;
+  undefined8 local_70;
+  undefined8 local_68;
+  
+  setLastTargetError_(param_1,"setLastTargetError:",0);
+  IVar3 = _objc_msgSend(param_3,"length");
+  if (IVar3 == 0) {
+    setLastTargetError_(param_1,"setLastTargetError:",0x1000ad940);
+    return 0;
+  }
+  IVar3 = _objc_msgSend(param_3,"hasPrefix:",&cf__);
+  if ((int)IVar3 != 0) {
+    param_3 = _objc_msgSend(param_3,"substringFromIndex:",1);
+  }
+  IVar3 = _objc_msgSend(param_4,"isEqualToString:",&cf_FFMAX);
+  pcVar1 = &cf_com_dts_freefiremax;
+  if ((int)IVar3 == 0) {
+    pcVar1 = &cf_com_dts_freefireth;
+  }
+  IVar3 = _objc_msgSend(param_3,"rangeOfString:",&cf_com_dts_freefireth_);
+  IVar4 = _objc_msgSend(param_3,"rangeOfString:",&cf_com_dts_freefiremax_);
+  lVar5 = extraout_x1;
+  if (IVar3 == 0x7fffffffffffffff) {
+    if (IVar4 != 0x7fffffffffffffff) {
+      lVar5 = extraout_x1_00;
+      IVar3 = IVar4;
+      goto LAB_100056f38;
+    }
+    IVar3 = _objc_msgSend(param_3,"isEqualToString:",&cf_com_dts_freefireth);
+    if (((IVar3 & 1) != 0) ||
+       (IVar3 = _objc_msgSend(param_3,"isEqualToString:",&cf_com_dts_freefiremax), (IVar3 & 1) != 0)
+       ) {
+      param_3 = (ID)&cf___;
+    }
+  }
+  else {
+LAB_100056f38:
+    param_3 = _objc_msgSend(param_3,"substringFromIndex:",IVar3 + lVar5);
+  }
+  IVar3 = _objc_msgSend(param_3,"hasPrefix:",&cf__);
+  if ((int)IVar3 != 0) {
+    do {
+      param_3 = _objc_msgSend(param_3,"substringFromIndex:",1);
+      IVar3 = _objc_msgSend(param_3,"hasPrefix:",&cf__);
+    } while ((IVar3 & 1) != 0);
+  }
+  iVar2 = _access("/private/var/mobile/Containers/Data/Application",4);
+  if (iVar2 == 0) {
+    local_68 = 0;
+    IVar3 = _ZENFindContainerForMode(pcVar1,param_4,&local_68);
+    IVar4 = _objc_msgSend(IVar3,"length");
+    if (IVar4 != 0) {
+      IVar4 = _objc_retainAutorelease(IVar3);
+      pcVar6 = (char *)_objc_msgSend(IVar4,"UTF8String");
+      iVar2 = _access(pcVar6,2);
+      if (iVar2 != 0) {
+        _FFWorseQueryPrepare();
+        _FFWorseQueryGrantPath(IVar3,0);
+      }
+      goto code_r0x0001000570d4;
+    }
+    iVar2 = _FFWorseQueryPrepare(0);
+  }
+  else {
+    iVar2 = _FFWorseQueryPrepare();
+  }
+  if (iVar2 != 0) {
+    local_70 = 0;
+    IVar3 = _ZENFindContainerForMode(pcVar1,param_4,&local_70);
+    IVar4 = _objc_msgSend(IVar3,"length");
+    if (IVar4 != 0) {
+      lVar5 = _FFWorseQueryGrantPath(IVar3,0);
+      if (-1 < lVar5) {
+code_r0x0001000570d4:
+        IVar3 = _objc_msgSend(IVar3,"stringByAppendingPathComponent:",param_3);
+        return IVar3;
+      }
+      IVar4 = _objc_retainAutorelease(IVar3);
+      pcVar6 = (char *)_objc_msgSend(IVar4,"UTF8String");
+      iVar2 = _access(pcVar6,2);
+      if (iVar2 == 0) goto code_r0x0001000570d4;
+    }
+  }
+  IVar3 = _FFWorseQueryDataContainerCandidate(pcVar1);
+  IVar4 = _objc_msgSend(IVar3,"length");
+  if (IVar4 != 0) {
+    lVar5 = _FFWorseQueryGrantPath(IVar3,0);
+    IVar4 = _ZENFoundContainers;
+    if (-1 < lVar5) {
+      _objc_sync_enter(_ZENFoundContainers);
+      _objc_msgSend(_ZENFoundContainers,"setObject:forKeyedSubscript:",IVar3,pcVar1);
+      _objc_sync_exit(IVar4);
+      IVar3 = _objc_msgSend(IVar3,"stringByAppendingPathComponent:",param_3);
+      goto LAB_100057208;
+    }
+  }
+  self = (cfstringStruct *)_FFWorseQueryFailureReason();
+  IVar3 = _objc_msgSend((ID)self,"length");
+  pcVar1 = &cf_Targetgrantfailed;
+  if (IVar3 != 0) {
+    pcVar1 = self;
+  }
+  setLastTargetError_(param_1,"setLastTargetError:",(ID)pcVar1);
+  IVar3 = 0;
+LAB_100057208:
+  return IVar3;
+}
+
