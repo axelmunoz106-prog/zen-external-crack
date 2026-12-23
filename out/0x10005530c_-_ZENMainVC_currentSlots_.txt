@@ -1,0 +1,196 @@
+
+/* WARNING: Function: _objc_retain replaced with injection: _objc_retain_fixup */
+/* WARNING: Function: _objc_autoreleaseReturnValue replaced with injection: _objc_retain_fixup */
+/* WARNING: Function: _objc_retainAutoreleasedReturnValue replaced with injection:
+   _objc_retain_fixup */
+/* WARNING: Function: _objc_release replaced with injection: _objc_release_fixup */
+/* Function Stack Size: 0x10 bytes */
+
+ID ZENMainVC::currentSlots(ID param_1,SEL param_2)
+
+{
+  ID IVar1;
+  ID IVar2;
+  cfstringStruct *pcVar3;
+  ID IVar4;
+  cfstringStruct *pcVar5;
+  char *op;
+  long lVar6;
+  undefined **ppuVar7;
+  ID IVar8;
+  ID IVar9;
+  ID self;
+  ID local_1c0;
+  char *local_1a8;
+  char *local_198;
+  ID local_140;
+  undefined8 local_130;
+  long lStack_128;
+  long *local_120;
+  undefined8 uStack_118;
+  undefined8 local_110;
+  undefined8 uStack_108;
+  undefined8 uStack_100;
+  undefined8 uStack_f8;
+  undefined1 auStack_f0 [128];
+  long local_70;
+  
+  local_70 = *(long *)PTR____stack_chk_guard_1000a4088;
+  if (*(ID *)(param_1 + (long)_cfg) == 0) {
+code_r0x000100055384:
+    IVar8 = *(ID *)PTR____NSArray0___1000a42d8;
+    local_1c0 = IVar8;
+    goto LAB_10005596c;
+  }
+  IVar8 = 0;
+  lVar6 = *(long *)(param_1 + (long)_tab);
+  if (lVar6 < 2) {
+    if (lVar6 == 0) {
+      ppuVar7 = &_OBJC_SELECTOR_REFERENCES__1197;
+      goto LAB_1000553d0;
+    }
+    if (lVar6 == 1) {
+      ppuVar7 = &_OBJC_SELECTOR_REFERENCES__1198;
+      goto LAB_1000553d0;
+    }
+  }
+  else {
+    if (lVar6 == 2) {
+      ppuVar7 = &_OBJC_SELECTOR_REFERENCES__1199;
+    }
+    else {
+      if (lVar6 != 3) {
+        if (lVar6 != 4) goto code_r0x0001000553e8;
+        goto code_r0x000100055384;
+      }
+      ppuVar7 = &_OBJC_SELECTOR_REFERENCES__1200;
+    }
+LAB_1000553d0:
+    IVar8 = _objc_msgSend(*(ID *)(param_1 + (long)_cfg),*ppuVar7);
+  }
+code_r0x0001000553e8:
+  local_1c0 = NSMutableArray::array((ID)&_OBJC_CLASS___NSMutableArray,"array");
+  IVar1 = selectedGameMode(param_1,"selectedGameMode");
+  IVar1 = _objc_msgSend(IVar1,"isEqualToString:",&cf_FFMAX);
+  IVar2 = NSUserDefaults::standardUserDefaults
+                    ((ID)&_OBJC_CLASS___NSUserDefaults,"standardUserDefaults");
+  pcVar3 = (cfstringStruct *)NSUserDefaults::stringForKey_(IVar2,"stringForKey:",&cf_zen_key_tier);
+  pcVar5 = &cf_premium;
+  if (pcVar3 != (cfstringStruct *)0x0) {
+    pcVar5 = pcVar3;
+  }
+  IVar2 = _objc_msgSend((ID)pcVar5,"lowercaseString");
+  uStack_108 = 0;
+  local_110 = 0;
+  uStack_f8 = 0;
+  uStack_100 = 0;
+  lStack_128 = 0;
+  local_130 = 0;
+  uStack_118 = 0;
+  local_120 = (long *)0x0;
+  local_140 = _objc_msgSend(IVar8,"countByEnumeratingWithState:objects:count:",&local_130,auStack_f0
+                            ,0x10);
+  if (local_140 != 0) {
+    lVar6 = *local_120;
+    do {
+      IVar9 = 0;
+      local_198 = "ffthPath";
+      local_1a8 = "ffmaxPath";
+      do {
+        if (*local_120 != lVar6) {
+          _objc_enumerationMutation(IVar8);
+        }
+        self = *(ID *)(lStack_128 + IVar9 * 8);
+        IVar4 = _objc_msgSend(self,"tier");
+        IVar4 = _objc_msgSend(IVar4,"length");
+        if (IVar4 == 0) {
+          pcVar5 = &cf_user;
+        }
+        else {
+          IVar4 = _objc_msgSend(self,"tier");
+          pcVar5 = (cfstringStruct *)_objc_msgSend(IVar4,"lowercaseString");
+        }
+        IVar4 = _objc_msgSend(IVar2,"isEqualToString:",&cf_free);
+        if ((int)IVar4 == 0) {
+          IVar4 = _objc_msgSend(IVar2,"isEqualToString:",&cf_admin);
+          if (((IVar4 & 1) != 0) ||
+             (IVar4 = _objc_msgSend((ID)pcVar5,"isEqualToString:",&cf_admin), (IVar4 & 1) == 0))
+          goto LAB_1000556e4;
+        }
+        else {
+          IVar4 = _objc_msgSend((ID)pcVar5,"isEqualToString:",&cf_free);
+          if ((IVar4 & 1) != 0) {
+LAB_1000556e4:
+            IVar4 = _objc_msgSend(self,"name");
+            if (IVar4 == 0) {
+              pcVar5 = &cf___;
+            }
+            else {
+              IVar4 = _objc_msgSend(self,"name");
+              pcVar5 = (cfstringStruct *)_objc_msgSend(IVar4,"uppercaseString");
+            }
+            IVar4 = _objc_msgSend(self,"desc");
+            if (IVar4 == 0) {
+              pcVar3 = &cf___;
+            }
+            else {
+              IVar4 = _objc_msgSend(self,"desc");
+              pcVar3 = (cfstringStruct *)_objc_msgSend(IVar4,"uppercaseString");
+            }
+            if ((int)IVar1 == 0) {
+              IVar4 = _objc_msgSend((ID)pcVar5,"containsString:",&cf_FFMAX);
+              if ((((((IVar4 & 1) == 0) &&
+                    (IVar4 = _objc_msgSend((ID)pcVar5,"containsString:",&cf_MAX), (IVar4 & 1) == 0))
+                   && (IVar4 = _objc_msgSend((ID)pcVar5,"hasSuffix:",&cf_MAX), (IVar4 & 1) == 0)) &&
+                  ((IVar4 = _objc_msgSend((ID)pcVar3,"containsString:",&cf_FFMAX), (IVar4 & 1) == 0
+                   && (IVar4 = _objc_msgSend((ID)pcVar3,"containsString:",&cf_MAX), (IVar4 & 1) == 0
+                      )))) &&
+                 (IVar4 = _objc_msgSend((ID)pcVar3,"hasSuffix:",&cf_MAX), (IVar4 & 1) == 0)) {
+                IVar4 = _objc_msgSend(self,"ffmaxPath");
+                IVar4 = _objc_msgSend(IVar4,"length");
+                if (IVar4 != 0) {
+                  op = local_198;
+                  goto LAB_100055858;
+                }
+                goto LAB_1000555ac;
+              }
+            }
+            else {
+              IVar4 = _objc_msgSend((ID)pcVar5,"containsString:",&cf_FFTH);
+              if ((((IVar4 & 1) == 0) &&
+                  (IVar4 = _objc_msgSend((ID)pcVar5,"containsString:",&cf_NORMAL), (IVar4 & 1) == 0)
+                  ) && ((IVar4 = _objc_msgSend((ID)pcVar3,"containsString:",&cf_FFTH),
+                        (IVar4 & 1) == 0 &&
+                        (IVar4 = _objc_msgSend((ID)pcVar3,"containsString:",&cf_NORMAL),
+                        (IVar4 & 1) == 0)))) {
+                IVar4 = _objc_msgSend(self,"ffthPath");
+                IVar4 = _objc_msgSend(IVar4,"length");
+                if (IVar4 != 0) {
+                  op = local_1a8;
+LAB_100055858:
+                  IVar4 = _objc_msgSend(self,op);
+                  IVar4 = _objc_msgSend(IVar4,"length");
+                  if (IVar4 == 0) goto LAB_1000555e0;
+                }
+LAB_1000555ac:
+                NSMutableArray::addObject_(local_1c0,"addObject:",self);
+              }
+            }
+          }
+        }
+LAB_1000555e0:
+        IVar9 = IVar9 + 1;
+      } while (local_140 != IVar9);
+      local_140 = _objc_msgSend(IVar8,"countByEnumeratingWithState:objects:count:",&local_130,
+                                auStack_f0,0x10);
+    } while (local_140 != 0);
+  }
+  IVar8 = 0;
+LAB_10005596c:
+  if (*(long *)PTR____stack_chk_guard_1000a4088 != local_70) {
+                    /* WARNING: Subroutine does not return */
+    ___stack_chk_fail(IVar8);
+  }
+  return local_1c0;
+}
+
