@@ -68,6 +68,15 @@ targets = [
     "-[ZENInjectorVC showFilesGate]",
     "-[ZENInjectorVC showBlockingGateWithTitle:message:canRetry:]",
     "-[ZENMainVC copyLicenseKeyTap:]",
+    "___21-[ZENAuthVC activate]_block_invoke",
+    "___21-[ZENAuthVC activate]_block_invoke_2",
+    "___21-[ZENAuthVC activate]_block_invoke_3",
+    "___45-[ZENInjectorVC verifySavedKeyDuringLoading:]_block_invoke",
+    "___45-[ZENInjectorVC verifySavedKeyDuringLoading:]_block_invoke_2",
+    "_ZENVerifyContainerMatchesGame",
+    "_ZENSignRequest",
+    "-[ZENMainVC loadConfig]",
+    "-[ZENInjectorVC viewDidLoad]",
 ]
 by_name = {n: v for n, v in S}
 for t in targets:
@@ -83,7 +92,9 @@ def run(args):
     return subprocess.run(REA + args, capture_output=True, text=True)
 
 
-def largest_string(o, best=[None]):
+def largest_string(o, best=None):
+    if best is None:
+        best = [None]
     if isinstance(o, dict):
         for v in o.values():
             largest_string(v, best)
@@ -114,7 +125,12 @@ for n, v in wanted:
         continue
     with open(fn, "w") as f:
         json.dump(d, f)
-    code = largest_string(d.get("normalized_result", d)) or ""
+    code = d.get("normalized_result")
+    if not isinstance(code, str):
+        code = largest_string(d.get("normalized_result", d)) or ""
     with open(fn.replace(".json", ".txt"), "w") as f:
         f.write(code)
     print(f"  saved {fn} len={len(code)}", flush=True)
+    subprocess.run(["git", "add", "out"], capture_output=True)
+    subprocess.run(["git", "commit", "-m", "Add REA decompilation output [skip ci]"], capture_output=True)
+    subprocess.run(["git", "push"], capture_output=True)
