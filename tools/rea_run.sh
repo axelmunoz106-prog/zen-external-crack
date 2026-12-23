@@ -26,7 +26,8 @@ export GHIDRA_INSTALL_DIR
 echo "GHIDRA_INSTALL_DIR=$GHIDRA_INSTALL_DIR"
 
 echo "== analyze =="
-$REA analyze "$EXE" --provider ghidra --json > rea_analyze.json 2> rea_analyze.err || true
+SNAP="$PWD/rea_snapshot.json"
+$REA analyze "$EXE" --provider ghidra --snapshot "$SNAP" --json > rea_analyze.json 2> rea_analyze.err || true
 head -c 1500 rea_analyze.err || true
 
 echo "== decompile help =="
@@ -34,7 +35,7 @@ $REA decompile --help 2>&1 | head -60 || true
 
 for sym in '-[ZENAuthVC activate]' '-[ZENInjectorVC verifySavedKeyDuringLoading:]' '-[ZENInjectorVC showAuth]' '-[ZENInjectorVC showMain]' '-[ZENInjectorVC showFilesGate]' '-[ZENInjectorVC showBlockingGateWithTitle:message:canRetry:]' '-[ZENMainVC copyLicenseKeyTap:]'; do
   echo "== decompile $sym =="
-  $REA decompile "$EXE" "$sym" --provider ghidra --json > d.json 2> d.err || true
+  $REA decompile "$EXE" --procedure="$sym" --provider ghidra --snapshot "$SNAP" --json > d.json 2> d.err || true
   head -c 800 d.err || true
   python3 - <<'PY'
 import json
@@ -60,3 +61,18 @@ def walk(o, path=""):
 walk(d.get('normalized_result', d))
 PY
 done
+
+echo "== search verify?key =="
+$REA search "$EXE" "verify?key" --provider ghidra --snapshot "$SNAP" --json > s.json 2> s.err || true
+head -c 800 s.err || true
+python3 - <<'PY'
+import json
+try:
+    d = json.load(open('s.json'))
+except Exception as e:
+    print("NO JSON:", e, open('s.json').read()[:1000])
+    raise SystemExit
+nr = d.get('normalized_result')
+print("type", type(nr).__name__)
+print(json.dumps(nr)[:4000])
+PY
