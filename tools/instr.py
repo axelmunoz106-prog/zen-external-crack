@@ -1,0 +1,58 @@
+import os, re, json, subprocess
+
+EXE = "work/Payload/ZENInjector.app/ZENInjector"
+REA = os.environ.get("REA_CMD", "npx -y rea-agents@latest").split()
+OUT = "out"
+os.makedirs(OUT, exist_ok=True)
+
+TARGETS = {
+    "activate2": "___21-[ZENAuthVC activate]_block_invoke_2",
+    "saved2": "___45-[ZENInjectorVC verifySavedKeyDuringLoading:]_block_invoke_2",
+}
+
+
+def run(args):
+    return subprocess.run(REA + args, capture_output=True, text=True)
+
+
+for short, sym in TARGETS.items():
+    print("== instructions", short, sym, flush=True)
+    p = run(["instructions", EXE, "--procedure=" + sym, "--provider", "ghidra", "--json"])
+    if p.returncode != 0:
+        print("ERR rc", p.returncode, p.stdout[:500], p.stderr[:500], flush=True)
+    try:
+        d = json.loads(p.stdout)
+    except Exception as e:
+        print("NO JSON", e, p.stdout[:800], flush=True)
+        continue
+    nr = d.get("normalized_result", d)
+    rows = None
+    if isinstance(nr, dict):
+        for k in ("instructions", "items", "rows", "procedures"):
+            if isinstance(nr.get(k), list):
+                rows = nr[k]
+                break
+        if rows is None:
+            print("KEYS", list(nr.keys())[:30], flush=True)
+            print(json.dumps(nr)[:1000], flush=True)
+            continue
+    elif isinstance(nr, list):
+        rows = nr
+    if rows is None:
+        print("NO ROWS", str(d)[:500], flush=True)
+        continue
+    lines = []
+    for r in rows:
+        if isinstance(r, dict):
+            addr = r.get("address") or r.get("addr")
+            text = r.get("disassembly") or r.get("text") or r.get("instruction") or r.get("mnemonic")
+            by = r.get("bytes") or r.get("raw_bytes")
+            lines.append(f"{addr}  {by}  {text}")
+        else:
+            lines.append(str(r))
+    data = "\n".join(lines)
+    fn = os.path.join(OUT, f"instr_{short}.txt")
+    with open(fn, "w") as f:
+        f.write(data + "\n")
+    print("wrote", fn, len(rows), flush=True)
+    print(data[:20000], flush=True)
