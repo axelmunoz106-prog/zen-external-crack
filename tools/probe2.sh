@@ -16,6 +16,9 @@ curl -sS -m 15 -o /tmp/sc -w 'slot-cover 3/1 -> %{http_code} %{size_download} %{
 echo "config now:"
 curl -sS -m 20 "$BASE/config?device=TEST123&t=$(date +%s)" | head -c 1200; echo
 
+echo "=== config with X-Bin-Hash/UA ==="
+curl -sS -m 20 -A "ZENInjectorApp/3.0" -H "X-Bin-Hash: " -H "X-Auth-Key: FREEFIRE" "$BASE/config?device=TEST123&t=$(date +%s)" | head -c 1500; echo
+
 echo "=== paths ==="
 for p in config slots aims options api/config api/slots api/options api/version api/usage/ping version health media; do
   code=$(curl -sS -m 10 -o /tmp/r -w '%{http_code}' "$BASE/$p" || true)

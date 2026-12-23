@@ -88,6 +88,9 @@ targets = [
     "-[ZENMainVC applyOptionLocks]",
     "+[ZENConfig slotFrom:]",
     "-[ZENMainVC refreshAimNote]",
+    "-[ZENMainVC doInject:dir:optNum:ip:]",
+    "-[ZENSlotCell configure:idx:]",
+    "-[ZENSlotCell injectTap:]",
 ]
 by_name = {n: v for n, v in S}
 for t in targets:
@@ -126,7 +129,7 @@ for n, v in wanted:
         continue
     print("== decompile", addr, n, flush=True)
     args = ["decompile", EXE, addr, "--provider", "ghidra", "--json"]
-    if n == "-[ZENInjectorVC showLoadingScreen]":
+    if n in ("-[ZENInjectorVC showLoadingScreen]", "-[ZENMainVC doInject:dir:optNum:ip:]"):
         args += ["--detail", "complete"]
     p = run(args)
     try:
