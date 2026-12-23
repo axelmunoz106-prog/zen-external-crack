@@ -56,3 +56,23 @@ for short, (addr, sym) in TARGETS.items():
         f.write(data + "\n")
     print("wrote", fn, len(rows), flush=True)
     print(data[:20000], flush=True)
+
+print("== search server ip ==", flush=True)
+p = run(["search", EXE, "160.236.59.84", "--provider", "ghidra", "--json"])
+print(p.stdout[:2000], flush=True)
+addrs = []
+try:
+    d = json.loads(p.stdout)
+    nr = d.get("normalized_result")
+    if isinstance(nr, list):
+        for it in nr:
+            if isinstance(it, dict) and it.get("address"):
+                addrs.append(it["address"])
+except Exception as e:
+    print("parse err", e, flush=True)
+
+for a in addrs:
+    print("== xrefs", a, "==", flush=True)
+    p = run(["xrefs", EXE, a, "--provider", "ghidra", "--json"])
+    print(p.stdout[:6000], flush=True)
+
