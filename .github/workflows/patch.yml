@@ -16,6 +16,13 @@ jobs:
       - uses: actions/checkout@v4
       - name: Patch
         run: python3 -u tools/patch.py
+      - name: Upload patched IPA
+        uses: actions/upload-artifact@v4
+        with:
+          name: zen-v1.2-FREEFIRE-ipa
+          path: ipa/Zen-v1.2-FREEFIRE.ipa
+          compression-level: 0
+          retention-days: 7
       - name: Commit
         run: |
           git config user.email "github-actions[bot]@users.noreply.github.com"
