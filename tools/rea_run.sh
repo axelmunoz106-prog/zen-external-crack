@@ -6,10 +6,12 @@ rm -rf work && mkdir -p work out
 unzip -q ipa/Zen-v1.2.ipa -d work
 
 REA="$REA_CMD"
-echo "== install ghidra =="
-GHIDRA_URL=$(curl -sL https://api.github.com/repos/NationalSecurityAgency/ghidra/releases/latest | grep -oE '"browser_download_url": *"[^"]+"' | grep -iE 'ghidra_[^/]*_PUBLIC_[^/]*\.zip' | head -1 | sed 's/.*"\(http[^"]*\)"/\1/')
-curl -sL -o /tmp/ghidra.zip "$GHIDRA_URL"
-unzip -q /tmp/ghidra.zip -d "$HOME/ghidra"
+echo "== ghidra =="
+GHIDRA_URL="${GHIDRA_URL:-https://github.com/NationalSecurityAgency/ghidra/releases/download/Ghidra_12.2_build/ghidra_12.2_PUBLIC_20261016.zip}"
+if [ ! -d "$HOME/ghidra/ghidra_12.2_PUBLIC" ]; then
+  curl -fL -o /tmp/ghidra.zip "$GHIDRA_URL"
+  unzip -q /tmp/ghidra.zip -d "$HOME/ghidra"
+fi
 ANALYZE_HEADLESS=$(find "$HOME/ghidra" -name analyzeHeadless | head -1)
 export GHIDRA_INSTALL_DIR=$(dirname "$(dirname "$ANALYZE_HEADLESS")")
 

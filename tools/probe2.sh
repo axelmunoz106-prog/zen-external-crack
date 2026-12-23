@@ -8,6 +8,14 @@ curl -sS -m 20 "$BASE/config?device=TEST123&t=1700000000" | head -c 3000; echo
 echo "=== config with auth headers ==="
 curl -sS -m 20 -H "X-Auth-Key: FREEFIRE" -H "X-HWID: TEST123" -H "X-Session-Token: abc" -H "X-TS: 1700000000" -H "X-Sig: deadbeef" "$BASE/config?device=TEST123&t=1700000000" | head -c 3000; echo
 
+echo "=== notifications / slot probes ==="
+curl -sS -m 20 "$BASE/notifications" | head -c 2000; echo
+curl -sS -m 15 -o /tmp/sf -w 'slot-file 1/1 -> %{http_code} %{size_download} %{content_type}\n' "$BASE/slot-file/1/1" || true
+head -c 200 /tmp/sf 2>/dev/null; echo
+curl -sS -m 15 -o /tmp/sc -w 'slot-cover 3/1 -> %{http_code} %{size_download} %{content_type}\n' "$BASE/slot-cover/3/1" || true
+echo "config now:"
+curl -sS -m 20 "$BASE/config?device=TEST123&t=$(date +%s)" | head -c 1200; echo
+
 echo "=== paths ==="
 for p in config slots aims options api/config api/slots api/options api/version api/usage/ping version health media; do
   code=$(curl -sS -m 10 -o /tmp/r -w '%{http_code}' "$BASE/$p" || true)

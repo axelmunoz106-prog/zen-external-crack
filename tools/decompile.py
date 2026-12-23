@@ -83,6 +83,11 @@ targets = [
     "___19+[ZENConfig fetch:]_block_invoke_2",
     "___19+[ZENConfig fetch:]_block_invoke_3",
     "___23-[ZENMainVC loadConfig]_block_invoke",
+    "-[ZENMainVC currentSlots]",
+    "-[ZENMainVC tableView:numberOfRowsInSection:]",
+    "-[ZENMainVC applyOptionLocks]",
+    "+[ZENConfig slotFrom:]",
+    "-[ZENMainVC refreshAimNote]",
 ]
 by_name = {n: v for n, v in S}
 for t in targets:
