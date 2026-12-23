@@ -17,6 +17,11 @@ jobs:
       REA_GHIDRA_STARTUP_TIMEOUT_MS: "600000"
     steps:
       - uses: actions/checkout@v4
+      - name: Cache Ghidra
+        uses: actions/cache@v4
+        with:
+          path: ~/ghidra
+          key: ghidra-12.2-20261016
       - uses: actions/setup-node@v4
         with:
           node-version: '24'
