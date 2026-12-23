@@ -91,6 +91,16 @@ targets = [
     "-[ZENMainVC doInject:dir:optNum:ip:]",
     "-[ZENSlotCell configure:idx:]",
     "-[ZENSlotCell injectTap:]",
+    "___36-[ZENMainVC doInject:dir:optNum:ip:]_block_invoke",
+    "___36-[ZENMainVC doInject:dir:optNum:ip:]_block_invoke.1630",
+    "___36-[ZENMainVC doInject:dir:optNum:ip:]_block_invoke_2",
+    "___36-[ZENMainVC doInject:dir:optNum:ip:]_block_invoke.1593",
+    "___36-[ZENMainVC doInject:dir:optNum:ip:]_block_invoke_2.1614",
+    "___36-[ZENMainVC doInject:dir:optNum:ip:]_block_invoke_3",
+    "_ZENExtractZipFileWithBackup",
+    "_ZENWriteDataToTarget",
+    "_ZENBackupOriginalFileIfNeeded",
+    "-[ZENMainVC targetPathForSubPath:gameMode:]",
 ]
 by_name = {n: v for n, v in S}
 for t in targets:
@@ -129,7 +139,11 @@ for n, v in wanted:
         continue
     print("== decompile", addr, n, flush=True)
     args = ["decompile", EXE, addr, "--provider", "ghidra", "--json"]
-    if n in ("-[ZENInjectorVC showLoadingScreen]", "-[ZENMainVC doInject:dir:optNum:ip:]"):
+    if n.startswith("___36-[ZENMainVC doInject") or n in (
+        "-[ZENInjectorVC showLoadingScreen]", "-[ZENMainVC doInject:dir:optNum:ip:]",
+        "_ZENExtractZipFileWithBackup", "_ZENWriteDataToTarget", "_ZENBackupOriginalFileIfNeeded",
+        "-[ZENMainVC targetPathForSubPath:gameMode:]",
+    ):
         args += ["--detail", "complete"]
     p = run(args)
     try:
