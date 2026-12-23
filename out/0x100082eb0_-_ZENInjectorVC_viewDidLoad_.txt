@@ -1,0 +1,37 @@
+
+/* WARNING: Function: _objc_retainAutoreleasedReturnValue replaced with injection:
+   _objc_retain_fixup */
+/* WARNING: Function: _objc_release replaced with injection: _objc_release_fixup */
+/* Function Stack Size: 0x10 bytes */
+
+void ZENInjectorVC::viewDidLoad(ID param_1,SEL param_2)
+
+{
+  ID IVar1;
+  ID self;
+  undefined8 extraout_d0;
+  undefined8 in_d1;
+  undefined8 in_d2;
+  undefined8 in_d3;
+  ID local_60;
+  class_t *pcStack_58;
+  
+  pcStack_58 = &objc::class_t::ZENInjectorVC;
+  local_60 = param_1;
+  UIViewController::viewDidLoad((ID)&local_60,"viewDidLoad");
+  IVar1 = UIScreen::mainScreen((ID)&_OBJC_CLASS___UIScreen,"mainScreen");
+  UIScreen::bounds(IVar1,"bounds");
+  IVar1 = _objc_msgSend(param_1,"view");
+  _objc_msgSend(IVar1,"setFrame:",extraout_d0,in_d1,in_d2,in_d3);
+  IVar1 = UIColor::whiteColor((ID)&_OBJC_CLASS___UIColor,"whiteColor");
+  self = _objc_msgSend(param_1,"view");
+  _objc_msgSend(self,"setBackgroundColor:",IVar1);
+  IVar1 = UNUserNotificationCenter::currentNotificationCenter
+                    ((ID)&_OBJC_CLASS___UNUserNotificationCenter,"currentNotificationCenter");
+  UNUserNotificationCenter::requestAuthorizationWithOptions_completionHandler_
+            (IVar1,"requestAuthorizationWithOptions:completionHandler:",7,
+             &___block_literal_global_2580);
+  showLoadingScreen(param_1,"showLoadingScreen");
+  return;
+}
+

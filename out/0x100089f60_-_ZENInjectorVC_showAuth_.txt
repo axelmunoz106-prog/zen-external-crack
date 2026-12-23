@@ -2,81 +2,99 @@
 /* WARNING: Function: _objc_retainAutoreleasedReturnValue replaced with injection:
    _objc_retain_fixup */
 /* WARNING: Function: _objc_release replaced with injection: _objc_release_fixup */
-/* WARNING: Function: _objc_retain replaced with injection: _objc_retain_fixup */
 /* Function Stack Size: 0x10 bytes */
 
-void ZENAuthVC::activate(ID param_1,SEL param_2)
+void ZENInjectorVC::showAuth(ID param_1,SEL param_2)
 
 {
   ID IVar1;
   ID IVar2;
-  ID IVar3;
-  long lVar4;
-  undefined *local_90;
-  undefined8 local_88;
-  code *local_80;
-  undefined *puStack_78;
-  ID local_70;
-  ID local_68;
+  ID self;
+  undefined4 uVar3;
+  undefined1 *puVar4;
+  long lVar5;
+  ID IVar6;
+  ID self_00;
+  undefined8 extraout_d0;
+  undefined8 in_d1;
+  undefined8 in_d2;
+  undefined8 in_d3;
+  undefined *local_180;
+  undefined8 local_178;
+  code *local_170;
+  undefined *puStack_168;
+  undefined1 auStack_160 [8];
+  undefined1 auStack_158 [8];
+  undefined8 local_150;
+  long lStack_148;
+  long *local_140;
+  undefined8 uStack_138;
+  undefined8 local_130;
+  undefined8 uStack_128;
+  undefined8 uStack_120;
+  undefined8 uStack_118;
+  undefined1 auStack_110 [128];
+  long local_90;
   
-  IVar1 = _objc_msgSend(*(ID *)(param_1 + (long)_f),"text");
-  IVar2 = NSCharacterSet::whitespaceAndNewlineCharacterSet
-                    ((ID)&_OBJC_CLASS___NSCharacterSet,"whitespaceAndNewlineCharacterSet");
-  IVar1 = _objc_msgSend(IVar1,"stringByTrimmingCharactersInSet:",IVar2);
-  IVar2 = _objc_msgSend(IVar1,"length");
-  if (IVar2 == 0) {
-    shakeCard(param_1,"shakeCard");
-    lVar4 = (long)_msg;
-    _objc_msgSend(*(ID *)(param_1 + lVar4),"setText:",&cf_>Error_Enterlicensekey);
-    IVar1 = UIColor::systemYellowColor((ID)&_OBJC_CLASS___UIColor,"systemYellowColor");
-    _objc_msgSend(*(ID *)(param_1 + lVar4),"setTextColor:",IVar1);
+  local_90 = *(long *)PTR____stack_chk_guard_1000a4088;
+  lStack_148 = 0;
+  local_150 = 0;
+  uStack_138 = 0;
+  local_140 = (long *)0x0;
+  uStack_128 = 0;
+  local_130 = 0;
+  uStack_118 = 0;
+  uStack_120 = 0;
+  IVar1 = _objc_msgSend(param_1,"childViewControllers");
+  puVar4 = auStack_110;
+  IVar2 = _objc_msgSend(IVar1,"countByEnumeratingWithState:objects:count:",&local_150,puVar4,0x10);
+  uVar3 = SUB84(puVar4,0);
+  if (IVar2 != 0) {
+    lVar5 = *local_140;
+    do {
+      IVar6 = 0;
+      do {
+        if (*local_140 != lVar5) {
+          _objc_enumerationMutation(IVar1);
+        }
+        self_00 = *(ID *)(lStack_148 + IVar6 * 8);
+        _objc_msgSend(self_00,"willMoveToParentViewController:",0);
+        self = _objc_msgSend(self_00,"view");
+        _objc_msgSend(self,"removeFromSuperview");
+        _objc_msgSend(self_00,"removeFromParentViewController");
+        IVar6 = IVar6 + 1;
+      } while (IVar2 != IVar6);
+      puVar4 = auStack_110;
+      IVar2 = _objc_msgSend(IVar1,"countByEnumeratingWithState:objects:count:",&local_150,puVar4,
+                            0x10);
+      uVar3 = SUB84(puVar4,0);
+    } while (IVar2 != 0);
   }
-  else {
-    _ZENGetHWID();
-    _objc_msgSend(*(ID *)(param_1 + (long)_sp),"startAnimating");
-    _objc_msgSend(*(ID *)(param_1 + (long)_btn),"setEnabled:",0);
-    lVar4 = (long)_msg;
-    _objc_msgSend(*(ID *)(param_1 + lVar4),"setText:",&cf_>Verifyinglicenseonauthnode___);
-    IVar2 = UIColor::colorWithWhite_alpha_
-                      ((ID)&_OBJC_CLASS___UIColor,"colorWithWhite:alpha:",0x3fbeb851eb851eb8,
-                       0x3ff0000000000000);
-    _objc_msgSend(*(ID *)(param_1 + lVar4),"setTextColor:",IVar2);
-    IVar2 = _ZENDeviceModelName(0);
-    IVar3 = NSCharacterSet::URLQueryAllowedCharacterSet
-                      ((ID)&_OBJC_CLASS___NSCharacterSet,"URLQueryAllowedCharacterSet");
-    _objc_msgSend(IVar2,"stringByAddingPercentEncodingWithAllowedCharacters:",IVar3);
-    IVar2 = UIDevice::currentDevice((ID)&_OBJC_CLASS___UIDevice,"currentDevice");
-    IVar2 = UIDevice::systemVersion(IVar2,"systemVersion");
-    IVar3 = NSCharacterSet::URLQueryAllowedCharacterSet
-                      ((ID)&_OBJC_CLASS___NSCharacterSet,"URLQueryAllowedCharacterSet");
-    UIDevice::stringByAddingPercentEncodingWithAllowedCharacters_
-              (IVar2,"stringByAddingPercentEncodingWithAllowedCharacters:",IVar3);
-    IVar2 = NSCharacterSet::URLQueryAllowedCharacterSet
-                      ((ID)&_OBJC_CLASS___NSCharacterSet,"URLQueryAllowedCharacterSet");
-    _objc_msgSend(IVar1,"stringByAddingPercentEncodingWithAllowedCharacters:",IVar2);
-    IVar2 = NSString::stringWithFormat_
-                      ((ID)&_OBJC_CLASS___NSString,"stringWithFormat:",
-                       &cf____verify_key____device____model____ios___);
-    IVar2 = NSURL::URLWithString_((ID)&_OBJC_CLASS___NSURL,"URLWithString:",IVar2);
-    IVar2 = NSMutableURLRequest::requestWithURL_
-                      ((ID)&_OBJC_CLASS___NSMutableURLRequest,"requestWithURL:",IVar2);
-    NSMutableURLRequest::setCachePolicy_(IVar2,"setCachePolicy:",1);
-    NSMutableURLRequest::setValue_forHTTPHeaderField_
-              (IVar2,"setValue:forHTTPHeaderField:",&cf___,&cf_X_Bin_Hash);
-    NSMutableURLRequest::setValue_forHTTPHeaderField_
-              (IVar2,"setValue:forHTTPHeaderField:",&cf_ZENInjectorApp_3_0,&cf_User_Agent);
-    IVar3 = NSURLSession::sharedSession((ID)&_OBJC_CLASS___NSURLSession,"sharedSession");
-    local_90 = PTR___NSConcreteStackBlock_1000a4028;
-    local_88 = 0xc2000000;
-    local_80 = ___21__ZENAuthVC_activate__block_invoke;
-    puStack_78 = &
-                 ___block_descriptor_48_e8_32s40s_e46_v32__0__NSData_8__NSURLResponse_16__NSError_24l
-    ;
-    local_70 = param_1;
-    local_68 = IVar1;
-    IVar1 = NSURLSession::dataTaskWithRequest_completionHandler_
-                      (IVar3,"dataTaskWithRequest:completionHandler:",IVar2,&local_90);
-    NSURLSession::resume(IVar1,"resume");
+  IVar1 = _objc_msgSend((ID)&objc::class_t::ZENAuthVC,"new");
+  _objc_initWeak(auStack_158,param_1);
+  local_180 = PTR___NSConcreteStackBlock_1000a4028;
+  local_178 = 0xc2000000;
+  local_170 = ___25__ZENInjectorVC_showAuth__block_invoke;
+  puStack_168 = &___block_descriptor_40_e8_32w_e5_v8__0l;
+  _objc_copyWeak(auStack_160,auStack_158);
+  ZENAuthVC::setOnAuth_(IVar1,"setOnAuth:",(ID)&local_180,uVar3);
+  _objc_msgSend(param_1,"addChildViewController:",IVar1);
+  IVar2 = _objc_msgSend(param_1,"view");
+  _objc_msgSend(IVar2,"bounds");
+  IVar2 = _objc_msgSend(IVar1,"view");
+  _objc_msgSend(IVar2,"setFrame:",extraout_d0,in_d1,in_d2,in_d3);
+  IVar2 = _objc_msgSend(IVar1,"view");
+  _objc_msgSend(IVar2,"setAutoresizingMask:",0x12);
+  IVar2 = _objc_msgSend(param_1,"view");
+  IVar6 = _objc_msgSend(IVar1,"view");
+  _objc_msgSend(IVar2,"insertSubview:atIndex:",IVar6,0);
+  _objc_msgSend(IVar1,"didMoveToParentViewController:",param_1);
+  _objc_msgSend(param_1,"setNeedsStatusBarAppearanceUpdate");
+  _objc_destroyWeak(auStack_160);
+  _objc_destroyWeak(auStack_158);
+  if (*(long *)PTR____stack_chk_guard_1000a4088 != local_90) {
+                    /* WARNING: Subroutine does not return */
+    ___stack_chk_fail(0);
   }
   return;
 }

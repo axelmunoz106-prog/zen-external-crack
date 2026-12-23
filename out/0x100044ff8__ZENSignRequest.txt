@@ -1,0 +1,100 @@
+
+/* WARNING: Function: _objc_retain replaced with injection: _objc_retain_fixup */
+/* WARNING: Function: _objc_retainAutoreleasedReturnValue replaced with injection:
+   _objc_retain_fixup */
+/* WARNING: Function: _objc_release replaced with injection: _objc_release_fixup */
+
+void _ZENSignRequest(ID param_1,ID param_2)
+
+{
+  cfstringStruct *self;
+  ID IVar1;
+  cfstringStruct *pcVar2;
+  cfstringStruct *pcVar3;
+  cfstringStruct *pcVar4;
+  ID IVar5;
+  ID IVar6;
+  ID IVar7;
+  void *key;
+  void *data;
+  long lVar8;
+  undefined1 local_88 [32];
+  long local_68;
+  
+  local_68 = *(long *)PTR____stack_chk_guard_1000a4088;
+  if ((param_1 != 0) && (IVar1 = _objc_msgSend(param_2,"length"), IVar1 != 0)) {
+    IVar1 = NSUserDefaults::standardUserDefaults
+                      ((ID)&_OBJC_CLASS___NSUserDefaults,"standardUserDefaults");
+    pcVar2 = (cfstringStruct *)
+             NSUserDefaults::stringForKey_(IVar1,"stringForKey:",&cf_zen_session_key_v2);
+    self = &cf___;
+    if (pcVar2 != (cfstringStruct *)0x0) {
+      self = pcVar2;
+    }
+    IVar1 = NSUserDefaults::standardUserDefaults
+                      ((ID)&_OBJC_CLASS___NSUserDefaults,"standardUserDefaults");
+    pcVar3 = (cfstringStruct *)
+             NSUserDefaults::stringForKey_(IVar1,"stringForKey:",&cf_zen_session_token_v2);
+    pcVar2 = &cf___;
+    if (pcVar3 != (cfstringStruct *)0x0) {
+      pcVar2 = pcVar3;
+    }
+    IVar1 = NSUserDefaults::standardUserDefaults
+                      ((ID)&_OBJC_CLASS___NSUserDefaults,"standardUserDefaults");
+    pcVar4 = (cfstringStruct *)
+             NSUserDefaults::stringForKey_(IVar1,"stringForKey:",&cf_zen_session_enc_key_v2);
+    pcVar3 = &cf___;
+    if (pcVar4 != (cfstringStruct *)0x0) {
+      pcVar3 = pcVar4;
+    }
+    IVar1 = _objc_msgSend((ID)self,"length");
+    if (((IVar1 != 0) && (IVar1 = _objc_msgSend((ID)pcVar2,"length"), IVar1 != 0)) &&
+       (IVar1 = _objc_msgSend((ID)pcVar3,"length"), IVar1 != 0)) {
+      IVar1 = NSDate::date((ID)&_OBJC_CLASS___NSDate,"date");
+      NSDate::timeIntervalSince1970(IVar1,"timeIntervalSince1970");
+      IVar1 = NSString::stringWithFormat_((ID)&_OBJC_CLASS___NSString,"stringWithFormat:",&cf__ld);
+      IVar5 = _objc_msgSend(param_1,"URL");
+      IVar5 = _objc_msgSend(IVar5,"path");
+      IVar5 = _objc_msgSend(IVar5,"length");
+      if (IVar5 != 0) {
+        IVar5 = _objc_msgSend(param_1,"URL");
+        _objc_msgSend(IVar5,"path");
+      }
+      IVar5 = NSString::stringWithFormat_
+                        ((ID)&_OBJC_CLASS___NSString,"stringWithFormat:",&cf____________);
+      IVar6 = _objc_msgSend((ID)pcVar3,"dataUsingEncoding:",4);
+      if (IVar6 == 0) {
+        IVar6 = NSData::data((ID)&_OBJC_CLASS___NSData,"data");
+      }
+      IVar5 = NSString::dataUsingEncoding_(IVar5,"dataUsingEncoding:",4);
+      if (IVar5 == 0) {
+        IVar5 = NSData::data((ID)&_OBJC_CLASS___NSData,"data");
+      }
+      IVar7 = _objc_retainAutorelease(IVar6);
+      key = (void *)_objc_msgSend(IVar7,"bytes");
+      IVar6 = _objc_msgSend(IVar6,"length");
+      IVar7 = _objc_retainAutorelease(IVar5);
+      data = (void *)_objc_msgSend(IVar7,"bytes");
+      IVar5 = NSString::length(IVar5,"length");
+      _CCHmac(2,key,IVar6,data,IVar5,local_88);
+      IVar5 = NSMutableString::stringWithCapacity_
+                        ((ID)&_OBJC_CLASS___NSMutableString,"stringWithCapacity:",0x40);
+      lVar8 = 0;
+      do {
+        NSMutableString::appendFormat_(IVar5,"appendFormat:",&cf__02x);
+        lVar8 = lVar8 + 1;
+      } while (lVar8 != 0x20);
+      _objc_msgSend(param_1,"setValue:forHTTPHeaderField:",self,&cf_X_Auth_Key);
+      _objc_msgSend(param_1,"setValue:forHTTPHeaderField:",param_2,&cf_X_HWID);
+      _objc_msgSend(param_1,"setValue:forHTTPHeaderField:",pcVar2,&cf_X_Session_Token);
+      _objc_msgSend(param_1,"setValue:forHTTPHeaderField:",IVar1,&cf_X_TS);
+      _objc_msgSend(param_1,"setValue:forHTTPHeaderField:",IVar5,&cf_X_Sig);
+    }
+  }
+  if (*(long *)PTR____stack_chk_guard_1000a4088 != local_68) {
+                    /* WARNING: Subroutine does not return */
+    ___stack_chk_fail(0);
+  }
+  return;
+}
+

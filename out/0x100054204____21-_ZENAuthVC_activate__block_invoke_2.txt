@@ -1,0 +1,167 @@
+
+/* WARNING: Function: _objc_retainAutoreleasedReturnValue replaced with injection:
+   _objc_retain_fixup */
+/* WARNING: Function: _objc_release replaced with injection: _objc_release_fixup */
+/* WARNING: Function: _objc_retain replaced with injection: _objc_retain_fixup */
+
+undefined8 ___21__ZENAuthVC_activate__block_invoke_2(long param_1)
+
+{
+  ID IVar1;
+  ID IVar2;
+  ID IVar3;
+  cfstringStruct *pcVar4;
+  dispatch_time_t dVar5;
+  long lVar6;
+  cfstringStruct *pcVar7;
+  cfstringStruct *pcVar8;
+  cfstringStruct *local_90;
+  undefined *local_88;
+  undefined8 local_80;
+  code *local_78;
+  undefined *puStack_70;
+  undefined8 local_68;
+  
+  _objc_msgSend(*(ID *)(*(long *)(param_1 + 0x20) + (long)ZENAuthVC::_sp),"stopAnimating");
+  _objc_msgSend(*(ID *)(*(long *)(param_1 + 0x20) + (long)ZENAuthVC::_btn),"setEnabled:",1);
+  if ((*(long *)(param_1 + 0x28) == 0) || (*(long *)(param_1 + 0x30) != 0)) {
+    _objc_msgSend(*(ID *)(param_1 + 0x20),"shakeCard");
+    lVar6 = (long)ZENAuthVC::_msg;
+    _objc_msgSend(*(ID *)(*(long *)(param_1 + 0x20) + lVar6),"setText:",&cf_>Serverconnectionfailed)
+    ;
+    IVar1 = _objc_msgSend((ID)&_OBJC_CLASS___UIColor,"systemRedColor");
+    _objc_msgSend(*(ID *)(*(long *)(param_1 + 0x20) + lVar6),"setTextColor:",IVar1);
+    return 0;
+  }
+  IVar1 = _objc_msgSend((ID)&_OBJC_CLASS___NSJSONSerialization,"JSONObjectWithData:options:error:",
+                        *(long *)(param_1 + 0x28),0,0);
+  IVar2 = _objc_msgSend(IVar1,"objectForKeyedSubscript:",&cf_valid);
+  IVar2 = _objc_msgSend(IVar2,"boolValue");
+  if ((int)IVar2 == 0) {
+    _objc_msgSend(*(ID *)(param_1 + 0x20),"shakeCard");
+    IVar2 = _objc_msgSend(IVar1,"objectForKeyedSubscript:",&cf_device_banned);
+    IVar2 = _objc_msgSend(IVar2,"boolValue");
+    if ((int)IVar2 == 0) {
+      _objc_msgSend(IVar1,"objectForKeyedSubscript:",&cf_reason);
+      IVar1 = _objc_msgSend((ID)&_OBJC_CLASS___NSString,"stringWithFormat:",&cf_>AccessDenied___);
+      lVar6 = (long)ZENAuthVC::_msg;
+      _objc_msgSend(*(ID *)(*(long *)(param_1 + 0x20) + lVar6),"setText:",IVar1);
+    }
+    else {
+      lVar6 = (long)ZENAuthVC::_msg;
+      _objc_msgSend(*(ID *)(*(long *)(param_1 + 0x20) + lVar6),"setText:",
+                    &cf_>DEVICEPERMANENTLYBANNED);
+    }
+    IVar1 = _objc_msgSend((ID)&_OBJC_CLASS___UIColor,"systemRedColor");
+    _objc_msgSend(*(ID *)(*(long *)(param_1 + 0x20) + lVar6),"setTextColor:",IVar1);
+  }
+  else {
+    IVar2 = _objc_msgSend(IVar1,"objectForKeyedSubscript:",&cf_session_token);
+    IVar3 = _objc_msgSend((ID)&_OBJC_CLASS___NSString,"class");
+    IVar2 = _objc_msgSend(IVar2,"isKindOfClass:",IVar3);
+    if ((int)IVar2 == 0) {
+      local_90 = &cf___;
+    }
+    else {
+      local_90 = (cfstringStruct *)_objc_msgSend(IVar1,"objectForKeyedSubscript:",&cf_session_token)
+      ;
+    }
+    IVar2 = _objc_msgSend(IVar1,"objectForKeyedSubscript:",&cf_enc_key);
+    IVar3 = _objc_msgSend((ID)&_OBJC_CLASS___NSString,"class");
+    IVar2 = _objc_msgSend(IVar2,"isKindOfClass:",IVar3);
+    pcVar8 = &cf___;
+    if ((int)IVar2 != 0) {
+      pcVar8 = (cfstringStruct *)_objc_msgSend(IVar1,"objectForKeyedSubscript:",&cf_enc_key);
+    }
+    pcVar7 = *(cfstringStruct **)(param_1 + 0x38);
+    IVar2 = _objc_msgSend((ID)&_OBJC_CLASS___NSUserDefaults,"standardUserDefaults");
+    pcVar4 = &cf___;
+    if (pcVar7 != (cfstringStruct *)0x0) {
+      pcVar4 = pcVar7;
+    }
+    _objc_msgSend(IVar2,"setObject:forKey:",pcVar4,&cf_zen_session_key_v2);
+    pcVar4 = &cf___;
+    if (local_90 != (cfstringStruct *)0x0) {
+      pcVar4 = local_90;
+    }
+    _objc_msgSend(IVar2,"setObject:forKey:",pcVar4,&cf_zen_session_token_v2);
+    pcVar4 = &cf___;
+    if (pcVar8 != (cfstringStruct *)0x0) {
+      pcVar4 = pcVar8;
+    }
+    _objc_msgSend(IVar2,"setObject:forKey:",pcVar4,&cf_zen_session_enc_key_v2);
+    _objc_msgSend(IVar2,"synchronize");
+    IVar2 = _objc_msgSend((ID)&_OBJC_CLASS___NSUserDefaults,"standardUserDefaults");
+    _objc_msgSend(IVar2,"setObject:forKey:",*(undefined8 *)(param_1 + 0x38),&cf_zen_auth_key_v1);
+    IVar2 = _objc_msgSend((ID)&_OBJC_CLASS___NSUserDefaults,"standardUserDefaults");
+    _objc_msgSend(IVar2,"setBool:forKey:",1,&cf_zen_save_key_toggle);
+    IVar2 = _objc_msgSend((ID)&_OBJC_CLASS___NSUserDefaults,"standardUserDefaults");
+    pcVar4 = (cfstringStruct *)_objc_msgSend(IVar1,"objectForKeyedSubscript:",&cf_created_at);
+    pcVar8 = &cf_N_A;
+    if (pcVar4 != (cfstringStruct *)0x0) {
+      pcVar8 = pcVar4;
+    }
+    _objc_msgSend(IVar2,"setObject:forKey:",pcVar8,&cf_zen_key_created_at);
+    IVar2 = _objc_msgSend((ID)&_OBJC_CLASS___NSUserDefaults,"standardUserDefaults");
+    pcVar4 = (cfstringStruct *)_objc_msgSend(IVar1,"objectForKeyedSubscript:",&cf_expires_at);
+    pcVar8 = &cf_PERMANENT;
+    if (pcVar4 != (cfstringStruct *)0x0) {
+      pcVar8 = pcVar4;
+    }
+    _objc_msgSend(IVar2,"setObject:forKey:",pcVar8,&cf_zen_key_expires_at);
+    IVar2 = _objc_msgSend(IVar1,"objectForKeyedSubscript:",&cf_key_type);
+    IVar3 = _objc_msgSend((ID)&_OBJC_CLASS___NSString,"class");
+    IVar2 = _objc_msgSend(IVar2,"isKindOfClass:",IVar3);
+    if ((IVar2 & 1) == 0) {
+      IVar2 = _objc_msgSend(IVar1,"objectForKeyedSubscript:",&cf_tier);
+      IVar3 = _objc_msgSend((ID)&_OBJC_CLASS___NSString,"class");
+      IVar2 = _objc_msgSend(IVar2,"isKindOfClass:",IVar3);
+      if ((int)IVar2 == 0) {
+        pcVar8 = (cfstringStruct *)0x0;
+      }
+      else {
+        IVar1 = _objc_msgSend(IVar1,"objectForKeyedSubscript:",&cf_tier);
+        pcVar8 = (cfstringStruct *)_objc_msgSend(IVar1,"lowercaseString");
+      }
+    }
+    else {
+      IVar1 = _objc_msgSend(IVar1,"objectForKeyedSubscript:",&cf_key_type);
+      pcVar8 = (cfstringStruct *)_objc_msgSend(IVar1,"lowercaseString");
+    }
+    IVar1 = _objc_msgSend((ID)pcVar8,"length");
+    if (IVar1 == 0) {
+      IVar1 = _objc_msgSend(*(ID *)(param_1 + 0x38),"containsString:",&cf_ADMIN);
+      if ((int)IVar1 == 0) {
+        IVar1 = _objc_msgSend(*(ID *)(param_1 + 0x38),"containsString:",&cf_FREE);
+        pcVar8 = &cf_free;
+        if ((int)IVar1 == 0) {
+          pcVar8 = &cf_premium;
+        }
+      }
+      else {
+        pcVar8 = &cf_admin;
+      }
+    }
+    IVar1 = _objc_msgSend((ID)&_OBJC_CLASS___NSUserDefaults,"standardUserDefaults");
+    _objc_msgSend(IVar1,"setObject:forKey:",pcVar8,&cf_zen_key_tier);
+    IVar1 = _objc_msgSend((ID)&_OBJC_CLASS___NSUserDefaults,"standardUserDefaults");
+    _objc_msgSend(IVar1,"synchronize");
+    lVar6 = (long)ZENAuthVC::_msg;
+    _objc_msgSend(*(ID *)(*(long *)(param_1 + 0x20) + lVar6),"setText:",&cf_>AccessGranted_Verified_
+                 );
+    IVar1 = _objc_msgSend((ID)&_OBJC_CLASS___UIColor,"colorWithRed:green:blue:alpha:",
+                          0x3fc70a3d70a3d70a,0x3feae147ae147ae1,0x3fd999999999999a,
+                          0x3ff0000000000000);
+    _objc_msgSend(*(ID *)(*(long *)(param_1 + 0x20) + lVar6),"setTextColor:",IVar1);
+    _ZENPlay(&cf_Welcome_Baby);
+    dVar5 = _dispatch_time(0,600000000);
+    local_88 = PTR___NSConcreteStackBlock_1000a4028;
+    local_80 = 0xc2000000;
+    local_78 = ___21__ZENAuthVC_activate__block_invoke_3;
+    puStack_70 = &___block_descriptor_40_e8_32s_e5_v8__0l;
+    local_68 = *(undefined8 *)(param_1 + 0x20);
+    _dispatch_after(dVar5,PTR___dispatch_main_q_1000a4330,&local_88);
+  }
+  return 0;
+}
+

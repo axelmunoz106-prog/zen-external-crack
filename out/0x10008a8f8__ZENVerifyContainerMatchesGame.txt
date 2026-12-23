@@ -1,0 +1,70 @@
+
+/* WARNING: Function: _objc_retain replaced with injection: _objc_retain_fixup */
+/* WARNING: Function: _objc_retainAutoreleasedReturnValue replaced with injection:
+   _objc_retain_fixup */
+/* WARNING: Function: _objc_release replaced with injection: _objc_release_fixup */
+
+ID _ZENVerifyContainerMatchesGame(ID param_1,ID param_2,uint param_3)
+
+{
+  int iVar1;
+  ID IVar2;
+  long lVar3;
+  char *pcVar4;
+  ID IVar5;
+  ID IVar6;
+  stat sStack_f8;
+  
+  IVar2 = _objc_msgSend(param_1,"length");
+  if (((IVar2 == 0) || (IVar2 = _objc_msgSend(param_2,"length"), IVar2 == 0)) ||
+     (lVar3 = _FFWorseQueryGrantPath(param_1,0), lVar3 < 0)) {
+    IVar2 = 0;
+  }
+  else {
+    IVar2 = _objc_msgSend(param_1,"stringByAppendingPathComponent:",&cf_Documents_contentcache);
+    _FFWorseQueryGrantPath(IVar2,0);
+    IVar2 = _objc_retainAutorelease(IVar2);
+    pcVar4 = (char *)_objc_msgSend(IVar2,"fileSystemRepresentation");
+    iVar1 = _lstat(pcVar4,&sStack_f8);
+    IVar2 = 0;
+    if (iVar1 == 0) {
+      IVar2 = _wq_bundle_id_for_container(param_1);
+      IVar5 = _objc_msgSend(IVar2,"length");
+      if (IVar5 == 0) {
+        _objc_msgSend(param_1,"stringByAppendingPathComponent:",
+                      &cf__com_apple_mobile_container_manager_metadata_plist);
+        IVar2 = NSDictionary::dictionaryWithContentsOfFile_
+                          ((ID)&_OBJC_CLASS___NSDictionary,"dictionaryWithContentsOfFile:");
+        IVar5 = NSDictionary::objectForKeyedSubscript_
+                          (IVar2,"objectForKeyedSubscript:",&cf_MCMMetadataIdentifier);
+        IVar6 = NSString::class((ID)&_OBJC_CLASS___NSString,"class");
+        IVar5 = NSDictionary::isKindOfClass_(IVar5,"isKindOfClass:",IVar6);
+        if ((int)IVar5 == 0) {
+          IVar2 = 0;
+        }
+        else {
+          IVar2 = NSDictionary::objectForKeyedSubscript_
+                            (IVar2,"objectForKeyedSubscript:",&cf_MCMMetadataIdentifier);
+        }
+        IVar5 = _objc_msgSend(IVar2,"length");
+        if (IVar5 == 0) {
+          IVar2 = NSString::stringWithFormat_
+                            ((ID)&_OBJC_CLASS___NSString,"stringWithFormat:",
+                             &cf_Library_Preferences____plist);
+          IVar2 = _objc_msgSend(param_1,"stringByAppendingPathComponent:",IVar2);
+          IVar5 = NSFileManager::defaultManager((ID)&_OBJC_CLASS___NSFileManager,"defaultManager");
+          IVar2 = NSFileManager::fileExistsAtPath_(IVar5,"fileExistsAtPath:",IVar2);
+          IVar2 = (ID)((uint)IVar2 | param_3 ^ 1);
+        }
+        else {
+          IVar2 = _objc_msgSend(IVar2,"isEqualToString:",param_2);
+        }
+      }
+      else {
+        IVar2 = _objc_msgSend(IVar2,"isEqualToString:",param_2);
+      }
+    }
+  }
+  return IVar2;
+}
+

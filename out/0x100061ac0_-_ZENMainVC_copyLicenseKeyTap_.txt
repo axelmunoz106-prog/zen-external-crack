@@ -1,225 +1,32 @@
 
-/* WARNING: Function: _objc_retain replaced with injection: _objc_retain_fixup */
 /* WARNING: Function: _objc_retainAutoreleasedReturnValue replaced with injection:
    _objc_retain_fixup */
+/* WARNING: Function: _objc_retain replaced with injection: _objc_retain_fixup */
 /* WARNING: Function: _objc_release replaced with injection: _objc_release_fixup */
-/* Function Stack Size: 0x24 bytes */
+/* Function Stack Size: 0x18 bytes */
 
-void ZENInjectorVC::showBlockingGateWithTitle_message_canRetry_
-               (ID param_1,SEL param_2,ID param_3,ID param_4,bool param_5)
+void ZENMainVC::copyLicenseKeyTap_(ID param_1,SEL param_2,ID param_3)
 
 {
+  cfstringStruct *self;
   ID IVar1;
-  ID IVar2;
-  ID IVar3;
-  ID IVar4;
-  ID IVar5;
-  ID IVar6;
-  ID IVar7;
-  undefined8 uVar8;
-  undefined8 uVar9;
-  ID local_128;
-  ID local_120;
-  ID local_118;
-  ID local_110;
-  ID local_108;
-  ID local_100;
-  ID local_f8;
-  ID local_f0;
-  ID local_e8;
-  ID local_e0;
-  ID local_d8;
-  ID local_d0;
-  ID local_c8;
-  ID local_c0;
-  ID local_b8;
-  ID local_b0;
-  ID local_a8;
-  long local_a0;
+  cfstringStruct *pcVar2;
   
-  local_a0 = *(long *)PTR____stack_chk_guard_1000a4088;
-  IVar1 = _objc_alloc(&_OBJC_CLASS___UIView);
-  IVar2 = _objc_msgSend(param_1,"view");
-  _objc_msgSend(IVar2,"bounds");
-  IVar1 = UIView::initWithFrame_(IVar1,"initWithFrame:");
-  IVar2 = UIColor::whiteColor((ID)&_OBJC_CLASS___UIColor,"whiteColor");
-  UIView::setBackgroundColor_(IVar1,"setBackgroundColor:",IVar2);
-  UIView::setAutoresizingMask_(IVar1,"setAutoresizingMask:",0x12);
-  _ZENAddModernBackground(IVar1);
-  IVar2 = UIView::new((ID)&_OBJC_CLASS___UIView,"new");
-  UIView::setTranslatesAutoresizingMaskIntoConstraints_
-            (IVar2,"setTranslatesAutoresizingMaskIntoConstraints:",0);
-  IVar3 = UIColor::whiteColor((ID)&_OBJC_CLASS___UIColor,"whiteColor");
-  UIView::setBackgroundColor_(IVar2,"setBackgroundColor:",IVar3);
-  IVar3 = UIView::layer(IVar2,"layer");
-  UIView::setCornerRadius_(IVar3,"setCornerRadius:",0x4038000000000000);
-  IVar3 = UIView::layer(IVar2,"layer");
-  UIView::setBorderWidth_(IVar3,"setBorderWidth:",0x3ff6666666666666);
-  IVar3 = UIColor::colorWithRed_green_blue_alpha_
-                    ((ID)&_OBJC_CLASS___UIColor,"colorWithRed:green:blue:alpha:",0x3feae147ae147ae1,
-                     0x3f9eb851eb851eb8,0x3fb47ae147ae147b,0x3ff0000000000000);
-  IVar3 = _objc_retainAutorelease(IVar3);
-  IVar3 = _objc_msgSend(IVar3,"CGColor");
-  IVar4 = UIView::layer(IVar2,"layer");
-  UIView::setBorderColor_(IVar4,"setBorderColor:",IVar3);
-  IVar3 = UIColor::colorWithRed_green_blue_alpha_
-                    ((ID)&_OBJC_CLASS___UIColor,"colorWithRed:green:blue:alpha:",0x3feae147ae147ae1,
-                     0x3f9eb851eb851eb8,0x3fb47ae147ae147b,0x3ff0000000000000);
-  IVar3 = _objc_retainAutorelease(IVar3);
-  IVar3 = _objc_msgSend(IVar3,"CGColor");
-  IVar4 = UIView::layer(IVar2,"layer");
-  UIView::setShadowColor_(IVar4,"setShadowColor:",IVar3);
-  IVar3 = UIView::layer(IVar2,"layer");
-  UIView::setShadowRadius_(IVar3,"setShadowRadius:",0x4036000000000000);
-  IVar3 = UIView::layer(IVar2,"layer");
-  UIView::setShadowOpacity_(IVar3,"setShadowOpacity:",0x3ee66666);
-  uVar8 = *(undefined8 *)PTR__CGSizeZero_1000a4540;
-  uVar9 = *(undefined8 *)(PTR__CGSizeZero_1000a4540 + 8);
-  IVar3 = UIView::layer(IVar2,"layer");
-  UIView::setShadowOffset_(IVar3,"setShadowOffset:",uVar8,uVar9);
-  UIView::addSubview_(IVar1,"addSubview:",IVar2);
-  IVar3 = UIImageView::new((ID)&_OBJC_CLASS___UIImageView,"new");
-  UIImageView::setTranslatesAutoresizingMaskIntoConstraints_
-            (IVar3,"setTranslatesAutoresizingMaskIntoConstraints:",0);
-  IVar4 = UIImage::systemImageNamed_
-                    ((ID)&_OBJC_CLASS___UIImage,"systemImageNamed:",&cf_shield_slash_fill);
-  UIImageView::setImage_(IVar3,"setImage:",IVar4);
-  IVar4 = UIColor::colorWithRed_green_blue_alpha_
-                    ((ID)&_OBJC_CLASS___UIColor,"colorWithRed:green:blue:alpha:",0x3feae147ae147ae1,
-                     0x3f9eb851eb851eb8,0x3fb47ae147ae147b,0x3ff0000000000000);
-  UIImageView::setTintColor_(IVar3,"setTintColor:",IVar4);
-  UIView::addSubview_(IVar2,"addSubview:",IVar3);
-  IVar4 = UILabel::new((ID)&_OBJC_CLASS___UILabel,"new");
-  UILabel::setTranslatesAutoresizingMaskIntoConstraints_
-            (IVar4,"setTranslatesAutoresizingMaskIntoConstraints:",0);
-  UILabel::setText_(IVar4,"setText:",param_3);
-  uVar8 = *(undefined8 *)PTR__UIFontWeightBlack_1000a4520;
-  IVar5 = UIFont::systemFontOfSize_weight_
-                    ((ID)&_OBJC_CLASS___UIFont,"systemFontOfSize:weight:",0x4033000000000000,uVar8);
-  UILabel::setFont_(IVar4,"setFont:",IVar5);
-  IVar5 = UIColor::colorWithWhite_alpha_
-                    ((ID)&_OBJC_CLASS___UIColor,"colorWithWhite:alpha:",0x3fa47ae147ae147b,
-                     0x3ff0000000000000);
-  UILabel::setTextColor_(IVar4,"setTextColor:",IVar5);
-  UILabel::setTextAlignment_(IVar4,"setTextAlignment:",1);
-  UIView::addSubview_(IVar2,"addSubview:",IVar4);
-  IVar5 = UILabel::new((ID)&_OBJC_CLASS___UILabel,"new");
-  UILabel::setTranslatesAutoresizingMaskIntoConstraints_
-            (IVar5,"setTranslatesAutoresizingMaskIntoConstraints:",0);
-  UILabel::setText_(IVar5,"setText:",param_4);
-  IVar6 = UIFont::systemFontOfSize_weight_
-                    ((ID)&_OBJC_CLASS___UIFont,"systemFontOfSize:weight:",0x402a000000000000,
-                     *(undefined8 *)PTR__UIFontWeightMedium_1000a4528);
-  UILabel::setFont_(IVar5,"setFont:",IVar6);
-  IVar6 = UIColor::colorWithWhite_alpha_
-                    ((ID)&_OBJC_CLASS___UIColor,"colorWithWhite:alpha:",0x3fc47ae147ae147b,
-                     0x3ff0000000000000);
-  UILabel::setTextColor_(IVar5,"setTextColor:",IVar6);
-  UILabel::setTextAlignment_(IVar5,"setTextAlignment:",1);
-  UILabel::setNumberOfLines_(IVar5,"setNumberOfLines:",0);
-  UIView::addSubview_(IVar2,"addSubview:",IVar5);
-  IVar6 = _objc_msgSend(param_1,"view");
-  _objc_msgSend(IVar6,"addSubview:",IVar1);
-  IVar6 = UIView::centerXAnchor(IVar2,"centerXAnchor");
-  IVar7 = UIView::centerXAnchor(IVar1,"centerXAnchor");
-  local_100 = UIView::constraintEqualToAnchor_(IVar6,"constraintEqualToAnchor:",IVar7);
-  IVar6 = UIView::centerYAnchor(IVar2,"centerYAnchor");
-  IVar1 = UIView::centerYAnchor(IVar1,"centerYAnchor");
-  local_f8 = UIView::constraintEqualToAnchor_(IVar6,"constraintEqualToAnchor:",IVar1);
-  IVar1 = UIView::widthAnchor(IVar2,"widthAnchor");
-  local_f0 = UIView::constraintEqualToConstant_
-                       (IVar1,"constraintEqualToConstant:",0x4072c00000000000);
-  IVar1 = UIImageView::topAnchor(IVar3,"topAnchor");
-  IVar6 = UIView::topAnchor(IVar2,"topAnchor");
-  local_e8 = UIImageView::constraintEqualToAnchor_constant_
-                       (IVar1,"constraintEqualToAnchor:constant:",0x403a000000000000,IVar6);
-  IVar1 = UIImageView::centerXAnchor(IVar3,"centerXAnchor");
-  IVar6 = UIView::centerXAnchor(IVar2,"centerXAnchor");
-  local_e0 = UIImageView::constraintEqualToAnchor_(IVar1,"constraintEqualToAnchor:",IVar6);
-  IVar1 = UIImageView::widthAnchor(IVar3,"widthAnchor");
-  local_d8 = UIImageView::constraintEqualToConstant_
-                       (IVar1,"constraintEqualToConstant:",0x404a000000000000);
-  IVar1 = UIImageView::heightAnchor(IVar3,"heightAnchor");
-  local_d0 = UIImageView::constraintEqualToConstant_
-                       (IVar1,"constraintEqualToConstant:",0x404a000000000000);
-  IVar1 = UILabel::topAnchor(IVar4,"topAnchor");
-  IVar3 = UIImageView::bottomAnchor(IVar3,"bottomAnchor");
-  local_c8 = UILabel::constraintEqualToAnchor_constant_
-                       (IVar1,"constraintEqualToAnchor:constant:",0x402c000000000000,IVar3);
-  IVar1 = UILabel::centerXAnchor(IVar4,"centerXAnchor");
-  IVar3 = UIView::centerXAnchor(IVar2,"centerXAnchor");
-  local_c0 = UILabel::constraintEqualToAnchor_(IVar1,"constraintEqualToAnchor:",IVar3);
-  IVar1 = UILabel::topAnchor(IVar5,"topAnchor");
-  IVar3 = UILabel::bottomAnchor(IVar4,"bottomAnchor");
-  local_b8 = UILabel::constraintEqualToAnchor_constant_
-                       (IVar1,"constraintEqualToAnchor:constant:",0x4024000000000000,IVar3);
-  IVar1 = UILabel::leadingAnchor(IVar5,"leadingAnchor");
-  IVar3 = UIView::leadingAnchor(IVar2,"leadingAnchor");
-  local_b0 = UILabel::constraintEqualToAnchor_constant_
-                       (IVar1,"constraintEqualToAnchor:constant:",0x4034000000000000,IVar3);
-  IVar1 = UILabel::trailingAnchor(IVar5,"trailingAnchor");
-  IVar3 = UIView::trailingAnchor(IVar2,"trailingAnchor");
-  local_a8 = UILabel::constraintEqualToAnchor_constant_
-                       (IVar1,"constraintEqualToAnchor:constant:",0xc034000000000000,IVar3);
-  IVar1 = NSArray::arrayWithObjects_count_
-                    ((ID)&_OBJC_CLASS___NSArray,"arrayWithObjects:count:",&local_100,0xc);
-  IVar1 = NSArray::mutableCopy(IVar1,"mutableCopy");
-  if (param_5 == 0) {
-    IVar3 = UILabel::bottomAnchor(IVar5,"bottomAnchor");
-    IVar2 = UIView::bottomAnchor(IVar2,"bottomAnchor");
-    IVar2 = UILabel::constraintEqualToAnchor_constant_
-                      (IVar3,"constraintEqualToAnchor:constant:",0xc03a000000000000,IVar2);
-    NSArray::addObject_(IVar1,"addObject:",IVar2);
+  IVar1 = NSUserDefaults::standardUserDefaults
+                    ((ID)&_OBJC_CLASS___NSUserDefaults,"standardUserDefaults");
+  pcVar2 = (cfstringStruct *)
+           NSUserDefaults::stringForKey_(IVar1,"stringForKey:",&cf_zen_auth_key_v1);
+  self = &cf___;
+  if (pcVar2 != (cfstringStruct *)0x0) {
+    self = pcVar2;
   }
-  else {
-    IVar3 = UIButton::buttonWithType_((ID)&_OBJC_CLASS___UIButton,"buttonWithType:",1);
-    UIButton::setTranslatesAutoresizingMaskIntoConstraints_
-              (IVar3,"setTranslatesAutoresizingMaskIntoConstraints:",0);
-    UIButton::setTitle_forState_(IVar3,"setTitle:forState:",&cf_RETRY,0);
-    IVar4 = UIColor::whiteColor((ID)&_OBJC_CLASS___UIColor,"whiteColor");
-    UIButton::setTitleColor_forState_(IVar3,"setTitleColor:forState:",IVar4,0);
-    IVar4 = UIFont::systemFontOfSize_weight_
-                      ((ID)&_OBJC_CLASS___UIFont,"systemFontOfSize:weight:",0x402a000000000000,uVar8
-                      );
-    IVar6 = UIButton::titleLabel(IVar3,"titleLabel");
-    UIButton::setFont_(IVar6,"setFont:",IVar4);
-    IVar4 = UIColor::colorWithRed_green_blue_alpha_
-                      ((ID)&_OBJC_CLASS___UIColor,"colorWithRed:green:blue:alpha:",
-                       0x3feae147ae147ae1,0x3f9eb851eb851eb8,0x3fb47ae147ae147b,0x3ff0000000000000);
-    UIButton::setBackgroundColor_(IVar3,"setBackgroundColor:",IVar4);
-    IVar4 = UIButton::layer(IVar3,"layer");
-    UIButton::setCornerRadius_(IVar4,"setCornerRadius:",0x402c000000000000);
-    UIButton::addTarget_action_forControlEvents_
-              (IVar3,"addTarget:action:forControlEvents:",param_1,"retryFromGate:",0x40);
-    UIView::addSubview_(IVar2,"addSubview:",IVar3);
-    IVar4 = UIButton::topAnchor(IVar3,"topAnchor");
-    IVar5 = UILabel::bottomAnchor(IVar5,"bottomAnchor");
-    local_128 = UIButton::constraintEqualToAnchor_constant_
-                          (IVar4,"constraintEqualToAnchor:constant:",0x4032000000000000,IVar5);
-    IVar4 = UIButton::leadingAnchor(IVar3,"leadingAnchor");
-    IVar5 = UIView::leadingAnchor(IVar2,"leadingAnchor");
-    local_120 = UIButton::constraintEqualToAnchor_constant_
-                          (IVar4,"constraintEqualToAnchor:constant:",0x4034000000000000,IVar5);
-    IVar4 = UIButton::trailingAnchor(IVar3,"trailingAnchor");
-    IVar5 = UIView::trailingAnchor(IVar2,"trailingAnchor");
-    local_118 = UIButton::constraintEqualToAnchor_constant_
-                          (IVar4,"constraintEqualToAnchor:constant:",0xc034000000000000,IVar5);
-    IVar4 = UIButton::heightAnchor(IVar3,"heightAnchor");
-    local_110 = UIButton::constraintEqualToConstant_
-                          (IVar4,"constraintEqualToConstant:",0x4046000000000000);
-    IVar3 = UIButton::bottomAnchor(IVar3,"bottomAnchor");
-    IVar2 = UIView::bottomAnchor(IVar2,"bottomAnchor");
-    local_108 = UIButton::constraintEqualToAnchor_constant_
-                          (IVar3,"constraintEqualToAnchor:constant:",0xc036000000000000,IVar2);
-    IVar2 = NSArray::arrayWithObjects_count_
-                      ((ID)&_OBJC_CLASS___NSArray,"arrayWithObjects:count:",&local_128,5);
-    NSArray::addObjectsFromArray_(IVar1,"addObjectsFromArray:",IVar2);
-  }
-  NSLayoutConstraint::activateConstraints_
-            ((ID)&_OBJC_CLASS___NSLayoutConstraint,"activateConstraints:",IVar1);
-  if (*(long *)PTR____stack_chk_guard_1000a4088 != local_a0) {
-                    /* WARNING: Subroutine does not return */
-    ___stack_chk_fail(0);
+  IVar1 = _objc_msgSend((ID)self,"length");
+  if (IVar1 != 0) {
+    IVar1 = UIPasteboard::generalPasteboard((ID)&_OBJC_CLASS___UIPasteboard,"generalPasteboard");
+    UIPasteboard::setString_(IVar1,"setString:",self);
+    IVar1 = _objc_alloc(&_OBJC_CLASS___UIImpactFeedbackGenerator);
+    IVar1 = UIImpactFeedbackGenerator::initWithStyle_(IVar1,"initWithStyle:",0);
+    UIImpactFeedbackGenerator::impactOccurred(IVar1,"impactOccurred");
   }
   return;
 }
