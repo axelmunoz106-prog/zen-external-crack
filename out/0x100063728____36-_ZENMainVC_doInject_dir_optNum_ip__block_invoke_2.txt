@@ -1,0 +1,34 @@
+
+/* WARNING: Function: _objc_loadWeakRetained replaced with injection: _objc_load_fixup */
+/* WARNING: Function: _objc_retainAutoreleasedReturnValue replaced with injection:
+   _objc_retain_fixup */
+/* WARNING: Function: _objc_release replaced with injection: _objc_release_fixup */
+
+undefined8 ___36__ZENMainVC_doInject_dir_optNum_ip___block_invoke_2(long param_1)
+
+{
+  ID self;
+  ID IVar1;
+  ID IVar2;
+  
+  if (*(long *)(param_1 + 0x30) != 0) {
+    self = _objc_msgSend(*(ID *)(*(long *)(param_1 + 0x30) + (long)ZENMainVC::_tv),
+                         "cellForRowAtIndexPath:",*(undefined8 *)(param_1 + 0x20));
+    IVar1 = _objc_msgSend(self,"sw");
+    _objc_msgSend(IVar1,"setOn:",0);
+    if ((*(ID *)(param_1 + 0x28) == 0) ||
+       (IVar1 = _objc_msgSend(*(ID *)(param_1 + 0x28),"statusCode"), IVar1 == 200)) {
+      IVar1 = UIColor::systemRedColor((ID)&_OBJC_CLASS___UIColor,"systemRedColor");
+      _objc_msgSend(self,"setStatus:color:",&cf_Downloadfailed,IVar1);
+    }
+    else {
+      _objc_msgSend(*(ID *)(param_1 + 0x28),"statusCode");
+      IVar1 = NSString::stringWithFormat_
+                        ((ID)&_OBJC_CLASS___NSString,"stringWithFormat:",&cf_Server_ld);
+      IVar2 = UIColor::systemRedColor((ID)&_OBJC_CLASS___UIColor,"systemRedColor");
+      _objc_msgSend(self,"setStatus:color:",IVar1,IVar2);
+    }
+  }
+  return 0;
+}
+
