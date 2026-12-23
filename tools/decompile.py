@@ -77,6 +77,11 @@ targets = [
     "_ZENSignRequest",
     "-[ZENMainVC loadConfig]",
     "-[ZENInjectorVC viewDidLoad]",
+    "-[ZENInjectorVC showLoadingScreen]",
+    "+[ZENConfig fetch:]",
+    "___19+[ZENConfig fetch:]_block_invoke",
+    "___19+[ZENConfig fetch:]_block_invoke_2",
+    "___19+[ZENConfig fetch:]_block_invoke_3",
 ]
 by_name = {n: v for n, v in S}
 for t in targets:
