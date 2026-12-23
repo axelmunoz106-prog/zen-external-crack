@@ -6,8 +6,8 @@ OUT = "out"
 os.makedirs(OUT, exist_ok=True)
 
 TARGETS = {
-    "activate2": "___21-[ZENAuthVC activate]_block_invoke_2",
-    "saved2": "___45-[ZENInjectorVC verifySavedKeyDuringLoading:]_block_invoke_2",
+    "activate2": ("0x100054204", "___21-[ZENAuthVC activate]_block_invoke_2"),
+    "saved2": ("0x100087000", "___45-[ZENInjectorVC verifySavedKeyDuringLoading:]_block_invoke_2"),
 }
 
 
@@ -15,9 +15,9 @@ def run(args):
     return subprocess.run(REA + args, capture_output=True, text=True)
 
 
-for short, sym in TARGETS.items():
-    print("== instructions", short, sym, flush=True)
-    p = run(["instructions", EXE, "--procedure=" + sym, "--provider", "ghidra", "--json"])
+for short, (addr, sym) in TARGETS.items():
+    print("== instructions", short, addr, sym, flush=True)
+    p = run(["instructions", EXE, addr, "--provider", "ghidra", "--json"])
     if p.returncode != 0:
         print("ERR rc", p.returncode, p.stdout[:500], p.stderr[:500], flush=True)
     try:
