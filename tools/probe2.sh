@@ -1,0 +1,32 @@
+#!/usr/bin/env bash
+set -uo pipefail
+BASE="http://160.236.59.84:5000"
+
+echo "=== config plain ==="
+curl -sS -m 20 "$BASE/config?device=TEST123&t=1700000000" | head -c 3000; echo
+
+echo "=== config with auth headers ==="
+curl -sS -m 20 -H "X-Auth-Key: FREEFIRE" -H "X-HWID: TEST123" -H "X-Session-Token: abc" -H "X-TS: 1700000000" -H "X-Sig: deadbeef" "$BASE/config?device=TEST123&t=1700000000" | head -c 3000; echo
+
+echo "=== paths ==="
+for p in config slots aims options api/config api/slots api/options api/version api/usage/ping version health media; do
+  code=$(curl -sS -m 10 -o /tmp/r -w '%{http_code}' "$BASE/$p" || true)
+  echo "== /$p -> $code"
+  head -c 400 /tmp/r 2>/dev/null; echo
+done
+
+echo "=== binary strings (endpoints/formats) ==="
+python3 - <<'PY'
+import re, zipfile
+z = zipfile.ZipFile("ipa/Zen-v1.2.ipa")
+data = z.read("Payload/ZENInjector.app/ZENInjector")
+seen = set()
+for m in re.findall(rb'[ -~]{4,}', data):
+    s = m.decode('latin1')
+    if s in seen:
+        continue
+    low = s.lower()
+    if ('%@' in s and '/' in s) or '/api' in low or 'http' in low or 'endpoint' in low or 'slots' in low or 'option' in low and ('%' in s or 'name' in low):
+        seen.add(s)
+        print(s[:300])
+PY
