@@ -1,0 +1,85 @@
+
+/* WARNING: Function: _objc_retainAutoreleasedReturnValue replaced with injection:
+   _objc_retain_fixup */
+/* WARNING: Function: _objc_release replaced with injection: _objc_release_fixup */
+/* Function Stack Size: 0x10 bytes */
+
+void ZENMainVC::applyOptionLocks(ID param_1,SEL param_2)
+
+{
+  ID IVar1;
+  ID IVar2;
+  ID IVar3;
+  long lVar4;
+  long_long lVar5;
+  long lVar6;
+  ID local_90;
+  ID local_88;
+  ID local_80;
+  ID local_78;
+  ID local_70;
+  long local_68;
+  
+  local_68 = *(long *)PTR____stack_chk_guard_1000a4088;
+  lVar6 = (long)_cfg;
+  if (*(ID *)(param_1 + lVar6) != 0) {
+    IVar1 = _objc_msgSend(*(ID *)(param_1 + lVar6),"opt1Locked");
+    local_90 = NSNumber::numberWithBool_((ID)&_OBJC_CLASS___NSNumber,"numberWithBool:",IVar1);
+    IVar1 = _objc_msgSend(*(ID *)(param_1 + lVar6),"opt4Locked");
+    local_88 = NSNumber::numberWithBool_((ID)&_OBJC_CLASS___NSNumber,"numberWithBool:",IVar1);
+    IVar1 = _objc_msgSend(*(ID *)(param_1 + lVar6),"opt3Locked");
+    local_80 = NSNumber::numberWithBool_((ID)&_OBJC_CLASS___NSNumber,"numberWithBool:",IVar1);
+    IVar1 = _objc_msgSend(*(ID *)(param_1 + lVar6),"opt5Locked");
+    local_78 = NSNumber::numberWithBool_((ID)&_OBJC_CLASS___NSNumber,"numberWithBool:",IVar1);
+    local_70 = NSNumber::numberWithBool_((ID)&_OBJC_CLASS___NSNumber,"numberWithBool:",0);
+    IVar1 = NSArray::arrayWithObjects_count_
+                      ((ID)&_OBJC_CLASS___NSArray,"arrayWithObjects:count:",&local_90,5);
+    lVar6 = (long)_tabBtns;
+    IVar2 = _objc_msgSend(*(ID *)(param_1 + lVar6),"count");
+    if (0 < (long)IVar2) {
+      lVar4 = 0;
+      do {
+        IVar2 = NSArray::count(IVar1,"count");
+        if ((long)IVar2 <= lVar4) break;
+        IVar2 = NSArray::objectAtIndexedSubscript_(IVar1,"objectAtIndexedSubscript:",lVar4);
+        IVar2 = NSArray::boolValue(IVar2,"boolValue");
+        IVar3 = _objc_msgSend(*(ID *)(param_1 + lVar6),"objectAtIndexedSubscript:",lVar4);
+        _objc_msgSend(IVar3,"setHidden:",IVar2);
+        IVar3 = _objc_msgSend(*(ID *)(param_1 + lVar6),"objectAtIndexedSubscript:",lVar4);
+        _objc_msgSend(IVar3,"setEnabled:",(ulong)((uint)IVar2 ^ 1));
+        lVar4 = lVar4 + 1;
+        IVar2 = _objc_msgSend(*(ID *)(param_1 + lVar6),"count");
+      } while (lVar4 < (long)IVar2);
+    }
+    lVar6 = (long)_tab;
+    lVar4 = *(long *)(param_1 + lVar6);
+    IVar2 = NSArray::count(IVar1,"count");
+    if (lVar4 < (long)IVar2) {
+      IVar2 = NSArray::objectAtIndexedSubscript_
+                        (IVar1,"objectAtIndexedSubscript:",*(undefined8 *)(param_1 + lVar6));
+      IVar2 = NSArray::boolValue(IVar2,"boolValue");
+      if (((int)IVar2 != 0) && (IVar2 = NSArray::count(IVar1,"count"), 0 < (long)IVar2)) {
+        lVar5 = 0;
+        do {
+          IVar2 = NSArray::objectAtIndexedSubscript_(IVar1,"objectAtIndexedSubscript:",lVar5);
+          IVar2 = NSArray::boolValue(IVar2,"boolValue");
+          if ((IVar2 & 1) == 0) {
+            switchTab_(param_1,"switchTab:",lVar5);
+            break;
+          }
+          lVar5 = lVar5 + 1;
+          IVar2 = NSArray::count(IVar1,"count");
+        } while ((long)lVar5 < (long)IVar2);
+      }
+    }
+    IVar1 = _objc_msgSend(param_1,"view");
+    _objc_msgSend(IVar1,"layoutIfNeeded");
+    updateTabIndicatorAnimated_(param_1,"updateTabIndicatorAnimated:",0);
+  }
+  if (*(long *)PTR____stack_chk_guard_1000a4088 != local_68) {
+                    /* WARNING: Subroutine does not return */
+    ___stack_chk_fail(0);
+  }
+  return;
+}
+
