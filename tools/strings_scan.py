@@ -34,7 +34,7 @@ print("== BINARIES ==", len(binaries))
 for b in binaries:
     print("  ", os.path.relpath(b, OUT))
 
-kw = re.compile(rb"(?i)(licen|expir|trial|activat|freefire|apikey|api_key|api key|password|serial|token|udid|valid|verif|bypass|crack|premium|vip|http://|https://|/api|deviceid|device_id|paywall|purchase|storekit|subscri|sign_in|signin|redeem|promo|cheat|inject)"
+kw = re.compile(rb'(?i)(licen|expir|trial|activat|freefire|apikey|api_key|api key|password|serial|token|udid|valid|verif|bypass|crack|premium|vip|http://|https://|/api|deviceid|device_id|paywall|purchase|storekit|subscri|sign_in|signin|redeem|promo|cheat|inject)')
 
 url_re = re.compile(rb"https?://[A-Za-z0-9._~:/?#\[\]@!$&'()*+,;=%-]{4,}")
 
