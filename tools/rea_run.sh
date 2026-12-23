@@ -22,4 +22,5 @@ python3 -u tools/decompile.py || true
 
 git add out
 git commit -m "Add REA decompilation output [skip ci]" || true
+git pull --rebase || true
 git push || true
