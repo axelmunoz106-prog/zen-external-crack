@@ -82,6 +82,7 @@ targets = [
     "___19+[ZENConfig fetch:]_block_invoke",
     "___19+[ZENConfig fetch:]_block_invoke_2",
     "___19+[ZENConfig fetch:]_block_invoke_3",
+    "___23-[ZENMainVC loadConfig]_block_invoke",
 ]
 by_name = {n: v for n, v in S}
 for t in targets:
@@ -119,7 +120,10 @@ for n, v in wanted:
     if os.path.exists(fn):
         continue
     print("== decompile", addr, n, flush=True)
-    p = run(["decompile", EXE, addr, "--provider", "ghidra", "--json"])
+    args = ["decompile", EXE, addr, "--provider", "ghidra", "--json"]
+    if n == "-[ZENInjectorVC showLoadingScreen]":
+        args += ["--detail", "complete"]
+    p = run(args)
     try:
         d = json.loads(p.stdout)
     except Exception as e:
