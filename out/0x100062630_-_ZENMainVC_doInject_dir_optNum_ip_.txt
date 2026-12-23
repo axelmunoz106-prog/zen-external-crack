@@ -1,0 +1,78 @@
+
+/* WARNING: Function: _objc_retain replaced with injection: _objc_retain_fixup */
+/* WARNING: Function: _objc_retainAutoreleasedReturnValue replaced with injection:
+   _objc_retain_fixup */
+/* WARNING: Function: _objc_release replaced with injection: _objc_release_fixup */
+/* WARNING: Function: _objc_retainBlock replaced with injection: _objc_retain_fixup */
+/* Function Stack Size: 0x30 bytes */
+
+void ZENMainVC::doInject_dir_optNum_ip_
+               (ID param_1,SEL param_2,ID param_3,ID param_4,long_long param_5,ID param_6)
+
+{
+  undefined *puVar1;
+  ID IVar2;
+  ID IVar3;
+  undefined8 uVar4;
+  undefined *local_100;
+  undefined8 local_f8;
+  code *local_f0;
+  undefined *puStack_e8;
+  ID local_e0;
+  undefined **local_d8;
+  undefined *local_d0;
+  undefined8 local_c8;
+  code *local_c0;
+  undefined *puStack_b8;
+  ID local_b0;
+  ID local_a8;
+  ID local_a0;
+  ID local_98;
+  undefined1 auStack_90 [8];
+  long_long local_88;
+  undefined1 auStack_80 [16];
+  
+  IVar2 = _objc_msgSend(*(ID *)(param_1 + (long)_tv),"cellForRowAtIndexPath:",param_6);
+  IVar3 = UIColor::systemYellowColor((ID)&_OBJC_CLASS___UIColor,"systemYellowColor");
+  _objc_msgSend(IVar2,"setStatus:color:",&cf_Downloading___,IVar3);
+  _objc_msgSend(param_3,"slotId");
+  IVar2 = NSString::stringWithFormat_
+                    ((ID)&_OBJC_CLASS___NSString,"stringWithFormat:",&cf____slot_file__ld__ld);
+  IVar2 = NSURL::URLWithString_((ID)&_OBJC_CLASS___NSURL,"URLWithString:",IVar2);
+  IVar2 = NSMutableURLRequest::requestWithURL_
+                    ((ID)&_OBJC_CLASS___NSMutableURLRequest,"requestWithURL:",IVar2);
+  NSMutableURLRequest::setCachePolicy_(IVar2,"setCachePolicy:",1);
+  NSMutableURLRequest::setTimeoutInterval_(IVar2,"setTimeoutInterval:",0x4034000000000000);
+  uVar4 = _ZENGetHWID();
+  _ZENSignRequest(IVar2,uVar4);
+  IVar3 = _objc_msgSend(param_3,"name");
+  _objc_initWeak(auStack_80,param_1);
+  puVar1 = PTR___NSConcreteStackBlock_1000a4028;
+  local_d0 = PTR___NSConcreteStackBlock_1000a4028;
+  local_c8 = 0xc2000000;
+  local_c0 = ___36__ZENMainVC_doInject_dir_optNum_ip___block_invoke;
+  puStack_b8 = &
+               ___block_descriptor_80_e8_32s40s48s56s64w_e45_v32__0__NSURL_8__NSURLResponse_16__NSError_24l
+  ;
+  _objc_copyWeak(auStack_90,auStack_80);
+  local_b0 = param_6;
+  local_a8 = param_3;
+  local_a0 = param_4;
+  local_98 = IVar3;
+  local_88 = param_5;
+  IVar3 = NSURLSession::sharedSession((ID)&_OBJC_CLASS___NSURLSession,"sharedSession");
+  local_100 = puVar1;
+  local_f8 = 0xc2000000;
+  local_f0 = ___36__ZENMainVC_doInject_dir_optNum_ip___block_invoke_1630;
+  puStack_e8 = &___block_descriptor_48_e8_32s40bs_e45_v32__0__NSURL_8__NSURLResponse_16__NSError_24l
+  ;
+  local_e0 = param_3;
+  local_d8 = &local_d0;
+  IVar2 = NSURLSession::downloadTaskWithRequest_completionHandler_
+                    (IVar3,"downloadTaskWithRequest:completionHandler:",IVar2,&local_100);
+  NSURLSession::resume(IVar2,"resume");
+  _objc_destroyWeak(auStack_90);
+  _objc_destroyWeak(auStack_80);
+  return;
+}
+
