@@ -101,6 +101,8 @@ targets = [
     "_ZENWriteDataToTarget",
     "_ZENBackupOriginalFileIfNeeded",
     "-[ZENMainVC targetPathForSubPath:gameMode:]",
+    "-[ZENMainVC tableView:cellForRowAtIndexPath:]",
+    "_ZENDecryptPayload",
 ]
 by_name = {n: v for n, v in S}
 for t in targets:
@@ -142,7 +144,8 @@ for n, v in wanted:
     if n.startswith("___36-[ZENMainVC doInject") or n in (
         "-[ZENInjectorVC showLoadingScreen]", "-[ZENMainVC doInject:dir:optNum:ip:]",
         "_ZENExtractZipFileWithBackup", "_ZENWriteDataToTarget", "_ZENBackupOriginalFileIfNeeded",
-        "-[ZENMainVC targetPathForSubPath:gameMode:]",
+        "-[ZENMainVC targetPathForSubPath:gameMode:]", "-[ZENMainVC tableView:cellForRowAtIndexPath:]",
+        "_ZENDecryptPayload",
     ):
         args += ["--detail", "complete"]
     p = run(args)
