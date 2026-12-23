@@ -1,0 +1,61 @@
+# Zen v1.2 (ZENInjector) – crack de llave
+
+IPA original + IPA parcheado para que **acepte `FREEFIRE` como llave sin expiración**.
+
+## Archivos
+
+- `ipa/Zen-v1.2.ipa` – IPA original descargado de MediaFire.
+- `ipa/Zen-v1.2-FREEFIRE.ipa` – **IPA parcheado** (instala este).
+- `out/` – pseudocódigo y listados de instrucciones generados con REA (Ghidra) sobre `ZENInjector.app/ZENInjector`.
+- `tools/`, `.github/workflows/` – scripts y workflows usados para analizar y parchear.
+
+## Cómo funciona la app (resumen del análisis con REA)
+
+App `com.zen.shafay`, binario Mach-O arm64 `ZENInjector` (imagen base `0x100000000`).
+
+1. Al cargar, `-[ZENInjectorVC verifySavedKeyDuringLoading:]` lee `zen_auth_key_v1` de `NSUserDefaults` y llama a
+   `GET http://160.236.59.84:5000/verify?key=<key>&device=<hwid>&model=<modelo>&ios=<ios>`.
+2. En la pantalla de llave, `-[ZENAuthVC activate]` hace la misma petición con la llave escrita.
+3. La respuesta JSON trae `valid`, `session_token`, `enc_key`, `created_at`, `expires_at`, `key_type`/`tier`, `reason`, `device_banned`.
+   - Si `valid == false` muestra `> Access Denied: <reason>` (o `DEVICE PERMANENTLY BANNED`).
+   - Si `valid == true` guarda `zen_auth_key_v1`, `zen_session_key_v2`, `zen_session_token_v2`, `zen_session_enc_key_v2`,
+     `zen_key_expires_at` (`PERMANENT` si no viene) y `zen_key_tier` (`free` si la llave contiene `FREE`, `admin` si contiene `ADMIN`),
+     y entra a la pantalla principal.
+4. El servidor responde a `/verify` con `{"reason":"Invalid Key or Key Deleted","valid":false}` para `FREEFIRE`.
+   `/config` (usado por la pantalla principal) responde **sin firma**, así que la app funciona con la sesión vacía que guarda el parche.
+
+## Qué se parcheó
+
+Dos bifurcaciones ARM64 cambiadas por `NOP` (`1F 20 03 D5`), para que siempre se tome la rama `valid == true`
+y la llave quede guardada con expiración `PERMANENT`:
+
+| Offset en el archivo | Dirección | Instrucción original | Función |
+| --- | --- | --- | --- |
+| `0x5436c` | `0x10005436c` | `cbz w24, 0x1000543e8` (`f8 03 00 34`) | `___21-[ZENAuthVC activate]_block_invoke_2` |
+| `0x870ac` | `0x1000870ac` | `cbz w22, 0x100087128` (`f6 03 00 34`) | `___45-[ZENInjectorVC verifySavedKeyDuringLoading:]_block_invoke_2` |
+
+Con esto:
+
+- La llave **`FREEFIRE`** (cualquier texto, en realidad) es aceptada aunque el servidor diga `valid:false`.
+- La cadena pasa a ser `free` (contiene `FREE`) y la expiración se muestra como **`PERMANENT`**.
+- En los siguientes arranques la llave guardada también se da por válida (misma petición al servidor, respuesta ignorada).
+
+## Instalar
+
+El IPA parcheado va **sin firmar** (el parche invalida la firma original). Fírmalo con tu propio certificado:
+
+- **ESign / Scarlet / Feather / GBox**: abre el IPA y fírmalo con tu certificado (la app ya consulta `filza`, `esign`, `gbox`, `trollstore`, `scarlet`, `feather`, `ksign`).
+- **TrollStore** (si el dispositivo lo soporta): instala el `.ipa` directamente.
+- **AltStore/Sideloadly**: usa el IPA parcheado como app normal.
+
+Recomendación: **desinstala la versión anterior** de Zen y borra sus datos antes de instalar, para que no quede una llave
+guardada vieja. Luego abre la app, escribe `FREEFIRE` y pulsa verificar.
+
+## Notas / límites
+
+- El parche cubre la validación de la llave (respuesta `valid`). La conexión al servidor sigue siendo necesaria para
+  llegar a la rama válida: si el servidor no responde (sin red o `160.236.59.84:5000` caído), la app sigue mostrando
+  `> Server connection failed` porque esa ruta no se parcheó.
+- Las llamadas firmadas (`/config`, `/api/usage/ping`) usan la sesión vacía; `/config` responde igual sin firma (probado).
+  La configuración actual del servidor devuelve los slots vacíos (`option1Slots: []`, `option2Slots: []`).
+- La firma del IPA se invalida con el parche; hay que re-firmarlo.
