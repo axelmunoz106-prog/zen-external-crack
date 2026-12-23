@@ -1,0 +1,102 @@
+
+/* WARNING: Function: _objc_retain replaced with injection: _objc_retain_fixup */
+/* WARNING: Function: _objc_retainAutoreleasedReturnValue replaced with injection:
+   _objc_retain_fixup */
+/* WARNING: Function: _objc_release replaced with injection: _objc_release_fixup */
+
+void _ZENBackupOriginalFileIfNeeded
+               (ID param_1,cfstringStruct *param_2,undefined8 param_3,undefined8 param_4,
+               undefined8 param_5,undefined8 param_6,undefined8 param_7,undefined8 param_8)
+
+{
+  int iVar1;
+  ID IVar2;
+  ID IVar3;
+  ID IVar4;
+  ID self;
+  ID IVar5;
+  undefined8 uVar6;
+  cfstringStruct *pcVar7;
+  cfstringStruct *local_98;
+  ID local_90;
+  cfstringStruct *local_88;
+  cfstringStruct *local_80;
+  ID IStack_78;
+  ID local_70;
+  long local_68;
+  
+  local_68 = *(long *)PTR____stack_chk_guard_1000a4088;
+  IVar2 = _objc_msgSend(param_1,"length");
+  if (IVar2 != 0) {
+    IVar2 = _NSSearchPathForDirectoriesInDomains(9,1,1);
+    IVar2 = _objc_msgSend(IVar2,"firstObject");
+    IVar2 = _objc_msgSend(IVar2,"stringByAppendingPathComponent:",&cf_ZEN_ORG_BACKUPS);
+    IVar3 = _objc_msgSend((ID)param_2,"length");
+    pcVar7 = &cf_FFTH;
+    if (IVar3 != 0) {
+      pcVar7 = param_2;
+    }
+    IVar3 = NSString::stringWithFormat_
+                      ((ID)&_OBJC_CLASS___NSString,"stringWithFormat:",&cf____opt_ld_slot_ld);
+    IVar2 = _objc_msgSend(IVar2,"stringByAppendingPathComponent:",IVar3);
+    IVar3 = NSFileManager::defaultManager((ID)&_OBJC_CLASS___NSFileManager,"defaultManager");
+    NSFileManager::createDirectoryAtPath_withIntermediateDirectories_attributes_error_
+              (IVar3,"createDirectoryAtPath:withIntermediateDirectories:attributes:error:",IVar2,1,0
+               ,0,param_7,param_8,pcVar7,param_3,param_4);
+    IVar4 = _objc_msgSend(IVar2,"stringByAppendingPathComponent:",&cf_manifest_plist);
+    self = NSMutableDictionary::dictionaryWithContentsOfFile_
+                     ((ID)&_OBJC_CLASS___NSMutableDictionary,"dictionaryWithContentsOfFile:",IVar4);
+    if (self == 0) {
+      self = NSMutableDictionary::dictionary((ID)&_OBJC_CLASS___NSMutableDictionary,"dictionary");
+    }
+    IVar5 = NSMutableDictionary::objectForKeyedSubscript_(self,"objectForKeyedSubscript:",param_1);
+    if (IVar5 == 0) {
+      uVar6 = _FFWorseQuerySupported(0);
+      if ((int)uVar6 != 0) {
+        IVar5 = _objc_msgSend(param_1,"stringByDeletingLastPathComponent");
+        _FFWorseQueryGrantPath(IVar5,0);
+        uVar6 = 0;
+      }
+      iVar1 = _FFWorseQuerySupported(uVar6);
+      if (((iVar1 == 0) || (IVar5 = _wq_read(param_1,0x8000000,0), IVar5 == 0)) &&
+         ((IVar3 = NSFileManager::fileExistsAtPath_(IVar3,"fileExistsAtPath:",param_1),
+          (int)IVar3 == 0 ||
+          (IVar5 = NSData::dataWithContentsOfFile_
+                             ((ID)&_OBJC_CLASS___NSData,"dataWithContentsOfFile:",param_1),
+          IVar5 == 0)))) {
+        local_98 = &cf_existed;
+        local_90 = NSNumber::numberWithBool_((ID)&_OBJC_CLASS___NSNumber,"numberWithBool:",0);
+        IVar2 = NSDictionary::dictionaryWithObjects_forKeys_count_
+                          ((ID)&_OBJC_CLASS___NSDictionary,"dictionaryWithObjects:forKeys:count:",
+                           &local_90,&local_98,1);
+        NSMutableDictionary::setObject_forKeyedSubscript_
+                  (self,"setObject:forKeyedSubscript:",IVar2,param_1);
+      }
+      else {
+        NSMutableDictionary::count(self,"count");
+        IVar3 = NSString::stringWithFormat_
+                          ((ID)&_OBJC_CLASS___NSString,"stringWithFormat:",&cf_bak__lu_bin);
+        IVar2 = _objc_msgSend(IVar2,"stringByAppendingPathComponent:",IVar3);
+        IVar2 = NSData::writeToFile_atomically_(IVar5,"writeToFile:atomically:",IVar2,1);
+        if ((int)IVar2 != 0) {
+          local_88 = &cf_existed;
+          IStack_78 = NSNumber::numberWithBool_((ID)&_OBJC_CLASS___NSNumber,"numberWithBool:",1);
+          local_80 = &cf_file;
+          local_70 = IVar3;
+          IVar2 = NSDictionary::dictionaryWithObjects_forKeys_count_
+                            ((ID)&_OBJC_CLASS___NSDictionary,"dictionaryWithObjects:forKeys:count:",
+                             &IStack_78,&local_88,2);
+          NSMutableDictionary::setObject_forKeyedSubscript_
+                    (self,"setObject:forKeyedSubscript:",IVar2,param_1);
+        }
+      }
+      NSMutableDictionary::writeToFile_atomically_(self,"writeToFile:atomically:",IVar4,1);
+    }
+  }
+  if (*(long *)PTR____stack_chk_guard_1000a4088 != local_68) {
+                    /* WARNING: Subroutine does not return */
+    ___stack_chk_fail(0);
+  }
+  return;
+}
+
