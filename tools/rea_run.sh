@@ -13,7 +13,7 @@ unzip -q /tmp/ghidra.zip -d "$HOME/ghidra"
 ANALYZE_HEADLESS=$(find "$HOME/ghidra" -name analyzeHeadless | head -1)
 export GHIDRA_INSTALL_DIR=$(dirname "$(dirname "$ANALYZE_HEADLESS")")
 
-python3 tools/decompile.py 2>&1 | head -c 60000
+python3 -u tools/decompile.py || true
 
 git config user.email "github-actions[bot]@users.noreply.github.com"
 git config user.name "github-actions[bot]"

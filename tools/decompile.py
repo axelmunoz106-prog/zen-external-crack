@@ -60,13 +60,23 @@ with open(os.path.join(OUT, "syms_zen.txt"), "w") as f:
         print(f"{v:#x} {n}")
 
 wanted = []
-kw = ["activate", "verify", "Verify", "showAuth", "showMain", "showFilesGate", "BlockingGate",
-      "copyLicenseKey", "viewDidLoad", "ZENVerifyContainerMatchesGame", "showUnsupportedDeviceScreen"]
-for n, v in S:
-    if any(k in n for k in kw):
-        wanted.append((n, v))
+targets = [
+    "-[ZENAuthVC activate]",
+    "-[ZENInjectorVC verifySavedKeyDuringLoading:]",
+    "-[ZENInjectorVC showAuth]",
+    "-[ZENInjectorVC showMain]",
+    "-[ZENInjectorVC showFilesGate]",
+    "-[ZENInjectorVC showBlockingGateWithTitle:message:canRetry:]",
+    "-[ZENMainVC copyLicenseKeyTap:]",
+]
+by_name = {n: v for n, v in S}
+for t in targets:
+    if t in by_name:
+        wanted.append((t, by_name[t]))
+    else:
+        print("MISSING TARGET:", t, flush=True)
 
-print("WANTED:", len(wanted))
+print("WANTED:", len(wanted), flush=True)
 
 
 def run(args):
@@ -92,19 +102,19 @@ for n, v in wanted:
     fn = os.path.join(OUT, f"{addr}_{safe}.json")
     if os.path.exists(fn):
         continue
-    print("== decompile", addr, n)
+    print("== decompile", addr, n, flush=True)
     p = run(["decompile", EXE, addr, "--provider", "ghidra", "--json"])
     try:
         d = json.loads(p.stdout)
     except Exception as e:
-        print("  NO JSON", e, p.stdout[:500], p.stderr[:500])
+        print("  NO JSON", e, p.stdout[:500], p.stderr[:500], flush=True)
         continue
     if isinstance(d, dict) and d.get("code") and "normalized_result" not in d:
-        print("  ERR", d.get("code"), str(d.get("message"))[:200])
+        print("  ERR", d.get("code"), str(d.get("message"))[:200], flush=True)
         continue
     with open(fn, "w") as f:
         json.dump(d, f)
     code = largest_string(d.get("normalized_result", d)) or ""
     with open(fn.replace(".json", ".txt"), "w") as f:
         f.write(code)
-    print(f"  saved {fn} len={len(code)}")
+    print(f"  saved {fn} len={len(code)}", flush=True)
