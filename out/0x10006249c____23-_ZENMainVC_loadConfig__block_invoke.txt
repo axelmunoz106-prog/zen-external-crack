@@ -1,0 +1,35 @@
+
+/* WARNING: Function: _objc_retain replaced with injection: _objc_retain_fixup */
+/* WARNING: Function: _objc_release replaced with injection: _objc_release_fixup */
+/* WARNING: Function: _objc_retainAutoreleasedReturnValue replaced with injection:
+   _objc_retain_fixup */
+
+undefined8 ___23__ZENMainVC_loadConfig__block_invoke(long param_1,long param_2)
+
+{
+  ID IVar1;
+  long lVar2;
+  
+  if (param_2 == 0) {
+    lVar2 = (long)ZENMainVC::_connLbl;
+    _objc_msgSend(*(ID *)(*(long *)(param_1 + 0x20) + lVar2),"setText:",&cf_Offline);
+    IVar1 = _objc_msgSend((ID)&_OBJC_CLASS___UIColor,"systemRedColor");
+    _objc_msgSend(*(ID *)(*(long *)(param_1 + 0x20) + lVar2),"setTextColor:",IVar1);
+  }
+  else {
+    *(long *)(*(long *)(param_1 + 0x20) + (long)ZENMainVC::_cfg) = param_2;
+    lVar2 = (long)ZENMainVC::_connLbl;
+    _objc_msgSend(*(ID *)(*(long *)(param_1 + 0x20) + lVar2),"setText:",&cf_Connected);
+    IVar1 = _objc_msgSend((ID)&_OBJC_CLASS___UIColor,"colorWithRed:green:blue:alpha:",
+                          0x3fc70a3d70a3d70a,0x3feae147ae147ae1,0x3fd999999999999a,
+                          0x3ff0000000000000);
+    _objc_msgSend(*(ID *)(*(long *)(param_1 + 0x20) + lVar2),"setTextColor:",IVar1);
+    _objc_msgSend(*(ID *)(param_1 + 0x20),"applyOptionLocks");
+    _ZENSyncRemoteMedia(param_2);
+    _objc_msgSend(*(ID *)(param_1 + 0x20),"refreshAimNote");
+    _objc_msgSend(*(ID *)(param_1 + 0x20),"processNotificationsAndNotice:",param_2);
+    _objc_msgSend(*(ID *)(*(long *)(param_1 + 0x20) + (long)ZENMainVC::_tv),"reloadData");
+  }
+  return 0;
+}
+
