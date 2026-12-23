@@ -1,0 +1,51 @@
+
+/* WARNING: Function: _objc_retain replaced with injection: _objc_retain_fixup */
+/* WARNING: Function: _objc_retainAutoreleasedReturnValue replaced with injection:
+   _objc_retain_fixup */
+/* WARNING: Function: _objc_release replaced with injection: _objc_release_fixup */
+/* Function Stack Size: 0x18 bytes */
+
+void ZENConfig::fetch_(ID param_1,SEL param_2,ID param_3,uint param_4)
+
+{
+  ID IVar1;
+  undefined8 uVar2;
+  ID self;
+  undefined *local_80;
+  undefined8 local_78;
+  code *local_70;
+  undefined *puStack_68;
+  ID local_60;
+  ID IStack_58;
+  
+  NSString::stringWithFormat_
+            ((ID)&_OBJC_CLASS___NSString,"stringWithFormat:",&cf____config,(ulong)param_4);
+  _ZENGetHWID();
+  IVar1 = NSDate::date((ID)&_OBJC_CLASS___NSDate,"date");
+  NSDate::timeIntervalSince1970(IVar1,"timeIntervalSince1970");
+  IVar1 = NSString::stringWithFormat_
+                    ((ID)&_OBJC_CLASS___NSString,"stringWithFormat:",&cf____device____t__ld);
+  IVar1 = NSURL::URLWithString_((ID)&_OBJC_CLASS___NSURL,"URLWithString:",IVar1);
+  IVar1 = NSMutableURLRequest::requestWithURL_
+                    ((ID)&_OBJC_CLASS___NSMutableURLRequest,"requestWithURL:",IVar1);
+  NSMutableURLRequest::setCachePolicy_(IVar1,"setCachePolicy:",4);
+  NSMutableURLRequest::setValue_forHTTPHeaderField_
+            (IVar1,"setValue:forHTTPHeaderField:",&cf_no_cache_no_store_must_revalidate,
+             &cf_Cache_Control);
+  NSMutableURLRequest::setValue_forHTTPHeaderField_
+            (IVar1,"setValue:forHTTPHeaderField:",&cf_no_cache,&cf_Pragma);
+  uVar2 = _ZENGetHWID();
+  _ZENSignRequest(IVar1,uVar2);
+  self = NSURLSession::sharedSession((ID)&_OBJC_CLASS___NSURLSession,"sharedSession");
+  local_80 = PTR___NSConcreteStackBlock_1000a4028;
+  local_78 = 0xc2000000;
+  local_70 = ___19__ZENConfig_fetch___block_invoke;
+  puStack_68 = &___block_descriptor_48_e8_32bs_e46_v32__0__NSData_8__NSURLResponse_16__NSError_24l;
+  local_60 = param_3;
+  IStack_58 = param_1;
+  IVar1 = NSURLSession::dataTaskWithRequest_completionHandler_
+                    (self,"dataTaskWithRequest:completionHandler:",IVar1,&local_80);
+  NSURLSession::resume(IVar1,"resume");
+  return;
+}
+
