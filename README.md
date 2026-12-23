@@ -59,3 +59,21 @@ guardada vieja. Luego abre la app, escribe `FREEFIRE` y pulsa verificar.
 - Las llamadas firmadas (`/config`, `/api/usage/ping`) usan la sesión vacía; `/config` responde igual sin firma (probado).
   La configuración actual del servidor devuelve los slots vacíos (`option1Slots: []`, `option2Slots: []`).
 - La firma del IPA se invalida con el parche; hay que re-firmarlo.
+
+
+## Fix extra: lista de Aims vacía
+
+El servidor de Zen (`http://160.236.59.84:5000`) devuelve `/config` con `option1Slots: []` (aún sin slots configurados), y sus endpoints firmados (`/slot-file/...`) responden `{"error":"Invalid or banned key"}` si la llave no existe en su base.
+
+Para que la lista de Aims no salga vacía, el IPA parcheado también:
+
+- Cambia la constante de URL base del binario (`"http://160.236.59.84:5000"` en `0x10008ded7`) por
+  `https://raw.githubusercontent.com/axelmunoz106-prog/zen-external-crack/main/zen`
+  (la cadena se mueve al padding en `0x1000a1080` y se actualizan puntero y longitud en `0x1000a6310`).
+- Con eso la app pide `/verify`, `/config` y `/slot-file/...` a archivos estáticos de este repo:
+  - `zen/verify` -> `{"valid":true,...,"key_type":"admin",...}`
+  - `zen/config` -> config con 3 slots de ejemplo en `option1Slots` (AIMBOT PRO, AIMLOCK, MAGIC BULLET)
+  - `zen/slot-file/1/1..3` -> zip vacío (para que la descarga de "Inject" no falle por red)
+
+Limitaciones: los slots son de ejemplo (el Inject descarga un zip vacío, no cambia nada en Free Fire) y las
+acciones que usan `/restore` o `/auto-replace` no existen en el host estático (darán 404).

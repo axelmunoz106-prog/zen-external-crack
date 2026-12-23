@@ -16,6 +16,19 @@ jobs:
       - uses: actions/checkout@v4
       - name: Patch
         run: python3 -u tools/patch.py
+      - name: Ensure zen static files
+        run: |
+          python3 - <<'PY'
+          import os, zipfile, io
+          os.makedirs("zen/slot-file/1", exist_ok=True)
+          for n in (1, 2, 3):
+              p = f"zen/slot-file/1/{n}"
+              buf = io.BytesIO()
+              with zipfile.ZipFile(buf, "w"):
+                  pass
+              open(p, "wb").write(buf.getvalue())
+              print("wrote", p, os.path.getsize(p))
+          PY
       - name: Upload patched IPA
         uses: actions/upload-artifact@v4
         with:
@@ -27,6 +40,7 @@ jobs:
         run: |
           git config user.email "github-actions[bot]@users.noreply.github.com"
           git config user.name "github-actions[bot]"
-          git add ipa/Zen-v1.2-FREEFIRE.ipa
-          git commit -m "Add cracked Zen v1.2 IPA (FREEFIRE key, no expiry) [skip ci]" || true
+          git add ipa/Zen-v1.2-FREEFIRE.ipa zen
+          git commit -m "Update cracked Zen v1.2 IPA and zen config [skip ci]" || true
+          git pull --rebase || true
           git push || true
