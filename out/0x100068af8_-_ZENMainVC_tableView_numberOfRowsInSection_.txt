@@ -1,0 +1,17 @@
+
+/* WARNING: Function: _objc_retainAutoreleasedReturnValue replaced with injection:
+   _objc_retain_fixup */
+/* WARNING: Function: _objc_release replaced with injection: _objc_release_fixup */
+/* Function Stack Size: 0x20 bytes */
+
+long_long ZENMainVC::tableView_numberOfRowsInSection_
+                    (ID param_1,SEL param_2,ID param_3,long_long param_4)
+
+{
+  ID IVar1;
+  
+  IVar1 = currentSlots(param_1,"currentSlots");
+  IVar1 = _objc_msgSend(IVar1,"count");
+  return IVar1;
+}
+
