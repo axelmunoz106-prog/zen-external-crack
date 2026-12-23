@@ -29,6 +29,38 @@ for u in "slot-file/1/1" "slot-file/1/2" "slot-file/2/1" "slot-cover/1/1" "slot-
   curl -sS -m 15 -H "X-Bin-Hash: abc" -A "ZENInjectorApp/3.0" -w '\n[%{http_code} %{size_download}]\n' "$BASE/$u" | head -c 300; echo
 done
 
+echo "=== inspect const string ==="
+python3 - <<'PY'
+import zipfile, struct
+z = zipfile.ZipFile("ipa/Zen-v1.2.ipa")
+d = z.read("Payload/ZENInjector.app/ZENInjector")
+base = 0x100000000
+def dump(addr, n=64):
+    off = addr - base
+    b = d[off:off+n]
+    print(hex(addr), b.hex())
+    for i in range(0, n, 8):
+        if i + 8 <= len(b):
+            print("  +%02x: %#x" % (i, struct.unpack_from('<Q', b, i)[0]))
+dump(0x1000a62f0, 0x40)
+print("data@ded7:", d[0x8ded7:0x8ded7+40])
+# zero-run search in pages around 0x1000a0000..0x1000b0000
+for page in range(0xa0000, 0xb0000, 0x1000):
+    seg = d[page:page+0x1000]
+    if len(seg) < 0x1000: continue
+    # find longest zero run
+    best = (0, 0); cur = 0; start = 0
+    for i, byte in enumerate(seg):
+        if byte == 0:
+            if cur == 0: start = i
+            cur += 1
+            if cur > best[0]: best = (cur, start)
+        else:
+            cur = 0
+    if best[0] >= 64:
+        print("zero run page off 0x%x: len %d at page+0x%x -> addr 0x%x" % (page, best[0], best[1], base + page + best[1]))
+PY
+
 echo "=== paths ==="
 for p in config slots aims options api/config api/slots api/options api/version api/usage/ping version health media; do
   code=$(curl -sS -m 10 -o /tmp/r -w '%{http_code}' "$BASE/$p" || true)
