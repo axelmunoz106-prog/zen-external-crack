@@ -21,4 +21,4 @@ jobs:
           distribution: temurin
           java-version: '25'
       - name: Run REA
-        run: bash tools/rea_run.sh
+        run: bash tools/rea_list.sh
