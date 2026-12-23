@@ -1,0 +1,30 @@
+
+/* WARNING: Function: _objc_retainAutoreleasedReturnValue replaced with injection:
+   _objc_retain_fixup */
+/* WARNING: Function: _objc_release replaced with injection: _objc_release_fixup */
+/* Function Stack Size: 0x18 bytes */
+
+void ZENSlotCell::injectTap_(ID param_1,SEL param_2,ID param_3)
+
+{
+  ID IVar1;
+  ID IVar2;
+  
+  IVar1 = onToggle(param_1,"onToggle");
+  if (IVar1 != 0) {
+    IVar1 = injectBtn(param_1,"injectBtn");
+    IVar1 = _objc_msgSend(IVar1,"isEnabled");
+    if ((int)IVar1 != 0) {
+      IVar1 = injectBtn(param_1,"injectBtn");
+      IVar1 = _objc_msgSend(IVar1,"titleLabel");
+      IVar1 = _objc_msgSend(IVar1,"text");
+      IVar1 = _objc_msgSend(IVar1,"uppercaseString");
+      IVar1 = _objc_msgSend(IVar1,"containsString:",&cf_INJECTED);
+      IVar2 = onToggle(param_1,"onToggle");
+      (**(code **)(IVar2 + 0x10))(IVar2,(uint)IVar1 ^ 1);
+      return;
+    }
+  }
+  return;
+}
+
