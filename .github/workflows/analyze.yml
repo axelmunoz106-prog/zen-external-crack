@@ -9,7 +9,16 @@ jobs:
   rea:
     runs-on: ubuntu-latest
     timeout-minutes: 60
+    env:
+      REA_CMD: npx -y rea-agents@latest
     steps:
       - uses: actions/checkout@v4
-      - name: Scan IPA strings
-        run: python3 tools/strings_scan.py
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '25'
+      - name: Run REA
+        run: bash tools/rea_run.sh
