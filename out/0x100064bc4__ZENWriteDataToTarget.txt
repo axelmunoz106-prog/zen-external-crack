@@ -1,0 +1,194 @@
+
+/* WARNING: Function: _objc_retain replaced with injection: _objc_retain_fixup */
+/* WARNING: Function: _objc_retainAutoreleasedReturnValue replaced with injection:
+   _objc_retain_fixup */
+/* WARNING: Function: _objc_release replaced with injection: _objc_release_fixup */
+/* WARNING: Function: _objc_autorelease replaced with injection: _objc_retain_fixup */
+
+ID _ZENWriteDataToTarget(ID param_1,ID param_2,ID *param_3,undefined8 *param_4)
+
+{
+  int iVar1;
+  ID IVar2;
+  ID IVar3;
+  char *pcVar4;
+  undefined8 uVar5;
+  FILE *pFVar6;
+  void *pvVar7;
+  size_t sVar8;
+  ID IVar9;
+  ID IVar10;
+  cfstringStruct *pcVar11;
+  long extraout_x1;
+  cfstringStruct *pcVar12;
+  uint uVar13;
+  ID IVar14;
+  ID local_130;
+  ID local_128;
+  ID local_120;
+  ID local_118;
+  ID local_110 [3];
+  stat sStack_f8;
+  
+  IVar2 = _objc_msgSend(param_1,"length");
+  if (IVar2 == 0) {
+    return 0;
+  }
+  IVar2 = _objc_msgSend(param_1,"stringByDeletingLastPathComponent");
+  IVar3 = NSFileManager::defaultManager((ID)&_OBJC_CLASS___NSFileManager,"defaultManager");
+  NSFileManager::createDirectoryAtPath_withIntermediateDirectories_attributes_error_
+            (IVar3,"createDirectoryAtPath:withIntermediateDirectories:attributes:error:",IVar2,1,0,0
+            );
+  _ZENEnsureDirGranted(IVar2);
+  IVar2 = _objc_retainAutorelease(param_1);
+  pcVar4 = (char *)_objc_msgSend(IVar2,"fileSystemRepresentation");
+  _lstat(pcVar4,&sStack_f8);
+  IVar2 = _objc_msgSend(param_1,"rangeOfString:",&cf__Containers_Data_Application_);
+  if (IVar2 != 0x7fffffffffffffff) {
+    IVar2 = _objc_msgSend(param_1,"substringFromIndex:",IVar2 + extraout_x1);
+    IVar2 = _objc_msgSend(IVar2,"pathComponents");
+    IVar2 = _objc_msgSend(IVar2,"firstObject");
+    IVar14 = _objc_msgSend(IVar2,"length");
+    if (3 < IVar14) {
+      _objc_msgSend(IVar2,"substringToIndex:",4);
+    }
+  }
+  uVar5 = _ZENEnsureBlobSwapAccess(0);
+  if ((int)uVar5 == 0) {
+LAB_100064f1c:
+    iVar1 = _FFWorseQuerySupported(uVar5);
+    if (iVar1 == 0) {
+      local_128 = 0;
+      IVar14 = 1;
+      IVar3 = _objc_msgSend(param_2,"writeToFile:options:error:",param_1,1,&local_128);
+      IVar2 = local_128;
+      if ((IVar3 & 1) == 0) {
+        IVar2 = NSFileManager::defaultManager((ID)&_OBJC_CLASS___NSFileManager,"defaultManager");
+        NSFileManager::removeItemAtPath_error_(IVar2,"removeItemAtPath:error:",param_1,0);
+        local_130 = 0;
+        IVar14 = _objc_msgSend(param_2,"writeToFile:options:error:",param_1,0,&local_130);
+        IVar2 = local_130;
+      }
+      uVar13 = (uint)IVar14;
+      if ((param_3 != (ID *)0x0) && (uVar13 != 0)) {
+        _objc_msgSend(param_2,"length");
+        IVar3 = NSString::stringWithFormat_
+                          ((ID)&_OBJC_CLASS___NSString,"stringWithFormat:",&cf_stdex__d_luB__);
+        *param_3 = IVar3;
+      }
+      if (param_4 == (undefined8 *)0x0) {
+        uVar13 = 1;
+      }
+      if ((uVar13 & 1) != 0) {
+        return IVar14;
+      }
+      pcVar11 = (cfstringStruct *)_objc_msgSend(IVar2,"localizedDescription");
+      pcVar12 = &cf_Writefailed;
+      if (pcVar11 != (cfstringStruct *)0x0) {
+        pcVar12 = pcVar11;
+      }
+      uVar5 = _objc_retainAutorelease(pcVar12);
+      *param_4 = uVar5;
+      return IVar14;
+    }
+    local_110[0] = 0;
+    iVar1 = _wq_write(param_1,param_2,local_110);
+    IVar2 = local_110[0];
+    if (iVar1 == 0) {
+      local_118 = 0;
+      iVar1 = _wq_create_file(param_1,param_2,&local_118);
+      IVar3 = local_118;
+      if (iVar1 != 0) {
+        if (param_3 != (ID *)0x0) {
+          _objc_msgSend(param_2,"length");
+          IVar2 = NSString::stringWithFormat_
+                            ((ID)&_OBJC_CLASS___NSString,"stringWithFormat:",&cf_wq_cex__d_luB__);
+          *param_3 = IVar2;
+        }
+        return 1;
+      }
+      local_120 = 0;
+      IVar9 = _objc_msgSend(param_2,"writeToFile:options:error:",param_1,0,&local_120);
+      IVar14 = local_120;
+      if ((int)IVar9 != 0) {
+        if (param_3 == (ID *)0x0) {
+          return IVar9;
+        }
+        _objc_msgSend(param_2,"length");
+        IVar2 = NSString::stringWithFormat_
+                          ((ID)&_OBJC_CLASS___NSString,"stringWithFormat:",&cf_wtex__d_luB__);
+        *param_3 = IVar2;
+        return IVar9;
+      }
+      if (param_4 == (undefined8 *)0x0) {
+        return IVar9;
+      }
+      IVar10 = _objc_msgSend(IVar3,"length");
+      if ((IVar10 != 0) || (IVar10 = _objc_msgSend(IVar2,"length"), IVar3 = IVar2, IVar10 != 0)) {
+        uVar5 = _objc_retainAutorelease(IVar3);
+        *param_4 = uVar5;
+        return IVar9;
+      }
+      pcVar11 = (cfstringStruct *)_objc_msgSend(IVar14,"localizedDescription");
+      pcVar12 = &cf_Writefailed;
+      if (pcVar11 != (cfstringStruct *)0x0) {
+        pcVar12 = pcVar11;
+      }
+      uVar5 = _objc_retainAutorelease(pcVar12);
+      *param_4 = uVar5;
+      return IVar9;
+    }
+    if (param_3 == (ID *)0x0) {
+      return 1;
+    }
+    _objc_msgSend(param_2,"length");
+    pcVar12 = &cf_wq_wex__d_luB__;
+  }
+  else {
+    local_110[2] = 0;
+    IVar2 = _objc_msgSend(param_2,"writeToFile:options:error:",param_1,0,local_110 + 2);
+    if ((int)IVar2 == 0) {
+      NSFileManager::removeItemAtPath_error_(IVar3,"removeItemAtPath:error:",param_1,0);
+      local_110[1] = 0;
+      IVar2 = _objc_msgSend(param_2,"writeToFile:options:error:",param_1,0,local_110 + 1);
+      if ((int)IVar2 == 0) {
+        IVar2 = _objc_retainAutorelease(param_1);
+        pcVar4 = (char *)_objc_msgSend(IVar2,"fileSystemRepresentation");
+        pFVar6 = _fopen(pcVar4,"wb");
+        if (pFVar6 != (FILE *)0x0) {
+          IVar2 = _objc_retainAutorelease(param_2);
+          pvVar7 = (void *)_objc_msgSend(IVar2,"bytes");
+          IVar2 = _objc_msgSend(param_2,"length");
+          sVar8 = _fwrite(pvVar7,1,IVar2,pFVar6);
+          _fclose(pFVar6);
+          IVar2 = _objc_msgSend(param_2,"length");
+          if (sVar8 == IVar2) {
+            if (param_3 == (ID *)0x0) {
+              return 1;
+            }
+            pcVar12 = &cf_bs_cex__d_luB__;
+            goto LAB_100064edc;
+          }
+        }
+        uVar5 = 0;
+        goto LAB_100064f1c;
+      }
+      if (param_3 == (ID *)0x0) {
+        return 1;
+      }
+      pcVar12 = &cf_bs_rex__d_luB__;
+    }
+    else {
+      if (param_3 == (ID *)0x0) {
+        return 1;
+      }
+      pcVar12 = &cf_bs_wex__d_luB__;
+    }
+LAB_100064edc:
+    _objc_msgSend(param_2,"length");
+  }
+  IVar2 = NSString::stringWithFormat_((ID)&_OBJC_CLASS___NSString,"stringWithFormat:",pcVar12);
+  *param_3 = IVar2;
+  return 1;
+}
+
