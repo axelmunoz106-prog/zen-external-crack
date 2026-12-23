@@ -61,6 +61,38 @@ for page in range(0xa0000, 0xb0000, 0x1000):
         print("zero run page off 0x%x: len %d at page+0x%x -> addr 0x%x" % (page, best[0], best[1], base + page + best[1]))
 PY
 
+echo "=== cfstring struct context ==="
+python3 - <<'PY'
+import zipfile, struct, re
+z = zipfile.ZipFile("ipa/Zen-v1.2.ipa")
+d = z.read("Payload/ZENInjector.app/ZENInjector")
+base = 0x100000000
+def q(addr):
+    return struct.unpack_from('<Q', d, addr - base)[0]
+for a in range(0x1000a62d0, 0x1000a6340, 8):
+    print(hex(a), hex(q(a)))
+print("str@0x10008de70:", d[0x10008de70-base:0x10008de70-base+64].split(b'\0')[0])
+# symbol table: names with CFString or ConstantString
+ncmds = struct.unpack_from('<I', d, 16)[0]
+off = 32
+sym = None
+for i in range(ncmds):
+    cmd, size = struct.unpack_from('<II', d, off)
+    if cmd == 0x2:
+        sym = struct.unpack_from('<IIII', d, off + 8)
+    off += size
+symoff, nsyms, stroff, strsize = sym
+for i in range(nsyms):
+    n_strx, n_type, n_sect, n_desc, n_value = struct.unpack_from('<IBBHQ', d, symoff + i * 16)
+    end = d.find(b'\0', stroff + n_strx)
+    name = d[stroff + n_strx:end].decode('utf-8', 'replace')
+    if 'ConstantString' in name or 'CFString' in name or 'cfstring' in name.lower():
+        print("SYM", hex(n_value), name)
+PY
+
+echo "=== raw query test ==="
+curl -sS -m 20 -o /dev/null -w 'raw with query: %{http_code}\n' "https://raw.githubusercontent.com/axelmunoz106-prog/zen-external-crack/main/README.md?device=TEST&t=123"
+
 echo "=== paths ==="
 for p in config slots aims options api/config api/slots api/options api/version api/usage/ping version health media; do
   code=$(curl -sS -m 10 -o /tmp/r -w '%{http_code}' "$BASE/$p" || true)
