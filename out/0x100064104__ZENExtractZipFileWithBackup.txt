@@ -1,0 +1,169 @@
+
+/* WARNING: Function: _objc_retain replaced with injection: _objc_retain_fixup */
+/* WARNING: Function: _objc_retainAutoreleasedReturnValue replaced with injection:
+   _objc_retain_fixup */
+/* WARNING: Function: _objc_release replaced with injection: _objc_release_fixup */
+
+uint _ZENExtractZipFileWithBackup
+               (undefined8 param_1,ID param_2,undefined8 param_3,undefined8 param_4,long param_5)
+
+{
+  bool bVar1;
+  ulong uVar2;
+  ulong uVar3;
+  char *pcVar4;
+  uint uVar5;
+  uint uVar6;
+  short sVar7;
+  ushort uVar8;
+  ushort uVar9;
+  int iVar10;
+  uint uVar11;
+  ID IVar12;
+  ID IVar13;
+  ID IVar14;
+  ID IVar15;
+  ID IVar16;
+  long lVar17;
+  uint uVar18;
+  uint uVar19;
+  ulong uVar20;
+  uint uVar21;
+  z_stream local_d8;
+  
+  IVar12 = NSData::dataWithContentsOfFile_
+                     ((ID)&_OBJC_CLASS___NSData,"dataWithContentsOfFile:",param_1);
+  if ((IVar12 != 0) && (IVar13 = NSData::length(IVar12,"length"), 0x15 < IVar13)) {
+    _ZENEnsureDirGranted(param_2);
+    IVar13 = _objc_retainAutorelease(IVar12);
+    IVar13 = _objc_msgSend(IVar13,"bytes");
+    IVar12 = NSData::length(IVar12,"length");
+    lVar17 = IVar12 - 0x16;
+    if (0x15 < (long)IVar12) {
+      do {
+        if ((((*(char *)(IVar13 + lVar17) == 'P') && (*(char *)(IVar13 + lVar17 + 1) == 'K')) &&
+            (*(char *)(IVar13 + lVar17 + 2) == '\x05')) &&
+           (*(char *)(IVar13 + lVar17 + 3) == '\x06')) {
+          if (lVar17 != 0) {
+            uVar18 = (uint)*(ushort *)(IVar13 + lVar17 + 10);
+            if (uVar18 != 0) {
+              uVar21 = 0;
+              uVar19 = 0;
+              uVar20 = (ulong)*(uint *)(IVar13 + lVar17 + 0x10);
+              goto LAB_100064304;
+            }
+          }
+          break;
+        }
+        bVar1 = 0 < lVar17;
+        lVar17 = lVar17 + -1;
+      } while (bVar1);
+    }
+  }
+  uVar21 = 0;
+  goto LAB_1000641c4;
+LAB_100064304:
+  do {
+    uVar2 = uVar20 + 0x2e;
+    if (((IVar12 < uVar2) || (pcVar4 = (char *)(IVar13 + uVar20), *pcVar4 != 'P')) ||
+       ((pcVar4[1] != 'K' || ((pcVar4[2] != '\x01' || (pcVar4[3] != '\x02')))))) break;
+    uVar20 = (ulong)*(ushort *)(pcVar4 + 0x1c);
+    if (IVar12 < uVar20 + uVar2) break;
+    sVar7 = *(short *)(pcVar4 + 10);
+    uVar11 = *(uint *)(pcVar4 + 0x14);
+    uVar5 = *(uint *)(pcVar4 + 0x18);
+    uVar8 = *(ushort *)(pcVar4 + 0x1e);
+    uVar9 = *(ushort *)(pcVar4 + 0x20);
+    uVar6 = *(uint *)(pcVar4 + 0x2a);
+    IVar14 = _objc_alloc(&_OBJC_CLASS___NSString);
+    IVar14 = NSString::initWithBytes_length_encoding_
+                       (IVar14,"initWithBytes:length:encoding:",IVar13 + uVar2,uVar20,4);
+    if (IVar14 == 0) {
+      IVar14 = _objc_alloc(&_OBJC_CLASS___NSString);
+      IVar14 = NSString::initWithBytes_length_encoding_
+                         (IVar14,"initWithBytes:length:encoding:",IVar13 + uVar2,uVar20,1);
+    }
+    IVar15 = NSString::length(IVar14,"length");
+    if ((((((IVar15 != 0) &&
+           (IVar15 = NSString::hasSuffix_(IVar14,"hasSuffix:",&cf__), (IVar15 & 1) == 0)) &&
+          (IVar15 = NSString::containsString_(IVar14,"containsString:",&cf___MACOSX),
+          (IVar15 & 1) == 0)) &&
+         ((uVar3 = (ulong)uVar6 + 0x1e, uVar3 <= IVar12 &&
+          (pcVar4 = (char *)(IVar13 + uVar6), *pcVar4 == 'P')))) &&
+        ((pcVar4[1] == 'K' && ((pcVar4[2] == '\x03' && (pcVar4[3] == '\x04')))))) &&
+       (lVar17 = *(ushort *)(pcVar4 + 0x1a) + uVar3 + (ulong)*(ushort *)(pcVar4 + 0x1c),
+       lVar17 + (ulong)uVar11 <= IVar12)) {
+      if (sVar7 == 8) {
+        IVar15 = NSMutableData::dataWithLength_
+                           ((ID)&_OBJC_CLASS___NSMutableData,"dataWithLength:",(ulong)uVar5);
+        local_d8.reserved = 0;
+        local_d8.adler = 0;
+        local_d8.data_type = 0;
+        local_d8._92_4_ = 0;
+        local_d8.opaque = (voidpf)0x0;
+        local_d8.zfree = (free_func)0x0;
+        local_d8.zalloc = (alloc_func)0x0;
+        local_d8.state = (internal_state *)0x0;
+        local_d8.msg = (char *)0x0;
+        local_d8.total_out = 0;
+        local_d8.avail_out = 0;
+        local_d8._36_4_ = 0;
+        local_d8.next_out = (Bytef *)0x0;
+        local_d8.total_in = 0;
+        local_d8.next_in = (Bytef *)(IVar13 + lVar17);
+        local_d8._12_4_ = 0;
+        local_d8.avail_in = uVar11;
+        IVar15 = _objc_retainAutorelease(IVar15);
+        local_d8.next_out = (Bytef *)_objc_msgSend(IVar15,"mutableBytes");
+        local_d8.avail_out = uVar5;
+        iVar10 = _inflateInit2_(&local_d8,-0xf,"1.2.11",0x70);
+        if (iVar10 == 0) {
+          uVar11 = _inflate(&local_d8,4);
+          _inflateEnd(&local_d8);
+          if (uVar11 < 2) goto LAB_100064580;
+        }
+        IVar15 = 0;
+      }
+      else {
+        if (sVar7 != 0) goto LAB_1000642e4;
+        IVar15 = NSData::dataWithBytes_length_
+                           ((ID)&_OBJC_CLASS___NSData,"dataWithBytes:length:",IVar13 + lVar17,
+                            (ulong)uVar11);
+      }
+LAB_100064580:
+      if ((IVar15 != 0) && (IVar16 = _objc_msgSend(IVar15,"length"), IVar16 != 0)) {
+        NSString::lastPathComponent(IVar14,"lastPathComponent");
+        IVar14 = _objc_msgSend(param_2,"stringByAppendingPathComponent:");
+        if (0 < param_5) {
+          _ZENBackupOriginalFileIfNeeded(IVar14,param_3,param_4,param_5);
+        }
+        iVar10 = _ZENWriteDataToTarget(IVar14,IVar15,0,0);
+        if (iVar10 != 0) {
+          iVar10 = _FFWorseQuerySupported();
+          if (iVar10 == 0) {
+            uVar21 = 1;
+          }
+          else {
+            IVar16 = _objc_msgSend(IVar15,"length");
+            IVar16 = _wq_read(IVar14,IVar16 + 0x1000,0);
+            if ((IVar16 == 0) ||
+               (IVar16 = _objc_msgSend(IVar16,"isEqualToData:",IVar15), (IVar16 & 1) == 0)) {
+              _wq_delete(IVar14,0);
+              uVar11 = _wq_create_file(IVar14,IVar15,0);
+              uVar21 = uVar11 | uVar21;
+            }
+            else {
+              uVar21 = 1;
+            }
+          }
+        }
+      }
+    }
+LAB_1000642e4:
+    uVar20 = uVar20 + uVar2 + (ulong)uVar8 + (ulong)uVar9;
+    uVar19 = uVar19 + 1;
+  } while (uVar19 < uVar18);
+LAB_1000641c4:
+  return uVar21 & 1;
+}
+
