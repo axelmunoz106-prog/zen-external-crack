@@ -1,0 +1,270 @@
+
+/* WARNING: Function: _objc_retain replaced with injection: _objc_retain_fixup */
+/* WARNING: Function: _objc_retainAutoreleasedReturnValue replaced with injection:
+   _objc_retain_fixup */
+/* WARNING: Function: _objc_release replaced with injection: _objc_release_fixup */
+/* WARNING: Function: _objc_loadWeakRetained replaced with injection: _objc_load_fixup */
+
+undefined8
+___36__ZENMainVC_doInject_dir_optNum_ip___block_invoke
+          (long param_1,ID param_2,ID param_3,long param_4)
+
+{
+  int iVar1;
+  ID IVar2;
+  cfstringStruct *pcVar3;
+  cfstringStruct *pcVar4;
+  ID IVar5;
+  ID IVar6;
+  ID IVar7;
+  int *piVar8;
+  ID IVar9;
+  char *pcVar10;
+  long extraout_x1;
+  long extraout_x1_00;
+  undefined8 uVar11;
+  undefined8 uVar12;
+  undefined *local_140;
+  undefined8 local_138;
+  code *local_130;
+  undefined *puStack_128;
+  undefined8 local_120;
+  undefined8 local_118;
+  ID local_110;
+  undefined8 local_108;
+  undefined8 local_100;
+  cfstringStruct *local_f8;
+  ID local_f0;
+  undefined1 auStack_e8 [8];
+  undefined8 local_e0;
+  undefined1 local_d8;
+  ID local_d0;
+  cfstringStruct *local_c8;
+  cfstringStruct *local_c0;
+  cfstringStruct *local_b8;
+  cfstringStruct *local_b0;
+  ID local_a8;
+  undefined *local_a0;
+  undefined8 local_98;
+  code *local_90;
+  undefined *puStack_88;
+  undefined8 local_80;
+  ID local_78;
+  undefined1 auStack_70 [16];
+  
+  if (((param_2 == 0) || (param_4 != 0)) ||
+     (IVar2 = _objc_msgSend(param_3,"statusCode"), IVar2 != 200)) {
+    local_a0 = PTR___NSConcreteStackBlock_1000a4028;
+    local_98 = 0xc2000000;
+    local_90 = ___36__ZENMainVC_doInject_dir_optNum_ip___block_invoke_2;
+    puStack_88 = &___block_descriptor_56_e8_32s40s48w_e5_v8__0l;
+    _objc_copyWeak(auStack_70,param_1 + 0x40);
+    local_80 = *(undefined8 *)(param_1 + 0x20);
+    local_78 = param_3;
+    _dispatch_async(PTR___dispatch_main_q_1000a4330,&local_a0);
+    _objc_destroyWeak(auStack_70);
+    return 0;
+  }
+  IVar2 = _objc_msgSend(param_3,"allHeaderFields");
+  pcVar3 = (cfstringStruct *)_objc_msgSend(IVar2,"objectForKeyedSubscript:",&cf_X_File_Name);
+  if (pcVar3 == (cfstringStruct *)0x0) {
+    IVar2 = _objc_msgSend(param_3,"allHeaderFields");
+    pcVar3 = (cfstringStruct *)_objc_msgSend(IVar2,"objectForKeyedSubscript:",&cf_x_file_name);
+    if (pcVar3 == (cfstringStruct *)0x0) {
+      pcVar4 = (cfstringStruct *)_objc_msgSend(*(ID *)(param_1 + 0x28),"fileName");
+      pcVar3 = &cf_file;
+      if (pcVar4 != (cfstringStruct *)0x0) {
+        pcVar3 = pcVar4;
+      }
+    }
+  }
+  IVar2 = NSFileManager::defaultManager((ID)&_OBJC_CLASS___NSFileManager,"defaultManager");
+  _ZENEnsureDirGranted(*(undefined8 *)(param_1 + 0x30));
+  IVar5 = _objc_msgSend(*(ID *)(param_1 + 0x30),"stringByAppendingPathComponent:",pcVar3);
+  IVar6 = _objc_msgSend((ID)pcVar3,"lowercaseString");
+  IVar6 = _objc_msgSend(IVar6,"hasSuffix:",&cf__zip);
+  if ((IVar6 & 1) == 0) {
+    IVar6 = _objc_msgSend(*(ID *)(param_1 + 0x28),"fileName");
+    IVar6 = _objc_msgSend(IVar6,"lowercaseString");
+    IVar6 = _objc_msgSend(IVar6,"hasSuffix:",&cf__zip);
+    iVar1 = (int)IVar6;
+  }
+  else {
+    iVar1 = 1;
+  }
+  IVar6 = NSData::dataWithContentsOfURL_((ID)&_OBJC_CLASS___NSData,"dataWithContentsOfURL:",param_2)
+  ;
+  IVar6 = _ZENDecryptPayload(IVar6,param_3);
+  if (((iVar1 != 0) && (IVar6 != 0)) && (IVar7 = _objc_msgSend(IVar6,"length"), 0x16 < IVar7)) {
+    IVar5 = _NSTemporaryDirectory();
+    _objc_msgSend(*(ID *)(param_1 + 0x28),"slotId");
+    IVar7 = NSString::stringWithFormat_
+                      ((ID)&_OBJC_CLASS___NSString,"stringWithFormat:",&cf_temp_inject__ld_zip);
+    IVar5 = _objc_msgSend(IVar5,"stringByAppendingPathComponent:",IVar7);
+    _objc_msgSend(IVar6,"writeToFile:atomically:",IVar5,1);
+    uVar11 = *(undefined8 *)(param_1 + 0x30);
+    IVar6 = _objc_msgSend(*(ID *)(param_1 + 0x40),"selectedGameMode");
+    uVar12 = *(undefined8 *)(param_1 + 0x48);
+    IVar7 = _objc_msgSend(*(ID *)(param_1 + 0x28),"slotId");
+    iVar1 = _ZENExtractZipFileWithBackup(IVar5,uVar11,IVar6,uVar12,IVar7);
+    if (iVar1 == 0) {
+      IVar7 = 0;
+    }
+    else {
+      IVar7 = *(ID *)(param_1 + 0x30);
+      IVar6 = _objc_msgSend(IVar7,"rangeOfString:",&cf__Containers_Data_Application_);
+      if (IVar6 != 0x7fffffffffffffff) {
+        IVar6 = _objc_msgSend(IVar7,"substringFromIndex:",IVar6 + extraout_x1);
+        IVar6 = _objc_msgSend(IVar6,"pathComponents");
+        IVar6 = _objc_msgSend(IVar6,"firstObject");
+        IVar7 = _objc_msgSend(IVar6,"length");
+        if (3 < IVar7) {
+          _objc_msgSend(IVar6,"substringToIndex:",4);
+        }
+      }
+      IVar7 = NSString::stringWithFormat_((ID)&_OBJC_CLASS___NSString,"stringWithFormat:",&cf_zip__)
+      ;
+    }
+    NSFileManager::removeItemAtPath_error_(IVar2,"removeItemAtPath:error:",IVar5,0);
+    pcVar3 = (cfstringStruct *)0x0;
+    local_f0 = 0;
+    goto code_r0x000100063558;
+  }
+  IVar7 = _objc_msgSend((ID)pcVar3,"lowercaseString");
+  IVar7 = _objc_msgSend(IVar7,"hasPrefix:",&cf_assetindexer);
+  if (((int)IVar7 != 0) && (IVar7 = _objc_msgSend(IVar6,"length"), 6 < IVar7)) {
+    IVar7 = _objc_retainAutorelease(IVar6);
+    piVar8 = (int *)_objc_msgSend(IVar7,"bytes");
+    if (!(*piVar8 == 0x74696e55 && *(int *)((long)piVar8 + 3) == 0x53467974)) {
+      IVar7 = 0;
+      iVar1 = 0;
+      local_f0 = 0;
+      pcVar3 = &cf_Decryptfailed_badheader_;
+      goto code_r0x000100063558;
+    }
+  }
+  IVar7 = _objc_msgSend(*(ID *)(param_1 + 0x40),"selectedGameMode");
+  uVar11 = *(undefined8 *)(param_1 + 0x48);
+  IVar9 = _objc_msgSend(*(ID *)(param_1 + 0x28),"slotId");
+  _ZENBackupOriginalFileIfNeeded(IVar5,IVar7,uVar11,IVar9);
+  if ((IVar6 == 0) || (IVar7 = _objc_msgSend(IVar6,"length"), IVar7 == 0)) {
+    iVar1 = _FFWorseQuerySupported(0);
+    if (iVar1 != 0) {
+      IVar6 = _objc_msgSend(param_2,"path");
+      IVar6 = _objc_msgSend(IVar6,"length");
+      if (IVar6 != 0) {
+        IVar2 = _objc_msgSend(param_2,"path");
+        local_c0 = (cfstringStruct *)0x0;
+        iVar1 = _wq_write_from_file(IVar5,IVar2,&local_c0);
+        pcVar3 = local_c0;
+        if (iVar1 == 0) {
+          IVar2 = _objc_msgSend(param_2,"path");
+          local_c8 = pcVar3;
+          iVar1 = _wq_create_file_from(IVar5,IVar2,&local_c8);
+          pcVar3 = local_c8;
+          if (iVar1 == 0) {
+            IVar7 = 0;
+            iVar1 = 0;
+            local_f0 = 0;
+            goto code_r0x000100063558;
+          }
+        }
+        IVar2 = _objc_msgSend(IVar5,"rangeOfString:",&cf__Containers_Data_Application_);
+        if (IVar2 != 0x7fffffffffffffff) {
+          IVar2 = _objc_msgSend(IVar5,"substringFromIndex:",IVar2 + extraout_x1_00);
+          IVar2 = _objc_msgSend(IVar2,"pathComponents");
+          IVar2 = _objc_msgSend(IVar2,"firstObject");
+          IVar5 = _objc_msgSend(IVar2,"length");
+          if (3 < IVar5) {
+            _objc_msgSend(IVar2,"substringToIndex:",4);
+          }
+        }
+        IVar7 = NSString::stringWithFormat_
+                          ((ID)&_OBJC_CLASS___NSString,"stringWithFormat:",&cf_file__);
+        goto LAB_10006354c;
+      }
+    }
+    IVar6 = NSFileManager::fileExistsAtPath_(IVar2,"fileExistsAtPath:",IVar5);
+    if ((int)IVar6 != 0) {
+      NSFileManager::removeItemAtPath_error_(IVar2,"removeItemAtPath:error:",IVar5,0);
+    }
+    IVar5 = NSURL::fileURLWithPath_((ID)&_OBJC_CLASS___NSURL,"fileURLWithPath:",IVar5);
+    local_d0 = 0;
+    IVar2 = NSFileManager::moveItemAtURL_toURL_error_
+                      (IVar2,"moveItemAtURL:toURL:error:",param_2,IVar5,&local_d0);
+    local_f0 = local_d0;
+    if ((IVar2 & 1) != 0) {
+      pcVar3 = (cfstringStruct *)0x0;
+      IVar7 = 0;
+      iVar1 = 1;
+      goto code_r0x000100063558;
+    }
+    pcVar3 = (cfstringStruct *)_objc_msgSend(local_d0,"localizedDescription");
+    IVar7 = 0;
+  }
+  else {
+    local_b0 = (cfstringStruct *)0x0;
+    local_a8 = 0;
+    iVar1 = _ZENWriteDataToTarget(IVar5,IVar6,&local_a8,&local_b0);
+    IVar7 = local_a8;
+    pcVar3 = local_b0;
+    if (iVar1 != 0) {
+      iVar1 = _FFWorseQuerySupported(local_b0);
+      if (iVar1 != 0) {
+        IVar2 = _objc_msgSend(IVar6,"length");
+        IVar2 = _wq_read(IVar5,IVar2 + 0x1000,0);
+        if ((IVar2 == 0) || (IVar2 = _objc_msgSend(IVar2,"isEqualToData:",IVar6), (IVar2 & 1) == 0))
+        {
+          _wq_delete(IVar5,0);
+          local_b8 = pcVar3;
+          iVar1 = _wq_create_file(IVar5,IVar6,&local_b8);
+          pcVar3 = local_b8;
+          if (iVar1 != 0) {
+            IVar2 = _objc_msgSend(IVar6,"length");
+            IVar2 = _wq_read(IVar5,IVar2 + 0x1000,0);
+            if ((IVar2 != 0) &&
+               (IVar9 = _objc_msgSend(IVar2,"isEqualToData:",IVar6), (IVar9 & 1) != 0))
+            goto LAB_1000630ec;
+            _objc_msgSend(IVar2,"length");
+            _objc_msgSend(IVar6,"length");
+            pcVar3 = (cfstringStruct *)
+                     NSString::stringWithFormat_
+                               ((ID)&_OBJC_CLASS___NSString,"stringWithFormat:",
+                                &cf_Verifymismatch__lu__lu_);
+          }
+          local_f0 = 0;
+          iVar1 = 0;
+          goto code_r0x000100063558;
+        }
+      }
+LAB_1000630ec:
+      IVar2 = _objc_retainAutorelease(IVar5);
+      pcVar10 = (char *)_objc_msgSend(IVar2,"UTF8String");
+      _chmod(pcVar10,0x1b6);
+LAB_10006354c:
+      local_f0 = 0;
+      iVar1 = 1;
+      goto code_r0x000100063558;
+    }
+    local_f0 = 0;
+  }
+  iVar1 = 0;
+code_r0x000100063558:
+  local_140 = PTR___NSConcreteStackBlock_1000a4028;
+  local_138 = 0xc2000000;
+  local_130 = ___36__ZENMainVC_doInject_dir_optNum_ip___block_invoke_1593;
+  puStack_128 = &___block_descriptor_105_e8_32s40s48s56s64s72s80s88w_e5_v8__0l;
+  _objc_copyWeak(auStack_e8,param_1 + 0x40);
+  local_120 = *(undefined8 *)(param_1 + 0x20);
+  local_d8 = (undefined1)iVar1;
+  local_118 = *(undefined8 *)(param_1 + 0x38);
+  local_108 = *(undefined8 *)(param_1 + 0x28);
+  local_e0 = *(undefined8 *)(param_1 + 0x48);
+  local_100 = *(undefined8 *)(param_1 + 0x30);
+  local_110 = IVar7;
+  local_f8 = pcVar3;
+  _dispatch_async(PTR___dispatch_main_q_1000a4330,&local_140);
+  _objc_destroyWeak(auStack_e8);
+  return 0;
+}
+
