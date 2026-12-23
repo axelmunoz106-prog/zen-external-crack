@@ -1,0 +1,48 @@
+
+/* WARNING: Function: _objc_retain replaced with injection: _objc_retain_fixup */
+/* WARNING: Function: _objc_retainAutoreleasedReturnValue replaced with injection:
+   _objc_retain_fixup */
+/* WARNING: Function: _objc_release replaced with injection: _objc_release_fixup */
+
+undefined8
+___36__ZENMainVC_doInject_dir_optNum_ip___block_invoke_1630
+          (long param_1,long param_2,ID param_3,long param_4)
+
+{
+  ID IVar1;
+  ID IVar2;
+  undefined8 uVar3;
+  
+  if (((param_2 == 0) || (param_4 != 0)) ||
+     ((param_3 != 0 && (IVar1 = _objc_msgSend(param_3,"statusCode"), IVar1 != 200)))) {
+    IVar1 = _objc_msgSend(*(ID *)(param_1 + 0x20),"fileUrl");
+    IVar1 = _objc_msgSend(IVar1,"length");
+    if (IVar1 != 0) {
+      IVar1 = _objc_msgSend(*(ID *)(param_1 + 0x20),"fileUrl");
+      IVar2 = _objc_msgSend(IVar1,"containsString:",&cf_YOUR_SERVER_IP);
+      if ((int)IVar2 != 0) {
+        IVar1 = _objc_msgSend(IVar1,"stringByReplacingOccurrencesOfString:withString:",
+                              &cf_http___YOUR_SERVER_IP_YOUR_PORT,&cf_http___160_236_59_84_5000);
+        IVar1 = _objc_msgSend(IVar1,"stringByReplacingOccurrencesOfString:withString:",
+                              &cf_http___YOUR_SERVER_IP_YOUR_PORT,&cf_http___160_236_59_84_5000);
+        IVar1 = _objc_msgSend(IVar1,"stringByReplacingOccurrencesOfString:withString:",
+                              &cf_http___YOUR_SERVER_IP,&cf_http___160_236_59_84_5000);
+      }
+      IVar1 = _objc_msgSend((ID)&_OBJC_CLASS___NSURL,"URLWithString:",IVar1);
+      IVar1 = _objc_msgSend((ID)&_OBJC_CLASS___NSMutableURLRequest,"requestWithURL:",IVar1);
+      _objc_msgSend(IVar1,"setCachePolicy:",1);
+      _objc_msgSend(IVar1,"setTimeoutInterval:",0x4034000000000000);
+      uVar3 = _ZENGetHWID();
+      _ZENSignRequest(IVar1,uVar3);
+      IVar2 = _objc_msgSend((ID)&_OBJC_CLASS___NSURLSession,"sharedSession");
+      IVar1 = _objc_msgSend(IVar2,"downloadTaskWithRequest:completionHandler:",IVar1,
+                            *(undefined8 *)(param_1 + 0x28));
+      _objc_msgSend(IVar1,"resume");
+      return 0;
+    }
+  }
+  (**(code **)(*(long *)(param_1 + 0x28) + 0x10))(*(long *)(param_1 + 0x28),param_2,param_3,param_4)
+  ;
+  return 0;
+}
+
