@@ -3,18 +3,32 @@ name: Analyze IPA
 on:
   workflow_dispatch:
   push:
-    paths:
-      - 'ipa/**'
-      - 'tools/**'
-      - '.github/workflows/**'
+    branches: [main]
 
 jobs:
-  analyze:
+  rea:
     runs-on: ubuntu-latest
+    timeout-minutes: 60
+    env:
+      REA_CMD: npx -y rea-agents@latest
     steps:
       - uses: actions/checkout@v4
-      - uses: actions/setup-python@v5
+      - uses: actions/setup-node@v4
         with:
-          python-version: '3.11'
-      - name: Analyze
-        run: python3 tools/analyze.py
+          node-version: '24'
+      - name: procps
+        run: sudo apt-get update && sudo apt-get install -y procps
+      - name: Run REA
+        run: bash tools/rea_run.sh
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: rea-output
+          path: |
+            rea_inspect.json
+            rea_doctor.json
+            rea_analyze.json
+            rea_search_licen.json
+            rea_search_key.json
+            rea_search_licen.err
+            rea_search_key.err
