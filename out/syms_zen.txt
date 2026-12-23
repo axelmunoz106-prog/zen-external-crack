@@ -1,0 +1,654 @@
+0x100042c8c +[ZENFileService shared]
+0x100042cd0 ___24+[ZENFileService shared]_block_invoke
+0x100042d04 -[ZENFileService init]
+0x100042df8 -[ZENFileService createDirectories]
+0x100042ffc -[ZENFileService virtualRoot]
+0x100043004 -[ZENFileService ready]
+0x10004300c -[ZENFileService .cxx_destruct]
+0x1000b8ea0 __OBJC_CLASS_RO_$_ZENFileService
+0x10009e704 __OBJC_$_CLASS_METHODS_ZENFileService
+0x1000b8de8 __OBJC_METACLASS_RO_$_ZENFileService
+0x10009e718 __OBJC_$_INSTANCE_METHODS_ZENFileService
+0x1000b8e30 __OBJC_$_INSTANCE_VARIABLES_ZENFileService
+0x1000b8e78 __OBJC_$_PROP_LIST_ZENFileService
+0x100043018 +[ZENCarrierPickerHelper shared]
+0x10004305c ___32+[ZENCarrierPickerHelper shared]_block_invoke
+0x100043090 -[ZENCarrierPickerHelper presentFrom:]
+0x1000432f4 ___38-[ZENCarrierPickerHelper presentFrom:]_block_invoke
+0x100043404 ___38-[ZENCarrierPickerHelper presentFrom:]_block_invoke.53
+0x10004358c ___38-[ZENCarrierPickerHelper presentFrom:]_block_invoke_2
+0x1000435a0 -[ZENCarrierPickerHelper documentPickerWasCancelled:]
+0x1000435b0 -[ZENCarrierPickerHelper handlePickedURL:fromHost:]
+0x1000bc8e8 _ZENBlobSwapReady
+0x1000437d0 ___51-[ZENCarrierPickerHelper handlePickedURL:fromHost:]_block_invoke
+0x100043b24 ___51-[ZENCarrierPickerHelper handlePickedURL:fromHost:]_block_invoke.94
+0x100043948 ___51-[ZENCarrierPickerHelper handlePickedURL:fromHost:]_block_invoke_2
+0x100043968 ___51-[ZENCarrierPickerHelper handlePickedURL:fromHost:]_block_invoke.75
+0x100043b34 -[ZENCarrierPickerHelper documentPicker:didPickDocumentsAtURLs:]
+0x100043c34 -[ZENCarrierPickerHelper documentPicker:didPickDocumentAtURL:]
+0x100043d10 -[ZENCarrierPickerHelper hostVC]
+0x100043d28 -[ZENCarrierPickerHelper setHostVC:]
+0x100043d34 -[ZENCarrierPickerHelper active]
+0x100043d3c -[ZENCarrierPickerHelper setActive:]
+0x100043d44 -[ZENCarrierPickerHelper .cxx_destruct]
+0x100043d4c -[ZENSlot slotId]
+0x100043d54 -[ZENSlot setSlotId:]
+0x100043d5c -[ZENSlot name]
+0x100043d68 -[ZENSlot setName:]
+0x100043d70 -[ZENSlot desc]
+0x100043d7c -[ZENSlot setDesc:]
+0x100043d84 -[ZENSlot fileUrl]
+0x100043d90 -[ZENSlot setFileUrl:]
+0x100043d98 -[ZENSlot fileName]
+0x100043da4 -[ZENSlot setFileName:]
+0x100043dac -[ZENSlot imageUrl]
+0x100043db8 -[ZENSlot setImageUrl:]
+0x100043dc0 -[ZENSlot soundUrl]
+0x100043dcc -[ZENSlot setSoundUrl:]
+0x100043dd4 -[ZENSlot tier]
+0x100043de0 -[ZENSlot setTier:]
+0x100043de8 -[ZENSlot ffthPath]
+0x100043df4 -[ZENSlot setFfthPath:]
+0x100043dfc -[ZENSlot ffmaxPath]
+0x100043e08 -[ZENSlot setFfmaxPath:]
+0x100043e10 -[ZENSlot subPath]
+0x100043e1c -[ZENSlot setSubPath:]
+0x100043e24 -[ZENSlot directPath]
+0x100043e30 -[ZENSlot setDirectPath:]
+0x100043e38 -[ZENSlot locked]
+0x100043e44 -[ZENSlot setLocked:]
+0x100043e4c -[ZENSlot .cxx_destruct]
+0x100043ee8 +[ZENConfig slotFrom:]
+0x1000445f4 _ZENNormalizeServerURL
+0x10004483c +[ZENConfig fetch:]
+0x100044ac8 _ZENGetHWID
+0x100044ff8 _ZENSignRequest
+0x100045594 ___19+[ZENConfig fetch:]_block_invoke
+0x1000bc910 _ZENGetHWID.cachedHwid
+0x100046ac4 ___19+[ZENConfig fetch:]_block_invoke_2
+0x100046ad8 ___19+[ZENConfig fetch:]_block_invoke.329
+0x100046aec ___19+[ZENConfig fetch:]_block_invoke_2.453
+0x100046b94 ___19+[ZENConfig fetch:]_block_invoke_3
+0x100046ba8 -[ZENConfig version]
+0x100046bb4 -[ZENConfig setVersion:]
+0x100046bbc -[ZENConfig telegram]
+0x100046bc8 -[ZENConfig setTelegram:]
+0x100046bd0 -[ZENConfig appName]
+0x100046bdc -[ZENConfig setAppName:]
+0x100046be4 -[ZENConfig opt1Name]
+0x100046bf0 -[ZENConfig setOpt1Name:]
+0x100046bf8 -[ZENConfig opt2Name]
+0x100046c04 -[ZENConfig setOpt2Name:]
+0x100046c0c -[ZENConfig opt3Name]
+0x100046c18 -[ZENConfig setOpt3Name:]
+0x100046c20 -[ZENConfig opt4Name]
+0x100046c2c -[ZENConfig setOpt4Name:]
+0x100046c34 -[ZENConfig opt5Name]
+0x100046c40 -[ZENConfig setOpt5Name:]
+0x100046c48 -[ZENConfig opt1Note]
+0x100046c54 -[ZENConfig setOpt1Note:]
+0x100046c5c -[ZENConfig opt2Note]
+0x100046c68 -[ZENConfig setOpt2Note:]
+0x100046c70 -[ZENConfig soundUrls]
+0x100046c7c -[ZENConfig setSoundUrls:]
+0x100046c84 -[ZENConfig rm1Name]
+0x100046c90 -[ZENConfig setRm1Name:]
+0x100046c98 -[ZENConfig rm2Name]
+0x100046ca4 -[ZENConfig setRm2Name:]
+0x100046cac -[ZENConfig rm1ffth]
+0x100046cb8 -[ZENConfig setRm1ffth:]
+0x100046cc0 -[ZENConfig rm1ffmax]
+0x100046ccc -[ZENConfig setRm1ffmax:]
+0x100046cd4 -[ZENConfig rm2ffth]
+0x100046ce0 -[ZENConfig setRm2ffth:]
+0x100046ce8 -[ZENConfig rm2ffmax]
+0x100046cf4 -[ZENConfig setRm2ffmax:]
+0x100046cfc -[ZENConfig opt1]
+0x100046d08 -[ZENConfig setOpt1:]
+0x100046d10 -[ZENConfig opt2]
+0x100046d1c -[ZENConfig setOpt2:]
+0x100046d24 -[ZENConfig opt3]
+0x100046d30 -[ZENConfig setOpt3:]
+0x100046d38 -[ZENConfig opt4]
+0x100046d44 -[ZENConfig setOpt4:]
+0x100046d4c -[ZENConfig opt5]
+0x100046d58 -[ZENConfig setOpt5:]
+0x100046d60 -[ZENConfig maintenance]
+0x100046d6c -[ZENConfig setMaintenance:]
+0x100046d74 -[ZENConfig deviceBanned]
+0x100046d80 -[ZENConfig setDeviceBanned:]
+0x100046d88 -[ZENConfig channelGateEnabled]
+0x100046d94 -[ZENConfig setChannelGateEnabled:]
+0x100046d9c -[ZENConfig notice]
+0x100046da8 -[ZENConfig setNotice:]
+0x100046db0 -[ZENConfig notifications]
+0x100046dbc -[ZENConfig setNotifications:]
+0x100046dc4 -[ZENConfig maintMsg]
+0x100046dd0 -[ZENConfig setMaintMsg:]
+0x100046dd8 -[ZENConfig officialChannel]
+0x100046de4 -[ZENConfig setOfficialChannel:]
+0x100046dec -[ZENConfig opt1Locked]
+0x100046df8 -[ZENConfig setOpt1Locked:]
+0x100046e00 -[ZENConfig opt2Locked]
+0x100046e0c -[ZENConfig setOpt2Locked:]
+0x100046e14 -[ZENConfig opt3Locked]
+0x100046e20 -[ZENConfig setOpt3Locked:]
+0x100046e28 -[ZENConfig opt4Locked]
+0x100046e34 -[ZENConfig setOpt4Locked:]
+0x100046e3c -[ZENConfig opt5Locked]
+0x100046e48 -[ZENConfig setOpt5Locked:]
+0x100046e50 -[ZENConfig .cxx_destruct]
+0x100046fa0 -[ZENSlotCell initWithStyle:reuseIdentifier:]
+0x1000bc920 _ZENLogoImage.onceToken
+0x1000bc918 _ZENLogoImage.cached
+0x100048f1c -[ZENSlotCell configure:idx:]
+0x100049e5c -[ZENSlotCell setStatus:color:]
+0x10004ac58 -[ZENSlotCell injectTap:]
+0x10004adc8 -[ZENSlotCell swCh:]
+0x10004ae64 -[ZENSlotCell onToggle]
+0x10004ae74 -[ZENSlotCell setOnToggle:]
+0x10004ae80 -[ZENSlotCell injectBtn]
+0x10004ae90 -[ZENSlotCell setInjectBtn:]
+0x10004ae9c -[ZENSlotCell sw]
+0x10004aeac -[ZENSlotCell setSw:]
+0x10004aeb8 -[ZENSlotCell statusLbl]
+0x10004aec8 -[ZENSlotCell setStatusLbl:]
+0x10004aed4 -[ZENSlotCell .cxx_destruct]
+0x10004afc8 -[ZENPhotoCell initWithStyle:reuseIdentifier:]
+0x10004c4d0 -[ZENPhotoCell configure:idx:]
+0x10004cc08 ___30-[ZENPhotoCell configure:idx:]_block_invoke
+0x10004cdfc ___30-[ZENPhotoCell configure:idx:]_block_invoke_2
+0x10004ce1c -[ZENPhotoCell setStatus:color:]
+0x10004cf28 -[ZENPhotoCell swCh:]
+0x10004cfc4 -[ZENPhotoCell onToggle]
+0x10004cfd4 -[ZENPhotoCell setOnToggle:]
+0x10004cfe0 -[ZENPhotoCell sw]
+0x10004cff0 -[ZENPhotoCell setSw:]
+0x10004cffc -[ZENPhotoCell statusLbl]
+0x10004d00c -[ZENPhotoCell setStatusLbl:]
+0x10004d018 -[ZENPhotoCell .cxx_destruct]
+0x10004d0d0 -[ZENAnimatedBackgroundView initWithFrame:]
+0x10004d288 -[ZENAnimatedBackgroundView dealloc]
+0x10004d2f4 -[ZENAnimatedBackgroundView zenTick:]
+0x10004d300 -[ZENAnimatedBackgroundView drawRect:]
+0x10004d880 -[ZENAnimatedBackgroundView displayLink]
+0x10004d890 -[ZENAnimatedBackgroundView setDisplayLink:]
+0x10004d8d0 -[ZENAnimatedBackgroundView startDate]
+0x10004d8e0 -[ZENAnimatedBackgroundView setStartDate:]
+0x10004d920 -[ZENAnimatedBackgroundView logoY]
+0x10004d930 -[ZENAnimatedBackgroundView setLogoY:]
+0x10004d940 -[ZENAnimatedBackgroundView repeats]
+0x10004d950 -[ZENAnimatedBackgroundView setRepeats:]
+0x10004d960 -[ZENAnimatedBackgroundView .cxx_destruct]
+0x10004d9a0 -[ZENAuthVC preferredStatusBarStyle]
+0x10004d9a8 -[ZENAuthVC viewDidLoad]
+0x10005247c _ZENAddModernBackground
+0x100052fe0 ___24-[ZENAuthVC viewDidLoad]_block_invoke
+0x100053008 ___24-[ZENAuthVC viewDidLoad]_block_invoke.1041
+0x100053018 -[ZENAuthVC btnTouchDown]
+0x100053088 ___25-[ZENAuthVC btnTouchDown]_block_invoke
+0x1000530f0 -[ZENAuthVC btnTouchUp]
+0x100053174 ___23-[ZENAuthVC btnTouchUp]_block_invoke
+0x1000531c4 -[ZENAuthVC shakeCard]
+0x10005362c -[ZENAuthVC copyKey]
+0x10005375c -[ZENAuthVC activateFromKeyboard]
+0x10005379c -[ZENAuthVC textFieldShouldReturn:]
+0x1000537bc -[ZENAuthVC pasteKey]
+0x1000538a4 -[ZENAuthVC activate]
+0x100053dbc _ZENDeviceModelName
+0x100054138 ___21-[ZENAuthVC activate]_block_invoke
+0x100054204 ___21-[ZENAuthVC activate]_block_invoke_2
+0x100054b10 _ZENPlay
+0x100055104 ___21-[ZENAuthVC activate]_block_invoke_3
+0x10008a6c4 _ZENStopSlotSounds
+0x10008a6bc ___ZENPlay_block_invoke
+0x1000551f4 -[ZENAuthVC onAuth]
+0x100055204 -[ZENAuthVC setOnAuth:]
+0x100055210 -[ZENAuthVC .cxx_destruct]
+0x1000552a0 -[ZENMainVC dealloc]
+0x100055304 -[ZENMainVC preferredStatusBarStyle]
+0x10005530c -[ZENMainVC currentSlots]
+0x1000bc8f8 _ZENPrewarmContainersAsync.once
+0x1000bc900 _ZENScanInProgress
+0x1000bc901 _ZENScanDone
+0x100055a40 ___ZENPrewarmContainersAsync_block_invoke
+0x1000bc8f0 _ZENFoundContainers
+0x100055a7c ___ZENPrewarmContainersAsync_block_invoke_2
+0x1000bbc08 _ZENDebugScanInfo
+0x100056174 ___ZENPrewarmContainersAsync_block_invoke_3
+0x1000562ac ___ZENPrewarmContainersAsync_block_invoke_4
+0x10008a8f8 _ZENVerifyContainerMatchesGame
+0x100056d88 -[ZENMainVC targetPathForSubPath:gameMode:]
+0x100057250 _ZENFindContainerForMode
+0x10008abe8 _ZENContainerPathViaCMClass
+0x10008afc0 _ZENFindContainerViaCMIterate
+0x100058b24 -[ZENMainVC mcmBase]
+0x100058c38 -[ZENMainVC sendUsagePing:]
+0x100059160 ___27-[ZENMainVC sendUsagePing:]_block_invoke
+0x1000592a4 -[ZENMainVC viewDidLoad]
+0x10005959c ___24-[ZENMainVC viewDidLoad]_block_invoke
+0x10005a540 ___24-[ZENMainVC viewDidLoad]_block_invoke.1373
+0x1000596a0 ___24-[ZENMainVC viewDidLoad]_block_invoke_2
+0x100059714 _ZENSyncRemoteMedia
+0x10008b438 ___ZENSyncRemoteMedia_block_invoke
+0x10008b658 ___ZENSyncRemoteMedia_block_invoke.2973
+0x10005a6a0 ___24-[ZENMainVC viewDidLoad]_block_invoke_2.1374
+0x10005a730 ___24-[ZENMainVC viewDidLoad]_block_invoke.1379
+0x10005a798 ___24-[ZENMainVC viewDidLoad]_block_invoke_2.1380
+0x10005a8c4 ___24-[ZENMainVC viewDidLoad]_block_invoke_3
+0x10005a968 -[ZENMainVC showGameModeSelection]
+0x10005a978 -[ZENMainVC showGameModeSelectionWithInitialTab:]
+0x10005d230 ___49-[ZENMainVC showGameModeSelectionWithInitialTab:]_block_invoke
+0x10005d244 -[ZENMainVC modeNavTabTap:]
+0x10005d37c ___27-[ZENMainVC modeNavTabTap:]_block_invoke
+0x10005d770 -[ZENMainVC buildAccountView]
+0x1000605f0 -[ZENMainVC createAccountRowWithIcon:title:rightValue:]
+0x100060dc4 -[ZENMainVC createAccountRowWithIcon:title:subtitle:rightBadge:isBadgeGreen:]
+0x100061ac0 -[ZENMainVC copyLicenseKeyTap:]
+0x100061bcc -[ZENMainVC signOutTap]
+0x100061d1c ___23-[ZENMainVC signOutTap]_block_invoke
+0x100061d2c -[ZENMainVC changeKeyTap]
+0x100061e7c ___25-[ZENMainVC changeKeyTap]_block_invoke
+0x100061e8c -[ZENMainVC logoutTap]
+0x1000620dc -[ZENMainVC openOfficialChannel]
+0x10006216c -[ZENMainVC selectGameModeTap:]
+0x10006226c ___31-[ZENMainVC selectGameModeTap:]_block_invoke
+0x10006228c ___31-[ZENMainVC selectGameModeTap:]_block_invoke_2
+0x1000622d0 -[ZENMainVC buildBackground]
+0x1000623c0 -[ZENMainVC loadConfig]
+0x10006249c ___23-[ZENMainVC loadConfig]_block_invoke
+0x100062630 -[ZENMainVC doInject:dir:optNum:ip:]
+0x1000629f8 ___36-[ZENMainVC doInject:dir:optNum:ip:]_block_invoke
+0x1000664f0 ___36-[ZENMainVC doInject:dir:optNum:ip:]_block_invoke.1630
+0x100063728 ___36-[ZENMainVC doInject:dir:optNum:ip:]_block_invoke_2
+0x10006391c _ZENEnsureDirGranted
+0x100063b04 _ZENDecryptPayload
+0x100064104 _ZENExtractZipFileWithBackup
+0x1000646ac _ZENBackupOriginalFileIfNeeded
+0x100064bc4 _ZENWriteDataToTarget
+0x1000652e4 ___36-[ZENMainVC doInject:dir:optNum:ip:]_block_invoke.1593
+0x1000864cc _ZENEnsureBlobSwapAccess
+0x10006571c _ZENPlaySlotSound
+0x100065de4 ___36-[ZENMainVC doInject:dir:optNum:ip:]_block_invoke_2.1614
+0x10008b78c _ZENPlayFileAtPath
+0x10008b9e0 ___ZENPlaySlotSound_block_invoke
+0x100066040 ___36-[ZENMainVC doInject:dir:optNum:ip:]_block_invoke_3
+0x1000667c0 -[ZENMainVC doInjectPhoto:dir:optNum:ip:]
+0x100066b88 ___41-[ZENMainVC doInjectPhoto:dir:optNum:ip:]_block_invoke
+0x100067c04 ___41-[ZENMainVC doInjectPhoto:dir:optNum:ip:]_block_invoke.1635
+0x10006763c ___41-[ZENMainVC doInjectPhoto:dir:optNum:ip:]_block_invoke_2
+0x1000677c8 ___41-[ZENMainVC doInjectPhoto:dir:optNum:ip:]_block_invoke_3
+0x100067ed4 -[ZENMainVC showPopup:]
+0x1000688fc ___23-[ZENMainVC showPopup:]_block_invoke
+0x10006891c ___23-[ZENMainVC showPopup:]_block_invoke.1653
+0x1000689b8 ___23-[ZENMainVC showPopup:]_block_invoke_2
+0x100068a94 ___23-[ZENMainVC showPopup:]_block_invoke_3
+0x100068ae8 ___23-[ZENMainVC showPopup:]_block_invoke_4
+0x100068af8 -[ZENMainVC tableView:numberOfRowsInSection:]
+0x100068b44 -[ZENMainVC tableView:cellForRowAtIndexPath:]
+0x100068e60 ___45-[ZENMainVC tableView:cellForRowAtIndexPath:]_block_invoke
+0x10006a184 ___45-[ZENMainVC tableView:cellForRowAtIndexPath:]_block_invoke.1697
+0x100069ccc ___45-[ZENMainVC tableView:cellForRowAtIndexPath:]_block_invoke_4
+0x10006960c ___45-[ZENMainVC tableView:cellForRowAtIndexPath:]_block_invoke_2
+0x100069d64 ___45-[ZENMainVC tableView:cellForRowAtIndexPath:]_block_invoke.1683
+0x10008bbc0 ___ZENMaybePromptCarrierPicker_block_invoke
+0x1000696c0 _ZENRestoreOriginalFilesForSlot
+0x100069bb4 ___45-[ZENMainVC tableView:cellForRowAtIndexPath:]_block_invoke_3
+0x100069f3c ___45-[ZENMainVC tableView:cellForRowAtIndexPath:]_block_invoke_2.1687
+0x10006b27c ___45-[ZENMainVC tableView:cellForRowAtIndexPath:]_block_invoke_2.1698
+0x10006b454 ___45-[ZENMainVC tableView:cellForRowAtIndexPath:]_block_invoke.1734
+0x10006b50c ___45-[ZENMainVC tableView:cellForRowAtIndexPath:]_block_invoke_2.1743
+0x10006b5ec ___45-[ZENMainVC tableView:cellForRowAtIndexPath:]_block_invoke_3.1746
+0x10006b33c ___45-[ZENMainVC tableView:cellForRowAtIndexPath:]_block_invoke_3.1699
+0x10006b7dc ___45-[ZENMainVC tableView:cellForRowAtIndexPath:]_block_invoke_4.1747
+0x10006b9e0 -[ZENMainVC tableView:heightForRowAtIndexPath:]
+0x10006ba0c -[ZENMainVC tableView:heightForFooterInSection:]
+0x10006ba14 -[ZENMainVC tableView:viewForFooterInSection:]
+0x10006ba84 -[ZENMainVC rmTap:]
+0x10006bc78 ___19-[ZENMainVC rmTap:]_block_invoke
+0x10006be1c ___19-[ZENMainVC rmTap:]_block_invoke_2
+0x10006c228 ___19-[ZENMainVC rmTap:]_block_invoke_3
+0x10006c3cc -[ZENMainVC viewDidLayoutSubviews]
+0x10006c420 -[ZENMainVC updateTabIndicatorAnimated:]
+0x10006c5b4 ___40-[ZENMainVC updateTabIndicatorAnimated:]_block_invoke
+0x10006c5d8 -[ZENMainVC switchTab:]
+0x10006c93c -[ZENMainVC refreshAimNote]
+0x10006c960 -[ZENMainVC openMethodModal]
+0x10006da3c ___28-[ZENMainVC openMethodModal]_block_invoke
+0x10006da50 -[ZENMainVC closeMethodModal]
+0x10006db5c ___29-[ZENMainVC closeMethodModal]_block_invoke
+0x10006db70 ___29-[ZENMainVC closeMethodModal]_block_invoke_2
+0x10006db80 -[ZENMainVC applyOptionLocks]
+0x10006df7c -[ZENMainVC syncRemoteMediaFromConfig:]
+0x10006ec68 ___39-[ZENMainVC syncRemoteMediaFromConfig:]_block_invoke
+0x10006ed78 ___39-[ZENMainVC syncRemoteMediaFromConfig:]_block_invoke.1831
+0x10006eeac -[ZENMainVC tabTap:]
+0x10006eee8 -[ZENMainVC openTG]
+0x10006ef78 -[ZENMainVC showSettingsInfo]
+0x10006ef88 -[ZENMainVC buildUI]
+0x100071e34 -[ZENMainVC refreshModeLabels]
+0x1000721c8 -[ZENMainVC buildSystemDashboardView]
+0x100076d9c -[ZENMainVC updateLiveClock]
+0x100077794 -[ZENMainVC processNotificationsAndNotice:]
+0x1000bc902 _ZENShownChannelGate
+0x100077ba0 ___43-[ZENMainVC processNotificationsAndNotice:]_block_invoke
+0x100077bb0 ___43-[ZENMainVC processNotificationsAndNotice:]_block_invoke_2
+0x1000782f0 ___43-[ZENMainVC processNotificationsAndNotice:]_block_invoke.2083
+0x100078260 ___43-[ZENMainVC processNotificationsAndNotice:]_block_invoke_3
+0x10007827c ___43-[ZENMainVC processNotificationsAndNotice:]_block_invoke_4
+0x1000782e4 ___43-[ZENMainVC processNotificationsAndNotice:]_block_invoke_5
+0x1000783e0 ___43-[ZENMainVC processNotificationsAndNotice:]_block_invoke_2.2086
+0x1000783ec -[ZENMainVC showJoinChannelGateModal]
+0x1000792b4 ___37-[ZENMainVC showJoinChannelGateModal]_block_invoke
+0x1000792c8 -[ZENMainVC openHardcodedChannelAction]
+0x1000793a0 ___39-[ZENMainVC openHardcodedChannelAction]_block_invoke
+0x1000793fc ___39-[ZENMainVC openHardcodedChannelAction]_block_invoke_2
+0x10007940c -[ZENMainVC closeJoinChannelGateModal]
+0x100079518 ___38-[ZENMainVC closeJoinChannelGateModal]_block_invoke
+0x10007952c ___38-[ZENMainVC closeJoinChannelGateModal]_block_invoke_2
+0x10007953c -[ZENMainVC showNoticeModalWithTitle:body:]
+0x10007a3dc ___43-[ZENMainVC showNoticeModalWithTitle:body:]_block_invoke
+0x10007a3f0 -[ZENMainVC closeNoticeModal]
+0x10007a5dc ___29-[ZENMainVC closeNoticeModal]_block_invoke
+0x10007a5f0 ___29-[ZENMainVC closeNoticeModal]_block_invoke_2
+0x10007a600 -[ZENMainVC clearAllNotificationsTap]
+0x10007a984 -[ZENMainVC openNotificationsModal]
+0x10007b0f0 -[ZENMainVC cleanGameCacheTap:]
+0x10007b314 ___31-[ZENMainVC cleanGameCacheTap:]_block_invoke
+0x10007b580 ___31-[ZENMainVC cleanGameCacheTap:]_block_invoke_2
+0x10007b7e8 -[ZENMainVC selectedGameMode]
+0x10007b7f8 -[ZENMainVC setSelectedGameMode:]
+0x10007b838 -[ZENMainVC lastTargetError]
+0x10007b848 -[ZENMainVC setLastTargetError:]
+0x10007b854 -[ZENMainVC .cxx_destruct]
+0x10007ba74 -[ZENMaintenanceVC preferredStatusBarStyle]
+0x10007ba7c -[ZENMaintenanceVC viewDidLoad]
+0x10007d660 ___31-[ZENMaintenanceVC viewDidLoad]_block_invoke
+0x10007d688 -[ZENMaintenanceVC retryTap]
+0x10007d70c ___28-[ZENMaintenanceVC retryTap]_block_invoke
+0x10007da88 -[ZENMaintenanceVC channelTap]
+0x10007db18 -[ZENMaintenanceVC message]
+0x10007db28 -[ZENMaintenanceVC setMessage:]
+0x10007db34 -[ZENMaintenanceVC channelUrl]
+0x10007db44 -[ZENMaintenanceVC setChannelUrl:]
+0x10007db50 -[ZENMaintenanceVC onRetrySuccess]
+0x10007db60 -[ZENMaintenanceVC setOnRetrySuccess:]
+0x10007db6c -[ZENMaintenanceVC .cxx_destruct]
+0x10007dbe8 -[ZENFilesGateVC preferredStatusBarStyle]
+0x10007dbf0 -[ZENFilesGateVC viewDidLoad]
+0x10007dd28 -[ZENFilesGateVC viewDidAppear:]
+0x10007dd90 -[ZENFilesGateVC showAllowFilesAlert]
+0x10007df84 ___37-[ZENFilesGateVC showAllowFilesAlert]_block_invoke
+0x10007e050 ___37-[ZENFilesGateVC showAllowFilesAlert]_block_invoke.2395
+0x10007e088 -[ZENFilesGateVC buildGateUI]
+0x10007f7b8 -[ZENFilesGateVC resolvedBookmarkedFolder]
+0x10007f914 -[ZENFilesGateVC trySavedBookmarkScan]
+0x10007f964 -[ZENFilesGateVC mainBtnTap]
+0x10007f9c8 -[ZENFilesGateVC scanDirectoryTree:labelPrefix:intoHits:]
+0x100080d8c ___57-[ZENFilesGateVC scanDirectoryTree:labelPrefix:intoHits:]_block_invoke
+0x100080d94 -[ZENFilesGateVC runAutoScan]
+0x100080f9c ___29-[ZENFilesGateVC runAutoScan]_block_invoke
+0x100081b60 ___29-[ZENFilesGateVC runAutoScan]_block_invoke_2
+0x100081ff8 ___29-[ZENFilesGateVC runAutoScan]_block_invoke_3
+0x100082078 -[ZENFilesGateVC openFolderPicker]
+0x100082184 -[ZENFilesGateVC documentPicker:didPickDocumentsAtURLs:]
+0x100082258 -[ZENFilesGateVC scanFolderURL:]
+0x100082488 ___32-[ZENFilesGateVC scanFolderURL:]_block_invoke
+0x100082994 ___32-[ZENFilesGateVC scanFolderURL:]_block_invoke_2
+0x100082d14 ___32-[ZENFilesGateVC scanFolderURL:]_block_invoke_3
+0x100082d94 -[ZENFilesGateVC onVerified]
+0x100082da4 -[ZENFilesGateVC setOnVerified:]
+0x100082db0 -[ZENFilesGateVC .cxx_destruct]
+0x100082e54 -[ZENInjectorVC preferredStatusBarStyle]
+0x100082e5c -[ZENInjectorVC childViewControllerForStatusBarStyle]
+0x100082eb0 -[ZENInjectorVC viewDidLoad]
+0x100083038 ___28-[ZENInjectorVC viewDidLoad]_block_invoke
+0x10008303c -[ZENInjectorVC showLoadingScreen]
+0x1000855e8 ___34-[ZENInjectorVC showLoadingScreen]_block_invoke
+0x1000856d8 ___34-[ZENInjectorVC showLoadingScreen]_block_invoke_3
+0x1000857c8 ___34-[ZENInjectorVC showLoadingScreen]_block_invoke_5
+0x100085974 ___34-[ZENInjectorVC showLoadingScreen]_block_invoke_7
+0x1000856c8 ___34-[ZENInjectorVC showLoadingScreen]_block_invoke_2
+0x1000857b8 ___34-[ZENInjectorVC showLoadingScreen]_block_invoke_4
+0x100085964 ___34-[ZENInjectorVC showLoadingScreen]_block_invoke_6
+0x10008642c ___34-[ZENInjectorVC showLoadingScreen]_block_invoke_8
+0x100086440 ___34-[ZENInjectorVC showLoadingScreen]_block_invoke_9
+0x100086580 ___34-[ZENInjectorVC showLoadingScreen]_block_invoke_13
+0x100086450 ___34-[ZENInjectorVC showLoadingScreen]_block_invoke_10
+0x100086464 ___34-[ZENInjectorVC showLoadingScreen]_block_invoke_11
+0x100086474 ___34-[ZENInjectorVC showLoadingScreen]_block_invoke_12
+0x100086888 ___34-[ZENInjectorVC showLoadingScreen]_block_invoke_14
+0x100086a88 ___34-[ZENInjectorVC showLoadingScreen]_block_invoke.2670
+0x100086af8 ___34-[ZENInjectorVC showLoadingScreen]_block_invoke_2.2671
+0x100086a08 ___34-[ZENInjectorVC showLoadingScreen]_block_invoke_15
+0x100086a78 ___34-[ZENInjectorVC showLoadingScreen]_block_invoke_16
+0x100086b08 -[ZENInjectorVC verifySavedKeyDuringLoading:]
+0x100086f24 ___45-[ZENInjectorVC verifySavedKeyDuringLoading:]_block_invoke
+0x100087000 ___45-[ZENInjectorVC verifySavedKeyDuringLoading:]_block_invoke_2
+0x10008764c -[ZENInjectorVC showBlockingGateWithTitle:message:canRetry:]
+0x100088784 -[ZENInjectorVC retryFromGate:]
+0x100088808 -[ZENInjectorVC showUnsupportedDeviceScreen]
+0x100089548 -[ZENInjectorVC showAuthAnimated]
+0x1000896dc ___33-[ZENInjectorVC showAuthAnimated]_block_invoke
+0x100089788 -[ZENInjectorVC showMaintenanceWithMessage:channel:]
+0x100089b70 ___52-[ZENInjectorVC showMaintenanceWithMessage:channel:]_block_invoke
+0x100089ba4 -[ZENInjectorVC showFilesGate]
+0x100089f2c ___30-[ZENInjectorVC showFilesGate]_block_invoke
+0x100089f60 -[ZENInjectorVC showAuth]
+0x10008a2e8 ___25-[ZENInjectorVC showAuth]_block_invoke
+0x10008a31c -[ZENInjectorVC showMain]
+0x10008a668 ___25-[ZENInjectorVC showMain]_block_invoke
+0x10008a678 ___ZENLogoImage_block_invoke
+0x10008a8f4 ___ZENStopSlotSounds_block_invoke
+0x10008b23c ___ZENFindContainerViaCMIterate_block_invoke
+0x10008bbb4 ___ZENPlayFileAtPath_block_invoke
+0x10008bba0 ___ZENPlaySlotSound_block_invoke_2
+0x10008bbac ___ZENPlaySlotSound_block_invoke_3
+0x1000b9350 __OBJC_CLASS_RO_$_ZENCarrierPickerHelper
+0x10009e75c __OBJC_$_CLASS_METHODS_ZENCarrierPickerHelper
+0x1000b9240 __OBJC_CLASS_PROTOCOLS_$_ZENCarrierPickerHelper
+0x1000b9258 __OBJC_METACLASS_RO_$_ZENCarrierPickerHelper
+0x10009e770 __OBJC_$_INSTANCE_METHODS_ZENCarrierPickerHelper
+0x1000b92a0 __OBJC_$_INSTANCE_VARIABLES_ZENCarrierPickerHelper
+0x1000b92e8 __OBJC_$_PROP_LIST_ZENCarrierPickerHelper
+0x1000b9398 __OBJC_METACLASS_RO_$_ZENSlot
+0x10009e7f0 __OBJC_$_INSTANCE_METHODS_ZENSlot
+0x1000b93e0 __OBJC_$_INSTANCE_VARIABLES_ZENSlot
+0x1000b9588 __OBJC_$_PROP_LIST_ZENSlot
+0x1000b9660 __OBJC_CLASS_RO_$_ZENSlot
+0x1000b9d60 __OBJC_CLASS_RO_$_ZENConfig
+0x10009e93c __OBJC_$_CLASS_METHODS_ZENConfig
+0x1000b96a8 __OBJC_METACLASS_RO_$_ZENConfig
+0x10009e95c __OBJC_$_INSTANCE_METHODS_ZENConfig
+0x1000b96f0 __OBJC_$_INSTANCE_VARIABLES_ZENConfig
+0x1000b9b38 __OBJC_$_PROP_LIST_ZENConfig
+0x1000b9fa0 __OBJC_CLASS_RO_$_ZENSlotCell
+0x1000b9da8 __OBJC_METACLASS_RO_$_ZENSlotCell
+0x10009eca0 __OBJC_$_INSTANCE_METHODS_ZENSlotCell
+0x1000b9df0 __OBJC_$_INSTANCE_VARIABLES_ZENSlotCell
+0x1000b9f58 __OBJC_$_PROP_LIST_ZENSlotCell
+0x1000ba170 __OBJC_CLASS_RO_$_ZENPhotoCell
+0x1000b9fe8 __OBJC_METACLASS_RO_$_ZENPhotoCell
+0x10009ed50 __OBJC_$_INSTANCE_METHODS_ZENPhotoCell
+0x1000ba030 __OBJC_$_INSTANCE_VARIABLES_ZENPhotoCell
+0x1000ba138 __OBJC_$_PROP_LIST_ZENPhotoCell
+0x1000ba2d0 __OBJC_CLASS_RO_$_ZENAnimatedBackgroundView
+0x1000ba1b8 __OBJC_METACLASS_RO_$_ZENAnimatedBackgroundView
+0x10009eddc __OBJC_$_INSTANCE_METHODS_ZENAnimatedBackgroundView
+0x1000ba200 __OBJC_$_INSTANCE_VARIABLES_ZENAnimatedBackgroundView
+0x1000ba288 __OBJC_$_PROP_LIST_ZENAnimatedBackgroundView
+0x1000ba638 __OBJC_CLASS_RO_$_ZENAuthVC
+0x1000ba4b8 __OBJC_CLASS_PROTOCOLS_$_ZENAuthVC
+0x1000ba4d0 __OBJC_METACLASS_RO_$_ZENAuthVC
+0x10009ee80 __OBJC_$_INSTANCE_METHODS_ZENAuthVC
+0x1000ba518 __OBJC_$_INSTANCE_VARIABLES_ZENAuthVC
+0x1000ba5e0 __OBJC_$_PROP_LIST_ZENAuthVC
+0x1000bb4e8 __OBJC_CLASS_RO_$_ZENMainVC
+0x1000bb910 __OBJC_CLASS_RO_$_ZENInjectorVC
+0x1000bb0b0 __OBJC_CLASS_PROTOCOLS_$_ZENMainVC
+0x1000bb0d0 __OBJC_METACLASS_RO_$_ZENMainVC
+0x10009ef24 __OBJC_$_INSTANCE_METHODS_ZENMainVC
+0x1000bb118 __OBJC_$_INSTANCE_VARIABLES_ZENMainVC
+0x1000bb480 __OBJC_$_PROP_LIST_ZENMainVC
+0x1000bb658 __OBJC_CLASS_RO_$_ZENMaintenanceVC
+0x1000bb530 __OBJC_METACLASS_RO_$_ZENMaintenanceVC
+0x10009f1f0 __OBJC_$_INSTANCE_METHODS_ZENMaintenanceVC
+0x1000bb578 __OBJC_$_INSTANCE_VARIABLES_ZENMaintenanceVC
+0x1000bb620 __OBJC_$_PROP_LIST_ZENMaintenanceVC
+0x1000bb880 __OBJC_CLASS_RO_$_ZENFilesGateVC
+0x1000bb6a0 __OBJC_CLASS_PROTOCOLS_$_ZENFilesGateVC
+0x1000bb6b8 __OBJC_METACLASS_RO_$_ZENFilesGateVC
+0x10009f27c __OBJC_$_INSTANCE_METHODS_ZENFilesGateVC
+0x1000bb700 __OBJC_$_INSTANCE_VARIABLES_ZENFilesGateVC
+0x1000bb828 __OBJC_$_PROP_LIST_ZENFilesGateVC
+0x1000bb8c8 __OBJC_METACLASS_RO_$_ZENInjectorVC
+0x10009f344 __OBJC_$_INSTANCE_METHODS_ZENInjectorVC
+0x1000bc258 _OBJC_CLASS_$_ZENInjectorVC
+0x1000bbfb0 _OBJC_CLASS_$_ZENFileService
+0x1000bbfd8 _OBJC_METACLASS_$_ZENFileService
+0x1000b6ff0 _OBJC_IVAR_$_ZENFileService._ready
+0x1000b6ff4 _OBJC_IVAR_$_ZENFileService._virtualRoot
+0x1000559ac _ZENPrewarmContainersAsync
+0x1000a5a00 ___block_descriptor_40_e8_32s_e31_v24?0"ZENConfig"8"NSError"16l
+0x1000a5a90 ___block_descriptor_48_e8_32s40r_e31_v24?0"ZENConfig"8"NSError"16l
+0x1000a60f0 ___block_descriptor_64_e8_32s40s48s56s_e31_v24?0"ZENConfig"8"NSError"16l
+0x1000bc000 _OBJC_CLASS_$_ZENCarrierPickerHelper
+0x1000bc028 _OBJC_METACLASS_$_ZENCarrierPickerHelper
+0x1000bc050 _OBJC_METACLASS_$_ZENSlot
+0x1000bc078 _OBJC_CLASS_$_ZENSlot
+0x1000bc0a0 _OBJC_CLASS_$_ZENConfig
+0x1000bc0c8 _OBJC_METACLASS_$_ZENConfig
+0x1000bc0f0 _OBJC_CLASS_$_ZENSlotCell
+0x1000bc118 _OBJC_METACLASS_$_ZENSlotCell
+0x1000bc140 _OBJC_CLASS_$_ZENPhotoCell
+0x1000bc168 _OBJC_METACLASS_$_ZENPhotoCell
+0x1000bc190 _OBJC_CLASS_$_ZENAnimatedBackgroundView
+0x1000bc1b8 _OBJC_METACLASS_$_ZENAnimatedBackgroundView
+0x1000bc1e0 _OBJC_CLASS_$_ZENAuthVC
+0x1000bc208 _OBJC_METACLASS_$_ZENAuthVC
+0x1000bc230 _OBJC_CLASS_$_ZENMainVC
+0x1000bc280 _OBJC_METACLASS_$_ZENMainVC
+0x1000bc2a8 _OBJC_CLASS_$_ZENMaintenanceVC
+0x1000bc2d0 _OBJC_METACLASS_$_ZENMaintenanceVC
+0x1000bc2f8 _OBJC_CLASS_$_ZENFilesGateVC
+0x1000bc320 _OBJC_METACLASS_$_ZENFilesGateVC
+0x1000bc348 _OBJC_METACLASS_$_ZENInjectorVC
+0x1000b6ff8 _OBJC_IVAR_$_ZENCarrierPickerHelper._active
+0x1000b6ffc _OBJC_IVAR_$_ZENCarrierPickerHelper._hostVC
+0x1000b7000 _OBJC_IVAR_$_ZENSlot._locked
+0x1000b7004 _OBJC_IVAR_$_ZENSlot._slotId
+0x1000b7008 _OBJC_IVAR_$_ZENSlot._name
+0x1000b700c _OBJC_IVAR_$_ZENSlot._desc
+0x1000b7010 _OBJC_IVAR_$_ZENSlot._fileUrl
+0x1000b7014 _OBJC_IVAR_$_ZENSlot._fileName
+0x1000b7018 _OBJC_IVAR_$_ZENSlot._imageUrl
+0x1000b701c _OBJC_IVAR_$_ZENSlot._soundUrl
+0x1000b7020 _OBJC_IVAR_$_ZENSlot._tier
+0x1000b7024 _OBJC_IVAR_$_ZENSlot._ffthPath
+0x1000b7028 _OBJC_IVAR_$_ZENSlot._ffmaxPath
+0x1000b702c _OBJC_IVAR_$_ZENSlot._subPath
+0x1000b7030 _OBJC_IVAR_$_ZENSlot._directPath
+0x1000b7034 _OBJC_IVAR_$_ZENConfig._maintenance
+0x1000b7038 _OBJC_IVAR_$_ZENConfig._deviceBanned
+0x1000b703c _OBJC_IVAR_$_ZENConfig._channelGateEnabled
+0x1000b7040 _OBJC_IVAR_$_ZENConfig._opt1Locked
+0x1000b7044 _OBJC_IVAR_$_ZENConfig._opt2Locked
+0x1000b7048 _OBJC_IVAR_$_ZENConfig._opt3Locked
+0x1000b704c _OBJC_IVAR_$_ZENConfig._opt4Locked
+0x1000b7050 _OBJC_IVAR_$_ZENConfig._opt5Locked
+0x1000b7054 _OBJC_IVAR_$_ZENConfig._version
+0x1000b7058 _OBJC_IVAR_$_ZENConfig._telegram
+0x1000b705c _OBJC_IVAR_$_ZENConfig._appName
+0x1000b7060 _OBJC_IVAR_$_ZENConfig._opt1Name
+0x1000b7064 _OBJC_IVAR_$_ZENConfig._opt2Name
+0x1000b7068 _OBJC_IVAR_$_ZENConfig._opt3Name
+0x1000b706c _OBJC_IVAR_$_ZENConfig._opt4Name
+0x1000b7070 _OBJC_IVAR_$_ZENConfig._opt5Name
+0x1000b7074 _OBJC_IVAR_$_ZENConfig._opt1Note
+0x1000b7078 _OBJC_IVAR_$_ZENConfig._opt2Note
+0x1000b707c _OBJC_IVAR_$_ZENConfig._soundUrls
+0x1000b7080 _OBJC_IVAR_$_ZENConfig._rm1Name
+0x1000b7084 _OBJC_IVAR_$_ZENConfig._rm2Name
+0x1000b7088 _OBJC_IVAR_$_ZENConfig._rm1ffth
+0x1000b708c _OBJC_IVAR_$_ZENConfig._rm1ffmax
+0x1000b7090 _OBJC_IVAR_$_ZENConfig._rm2ffth
+0x1000b7094 _OBJC_IVAR_$_ZENConfig._rm2ffmax
+0x1000b7098 _OBJC_IVAR_$_ZENConfig._opt1
+0x1000b709c _OBJC_IVAR_$_ZENConfig._opt2
+0x1000b70a0 _OBJC_IVAR_$_ZENConfig._opt3
+0x1000b70a4 _OBJC_IVAR_$_ZENConfig._opt4
+0x1000b70a8 _OBJC_IVAR_$_ZENConfig._opt5
+0x1000b70ac _OBJC_IVAR_$_ZENConfig._notice
+0x1000b70b0 _OBJC_IVAR_$_ZENConfig._notifications
+0x1000b70b4 _OBJC_IVAR_$_ZENConfig._maintMsg
+0x1000b70b8 _OBJC_IVAR_$_ZENConfig._officialChannel
+0x1000b70bc _OBJC_IVAR_$_ZENSlotCell._card
+0x1000b70c0 _OBJC_IVAR_$_ZENSlotCell._accentStrip
+0x1000b70c4 _OBJC_IVAR_$_ZENSlotCell._numBadge
+0x1000b70c8 _OBJC_IVAR_$_ZENSlotCell._num
+0x1000b70cc _OBJC_IVAR_$_ZENSlotCell._aimIcon
+0x1000b70d0 _OBJC_IVAR_$_ZENSlotCell._name
+0x1000b70d4 _OBJC_IVAR_$_ZENSlotCell._desc
+0x1000b70d8 _OBJC_IVAR_$_ZENSlotCell._onToggle
+0x1000b70dc _OBJC_IVAR_$_ZENSlotCell._injectBtn
+0x1000b70e0 _OBJC_IVAR_$_ZENSlotCell._sw
+0x1000b70e4 _OBJC_IVAR_$_ZENSlotCell._statusLbl
+0x1000b70e8 _OBJC_IVAR_$_ZENPhotoCell._card
+0x1000b70ec _OBJC_IVAR_$_ZENPhotoCell._num
+0x1000b70f0 _OBJC_IVAR_$_ZENPhotoCell._name
+0x1000b70f4 _OBJC_IVAR_$_ZENPhotoCell._desc
+0x1000b70f8 _OBJC_IVAR_$_ZENPhotoCell._photo
+0x1000b70fc _OBJC_IVAR_$_ZENPhotoCell._onToggle
+0x1000b7100 _OBJC_IVAR_$_ZENPhotoCell._sw
+0x1000b7104 _OBJC_IVAR_$_ZENPhotoCell._statusLbl
+0x1000b7108 _OBJC_IVAR_$_ZENAnimatedBackgroundView._displayLink
+0x1000b710c _OBJC_IVAR_$_ZENAnimatedBackgroundView._startDate
+0x1000b7110 _OBJC_IVAR_$_ZENAnimatedBackgroundView._logoY
+0x1000b7114 _OBJC_IVAR_$_ZENAnimatedBackgroundView._repeats
+0x1000b7118 _OBJC_IVAR_$_ZENAuthVC._card
+0x1000b711c _OBJC_IVAR_$_ZENAuthVC._f
+0x1000b7120 _OBJC_IVAR_$_ZENAuthVC._btn
+0x1000b7124 _OBJC_IVAR_$_ZENAuthVC._msg
+0x1000b7128 _OBJC_IVAR_$_ZENAuthVC._sp
+0x1000b712c _OBJC_IVAR_$_ZENAuthVC._onAuth
+0x1000b7130 _OBJC_IVAR_$_ZENMainVC._clockTimer
+0x1000b7134 _OBJC_IVAR_$_ZENMainVC._cfg
+0x1000b7138 _OBJC_IVAR_$_ZENMainVC._tab
+0x1000b713c _OBJC_IVAR_$_ZENMainVC._modeOverlay
+0x1000b7140 _OBJC_IVAR_$_ZENMainVC._typeContainer
+0x1000b7144 _OBJC_IVAR_$_ZENMainVC._accountContainer
+0x1000b7148 _OBJC_IVAR_$_ZENMainVC._tv
+0x1000b714c _OBJC_IVAR_$_ZENMainVC._connLbl
+0x1000b7150 _OBJC_IVAR_$_ZENMainVC._tabIndicator
+0x1000b7154 _OBJC_IVAR_$_ZENMainVC._tabBar
+0x1000b7158 _OBJC_IVAR_$_ZENMainVC._tabBtns
+0x1000b715c _OBJC_IVAR_$_ZENMainVC._systemView
+0x1000b7160 _OBJC_IVAR_$_ZENMainVC._methodBtn
+0x1000b7164 _OBJC_IVAR_$_ZENMainVC._tvTopPlain
+0x1000b7168 _OBJC_IVAR_$_ZENMainVC._modeBadgeLbl
+0x1000b716c _OBJC_IVAR_$_ZENMainVC._cleanCacheBtn
+0x1000b7170 _OBJC_IVAR_$_ZENMainVC._cacheSpin
+0x1000b7174 _OBJC_IVAR_$_ZENMainVC._cacheStatusLbl
+0x1000b7178 _OBJC_IVAR_$_ZENMainVC._hrHand
+0x1000b717c _OBJC_IVAR_$_ZENMainVC._minHand
+0x1000b7180 _OBJC_IVAR_$_ZENMainVC._secHand
+0x1000b7184 _OBJC_IVAR_$_ZENMainVC._timerLbl
+0x1000b7188 _OBJC_IVAR_$_ZENMainVC._timerStatusLbl
+0x1000b718c _OBJC_IVAR_$_ZENMainVC._selectedGameMode
+0x1000b7190 _OBJC_IVAR_$_ZENMainVC._lastTargetError
+0x1000b7194 _OBJC_IVAR_$_ZENMainVC._headerConn
+0x1000b7198 _OBJC_IVAR_$_ZENMainVC._verLbl
+0x1000b719c _OBJC_IVAR_$_ZENMaintenanceVC._statusMsg
+0x1000b71a0 _OBJC_IVAR_$_ZENMaintenanceVC._sp
+0x1000b71a4 _OBJC_IVAR_$_ZENMaintenanceVC._message
+0x1000b71a8 _OBJC_IVAR_$_ZENMaintenanceVC._channelUrl
+0x1000b71ac _OBJC_IVAR_$_ZENMaintenanceVC._onRetrySuccess
+0x1000b71b0 _OBJC_IVAR_$_ZENFilesGateVC._askedAllowPopup
+0x1000b71b4 _OBJC_IVAR_$_ZENFilesGateVC._titleLbl
+0x1000b71b8 _OBJC_IVAR_$_ZENFilesGateVC._subLbl
+0x1000b71bc _OBJC_IVAR_$_ZENFilesGateVC._card
+0x1000b71c0 _OBJC_IVAR_$_ZENFilesGateVC._listView
+0x1000b71c4 _OBJC_IVAR_$_ZENFilesGateVC._mainBtn
+0x1000b71c8 _OBJC_IVAR_$_ZENFilesGateVC._changeBtn
+0x1000b71cc _OBJC_IVAR_$_ZENFilesGateVC._hasScannedOnce
+0x1000b71d0 _OBJC_IVAR_$_ZENFilesGateVC._onVerified
