@@ -307,6 +307,9 @@ https://esign.yyyue.xyz
 </dict>
 </plist>
 
+=== welcome.zip ===
+welcome.zip size 253341
+   330318 welcome.wav
 === aim-ish strings in every file ===
 === Payload/ZENInjector.app/welcome.zip hits=3
    V2WA)j3
