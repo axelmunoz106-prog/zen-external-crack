@@ -88,3 +88,23 @@ la ruta quedaba terminando en `/` y `NSData writeToFile:` fallaba con `EINVAL`.
 Ahora los slots usan `fileName: "zen_aim.zip"` y `zen/slot-file/1/1..3` son ZIP con una entrada (`zen_aim_N.txt`);
 `_ZENExtractZipFileWithBackup` la descomprime y la escribe en `<contenedor FF>/Documents/zen_aim_N.txt` (haciendo
 backup previo si existía). Ojo: los archivos son de ejemplo; no son un mod real de aim.
+
+
+## Qué hay dentro del IPA (búsqueda de slots reales)
+
+Contenido de `ipa/Zen-v1.2.ipa` (ver `out/scan_ipa.txt`):
+
+- `Payload/ZENInjector.app/ZENInjector` (971 KB, único binario), `Info.plist`, `LaunchScreen.storyboard`,
+  `ZenLogo.jpeg`, `SignedByEsign`, `_CodeSignature/CodeResources`.
+- Sonidos: `welcome.wav`, `Welcome_Baby.wav`, `slot1.wav`, `option1.wav`, `activate.wav`, `remove.wav`,
+  `ok/{activate,extra,login,option1}.wav`, `jester_notif.mp3`.
+- `welcome.zip` (253 KB): contiene solo `welcome.wav` (el sonido de bienvenida).
+
+No hay paquetes de aim ni JSON embebidos. Las cadenas del binario confirman que los slots vienen del servidor:
+`option1Slots..option5Slots`, `ffthPath/ffmaxPath/subPath/directPath`, `%@/slot-file/%ld/%ld`,
+`%@/slot-cover/3/%ld`, `%@/restore/%ld`, `%@/auto-replace/%ld/%ld?game=%@`, `localConfig.json`,
+`INJECTION SLOTS`, `"1. Turn ON desired Aimbot slot."`, `"4. Turn OFF slot anytime to restore original file."`,
+`com.dts.freefireth/Documents/contentcache`, `Documents/contentcache/Compulsory/ios/gameassetbundles/avatar`.
+
+`Info.plist` trae `UIFileSharingEnabled` = true, así que la carpeta Documents de Zen se ve en la app Archivos
+(ahí el app guarda `localConfig.json`).
