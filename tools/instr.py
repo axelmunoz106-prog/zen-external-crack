@@ -16,6 +16,9 @@ def run(args):
 
 
 for short, (addr, sym) in TARGETS.items():
+    if os.path.exists(os.path.join(OUT, f"instr_{short}.txt")):
+        print("skip existing instr", short, flush=True)
+        continue
     print("== instructions", short, addr, sym, flush=True)
     p = run(["instructions", EXE, addr, "--provider", "ghidra", "--json"])
     if p.returncode != 0:
@@ -75,4 +78,31 @@ for a in addrs:
     print("== xrefs", a, "==", flush=True)
     p = run(["xrefs", EXE, a, "--provider", "ghidra", "--json"])
     print(p.stdout[:6000], flush=True)
+
+for pat in ["localConfig.json", "Documents/contentcache", "Compulsory/ios/gameassetbundles"]:
+    print("== search", pat, "==", flush=True)
+    p = run(["search", EXE, pat, "--provider", "ghidra", "--json"])
+    xs = []
+    try:
+        d = json.loads(p.stdout)
+        for it in d.get("normalized_result") or []:
+            if isinstance(it, dict) and it.get("address"):
+                xs.append(it["address"])
+    except Exception as e:
+        print("parse err", e, p.stdout[:400], flush=True)
+    for a in xs[:1]:
+        print("  match", a, flush=True)
+        q = run(["xrefs", EXE, a, "--provider", "ghidra", "--json"])
+        try:
+            d2 = json.loads(q.stdout)
+            refs = d2.get("normalized_result") or []
+        except Exception:
+            refs = []
+        print("  refs", refs, flush=True)
+        for r in refs[:1]:
+            if isinstance(r, str):
+                dd = run(["decompile", EXE, r, "--provider", "ghidra", "--detail", "complete", "--json"])
+                print("  ---- pseudo", r, flush=True)
+                print(dd.stdout[:16000], flush=True)
+
 

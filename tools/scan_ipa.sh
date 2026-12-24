@@ -27,6 +27,25 @@ for i in z.infolist():
     print(d[:3000].decode("utf-8", "replace"))
 PY
 
+echo "=== welcome.zip ==="
+python3 - <<'PY'
+import zipfile, io
+z = zipfile.ZipFile("ipa/Zen-v1.2.ipa")
+d = z.read("Payload/ZENInjector.app/welcome.zip")
+print("welcome.zip size", len(d))
+w = zipfile.ZipFile(io.BytesIO(d))
+for i in w.infolist():
+    print("  ", i.file_size, i.filename)
+for i in w.infolist():
+    if i.file_size < 4000:
+        data = w.read(i.filename)
+        try:
+            print("----", i.filename)
+            print(data.decode("utf-8", "replace")[:1500])
+        except Exception:
+            pass
+PY
+
 echo "=== aim-ish strings in every file ==="
 python3 - <<'PY'
 import zipfile, re
