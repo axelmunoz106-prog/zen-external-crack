@@ -5,6 +5,9 @@ on:
   push:
     branches: [main]
 
+permissions:
+  contents: write
+
 jobs:
   scan:
     runs-on: ubuntu-latest
@@ -12,3 +15,11 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - run: bash tools/scan_ipa.sh
+      - name: Commit scan
+        run: |
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git config user.name "github-actions[bot]"
+          git add out/scan_ipa.txt
+          git commit -m "Add IPA scan output [skip ci]" || true
+          git pull --rebase || true
+          git push || true

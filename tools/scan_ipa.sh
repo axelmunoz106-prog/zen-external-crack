@@ -1,6 +1,7 @@
 #!/usr/bin/env bash
 set -uo pipefail
-
+mkdir -p out
+{
 echo "=== IPA listing ==="
 python3 - <<'PY'
 import zipfile
@@ -11,10 +12,10 @@ PY
 
 echo "=== text resources ==="
 python3 - <<'PY'
-import zipfile, re
+import zipfile
 z = zipfile.ZipFile("ipa/Zen-v1.2.ipa")
 for i in z.infolist():
-    if i.file_size == 0 or i.file_size > 600000:
+    if i.file_size == 0 or i.file_size > 200000:
         continue
     low = i.filename.lower()
     if low.endswith((".png", ".jpg", ".jpeg", ".mp3", ".wav", ".car", ".nib", ".tbd", ".a")):
@@ -30,7 +31,7 @@ echo "=== aim-ish strings in every file ==="
 python3 - <<'PY'
 import zipfile, re
 z = zipfile.ZipFile("ipa/Zen-v1.2.ipa")
-kw = re.compile(rb"(?i)(aim|slot|contentcache|ffth|ffmax|subpath|directpath|selectaim|v2|pack|cheat|mod|json)")
+kw = re.compile(rb"(?i)(aim|slot|contentcache|ffth|ffmax|subpath|directpath|selectaim|v2|pack|cheat|json|asset)")
 for i in z.infolist():
     if i.file_size == 0 or i.file_size > 4000000:
         continue
@@ -43,6 +44,9 @@ for i in z.infolist():
             seen.add(s)
             hits.append(s)
     print(f"=== {i.filename} hits={len(hits)}")
-    for h in hits[:250]:
+    for h in hits[:400]:
         print("  ", h[:240])
 PY
+} > out/scan_ipa.txt 2>&1
+head -c 25000 out/scan_ipa.txt
+echo "...(full in out/scan_ipa.txt)"
