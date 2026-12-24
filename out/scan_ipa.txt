@@ -1,0 +1,592 @@
+=== IPA listing ===
+   253341 Payload/ZENInjector.app/welcome.zip
+   330318 Payload/ZENInjector.app/Welcome_Baby.wav
+    33297 Payload/ZENInjector.app/ZenLogo.jpeg
+   304524 Payload/ZENInjector.app/slot1.wav
+   345096 Payload/ZENInjector.app/ok/extra.wav
+   330318 Payload/ZENInjector.app/ok/login.wav
+   810318 Payload/ZENInjector.app/ok/activate.wav
+   304524 Payload/ZENInjector.app/ok/option1.wav
+     6070 Payload/ZENInjector.app/_CodeSignature/CodeResources
+     1804 Payload/ZENInjector.app/LaunchScreen.storyboard
+   166984 Payload/ZENInjector.app/jester_notif.mp3
+       61 Payload/ZENInjector.app/SignedByEsign
+   330318 Payload/ZENInjector.app/welcome.wav
+     2270 Payload/ZENInjector.app/Info.plist
+   971200 Payload/ZENInjector.app/ZENInjector
+   810318 Payload/ZENInjector.app/activate.wav
+   345096 Payload/ZENInjector.app/remove.wav
+   304524 Payload/ZENInjector.app/option1.wav
+=== text resources ===
+---- Payload/ZENInjector.app/_CodeSignature/CodeResources 6070
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+	<key>files</key>
+	<dict>
+		<key>Info.plist</key>
+		<data>
+		sY/FD1ojpofeeKeUO4nzv8Q6gPs=
+		</data>
+		<key>LaunchScreen.storyboard</key>
+		<data>
+		ZW+7fgi8O4eTGMaroZ6icF/q4+4=
+		</data>
+		<key>SignedByEsign</key>
+		<data>
+		2Kh2j93606gnpedlrHVB7ZTqvWo=
+		</data>
+		<key>Welcome_Baby.wav</key>
+		<data>
+		UjNqobcm3liqtI5xXbu+2Q7cwDw=
+		</data>
+		<key>ZenLogo.jpeg</key>
+		<data>
+		9ltq/GX75lin2T559IfgQWvuZJI=
+		</data>
+		<key>activate.wav</key>
+		<data>
+		TtYDa5OLD/W385uu5iArb4dykGk=
+		</data>
+		<key>jester_notif.mp3</key>
+		<data>
+		c4xSeL2HhjnJRNHfzw6QEAbUpSw=
+		</data>
+		<key>ok/activate.wav</key>
+		<data>
+		TtYDa5OLD/W385uu5iArb4dykGk=
+		</data>
+		<key>ok/extra.wav</key>
+		<data>
+		nDpc/gAKpw5RijvB/CDlaYD+OC4=
+		</data>
+		<key>ok/login.wav</key>
+		<data>
+		UjNqobcm3liqtI5xXbu+2Q7cwDw=
+		</data>
+		<key>ok/option1.wav</key>
+		<data>
+		T6INZNB3meDFREghxGOLrVEHfVE=
+		</data>
+		<key>option1.wav</key>
+		<data>
+		T6INZNB3meDFREghxGOLrVEHfVE=
+		</data>
+		<key>remove.wav</key>
+		<data>
+		nDpc/gAKpw5RijvB/CDlaYD+OC4=
+		</data>
+		<key>slot1.wav</key>
+		<data>
+		T6INZNB3meDFREghxGOLrVEHfVE=
+		</data>
+		<key>welcome.wav</key>
+		<data>
+		UjNqobcm3liqtI5xXbu+2Q7cwDw=
+		</data>
+		<key>welcome.zip</key>
+		<data>
+		6Xohy/FzQadzMkpFmwZ43u2V3x8=
+		</data>
+	</dict>
+	<key>files2</key>
+	<dict>
+		<key>LaunchScreen.storyboard</key>
+		<dict>
+			<key>hash</key>
+			<data>
+			ZW+7fgi8O4eTGMaroZ6icF/q4+4=
+			</data>
+			<key>hash2</key>
+			<data>
+			UKOox5Zi6nURJTE6FKLU0KRsmjnOSWQG0ocBd0b887A=
+			</data>
+		</dict>
+		<key>SignedByEsign</key>
+		<dict>
+			<key>hash</key>
+			<data>
+			2Kh2j93606gnpedlrHVB7ZTqvWo=
+			</data>
+			<key>hash2</key>
+			<data>
+			Bj6LsjWe74UB4viq1FOQ3dJVt3yB+9PDUQOwRGezWZI=
+			</data>
+		</dict>
+		<key>Welcome_Baby.wav</key>
+		<dict>
+			<key>hash</key>
+			<data>
+			UjNqobcm3liqtI5xXbu+2Q7cwDw=
+			</data>
+			<key>hash2</key>
+			<data>
+			Ln2TSlKRL7t7Nri4RG43n62mhSFgLcYAA2jJZP2c2SQ=
+			</data>
+		</dict>
+		<key>ZenLogo.jpeg</key>
+		<dict>
+			<key>hash</key>
+			<data>
+			9ltq/GX75lin2T559IfgQWvuZJI=
+			</data>
+			<key>hash2</key>
+			<data>
+			yBYB+09julyfAEvxgkOmfT2WTNCJcbkIxqUJPCXXymw=
+			</data>
+		</dict>
+		<key>activate.wav</key>
+		<dict>
+			<key>hash</key>
+			<data>
+			TtYDa5OLD/W385uu5iArb4dykGk=
+			</data>
+			<key>hash2</key>
+			<data>
+			nq+ohb15kLfmFZIUHqEpmbcSen7HuxrmDo4dBVnTCY4=
+			</data>
+		</dict>
+		<key>jester_notif.mp3</key>
+		<dict>
+			<key>hash</key>
+			<data>
+			c4xSeL2HhjnJRNHfzw6QEAbUpSw=
+			</data>
+			<key>hash2</key>
+			<data>
+			baCkUg0tT8FSKBCvTcWZIxlPDt4Q1YVP9htmiHVeqmc=
+			</data>
+		</dict>
+		<key>ok/activate.wav</key>
+		<dict>
+			<key>hash</key>
+			<data>
+			TtYDa5OLD/W385uu5iArb4dykGk=
+			</data>
+			<key>hash2</key>
+			<data>
+			nq+ohb15kLfmFZIUHqEpmbcSen7HuxrmDo4dBVnTCY4=
+			</data>
+		</dict>
+		<key>ok/extra.wav</key>
+		<dict>
+			<key>hash</key>
+			<data>
+			nDpc
+---- Payload/ZENInjector.app/LaunchScreen.storyboard 1804
+<?xml version="1.0" encoding="UTF-8"?>
+<document type="com.apple.InterfaceBuilder3.CocoaTouch.Storyboard.XIB" version="3.0"
+    toolsVersion="21701" targetRuntime="AppleCocoa Touch"
+    propertyAccessControl="none" useAutolayout="YES" launchScreen="YES"
+    useTraitCollections="YES" useSafeAreas="YES" colorMatched="YES"
+    initialViewController="01J-lp-oVM">
+    <device id="retina6_12" orientation="portrait" appearance="light"/>
+    <dependencies>
+        <deployment identifier="iOS"/>
+        <plugIn identifier="com.apple.InterfaceBuilder.IBCocoaTouchPlugin" version="21678"/>
+        <capability name="Safe area layout guides" minToolsVersion="9.0"/>
+        <capability name="documents saved in the Xcode 8 format" minToolsVersion="8.0"/>
+    </dependencies>
+    <scenes>
+        <scene sceneID="EHf-IW-A2E">
+            <objects>
+                <viewController id="01J-lp-oVM" sceneMemberID="viewController">
+                    <view key="view" contentMode="scaleToFill" id="Ze5-6b-2t3">
+                        <rect key="frame" x="0.0" y="0.0" width="393" height="852"/>
+                        <autoresizingMask key="autoresizingMask" widthSizable="YES" heightSizable="YES"/>
+                        <color key="backgroundColor" red="0.039" green="0.047" blue="0.098" alpha="1"
+                            colorSpace="custom" customColorSpace="sRGB"/>
+                        <viewLayoutGuide key="safeAreaLayoutGuide" id="Bcu-3y-fUS"/>
+                    </view>
+                </viewController>
+                <placeholder placeholderIdentifier="IBFirstResponder" id="iYj-Kq-Ea1"
+                    userLabel="First Responder" sceneMemberID="firstResponder"/>
+            </objects>
+            <point key="canvasLocation" x="53" y="375"/>
+        </scene>
+    </scenes>
+</document>
+---- Payload/ZENInjector.app/SignedByEsign 61
+Signed By Esign
+使用轻松签签名
+https://esign.yyyue.xyz
+---- Payload/ZENInjector.app/Info.plist 2270
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+	<key>BGTaskSchedulerPermittedIdentifiers</key>
+	<array>
+		<string>com.zen.proxy.refresh</string>
+	</array>
+	<key>CFBundleDisplayName</key>
+	<string>Zen</string>
+	<key>CFBundleExecutable</key>
+	<string>ZENInjector</string>
+	<key>CFBundleIconFiles</key>
+	<array>
+		<string>ZenLogo.jpeg</string>
+	</array>
+	<key>CFBundleIcons</key>
+	<dict>
+		<key>CFBundlePrimaryIcon</key>
+		<dict>
+			<key>CFBundleIconFiles</key>
+			<array>
+				<string>ZenLogo.jpeg</string>
+			</array>
+			<key>CFBundleIconName</key>
+			<string>ZenLogo.jpeg</string>
+		</dict>
+	</dict>
+	<key>CFBundleIcons~ipad</key>
+	<dict>
+		<key>CFBundlePrimaryIcon</key>
+		<dict>
+			<key>CFBundleIconFiles</key>
+			<array>
+				<string>ZenLogo.jpeg</string>
+			</array>
+			<key>CFBundleIconName</key>
+			<string>ZenLogo.jpeg</string>
+		</dict>
+	</dict>
+	<key>CFBundleIdentifier</key>
+	<string>com.zen.shafay</string>
+	<key>CFBundleName</key>
+	<string>Zen</string>
+	<key>CFBundlePackageType</key>
+	<string>APPL</string>
+	<key>CFBundleShortVersionString</key>
+	<string>v1.2</string>
+	<key>CFBundleVersion</key>
+	<string>2.0</string>
+	<key>LSApplicationQueriesSchemes</key>
+	<array>
+		<string>filza</string>
+		<string>wqfiles</string>
+		<string>esign</string>
+		<string>gbox</string>
+		<string>trollstore</string>
+		<string>scarlet</string>
+		<string>feather</string>
+		<string>ksign</string>
+	</array>
+	<key>LSRequiresIPhoneOS</key>
+	<true/>
+	<key>LSSupportsOpeningDocumentsInPlace</key>
+	<true/>
+	<key>MinimumOSVersion</key>
+	<string>10.0</string>
+	<key>NSAppTransportSecurity</key>
+	<dict>
+		<key>NSAllowsArbitraryLoads</key>
+		<true/>
+	</dict>
+	<key>UIBackgroundModes</key>
+	<array>
+		<string>fetch</string>
+	</array>
+	<key>UIFileSharingEnabled</key>
+	<true/>
+	<key>UILaunchStoryboardName</key>
+	<string>LaunchScreen</string>
+	<key>UIRequiredDeviceCapabilities</key>
+	<array>
+		<string>arm64</string>
+	</array>
+	<key>UIRequiresFullScreen</key>
+	<true/>
+	<key>UISupportedInterfaceOrientations</key>
+	<array>
+		<string>UIInterfaceOrientationPortrait</string>
+	</array>
+	<key>UIViewControllerBasedStatusBarAppearance</key>
+	<true/>
+</dict>
+</plist>
+
+=== aim-ish strings in every file ===
+=== Payload/ZENInjector.app/welcome.zip hits=3
+   V2WA)j3
+   ev2?3~
+   bV2s
+=== Payload/ZENInjector.app/Welcome_Baby.wav hits=1
+   5"4V2
+=== Payload/ZENInjector.app/ZenLogo.jpeg hits=0
+=== Payload/ZENInjector.app/slot1.wav hits=0
+=== Payload/ZENInjector.app/ok/extra.wav hits=0
+=== Payload/ZENInjector.app/ok/login.wav hits=1
+   5"4V2
+=== Payload/ZENInjector.app/ok/activate.wav hits=1
+   0G4v2
+=== Payload/ZENInjector.app/ok/option1.wav hits=0
+=== Payload/ZENInjector.app/_CodeSignature/CodeResources hits=1
+   <key>slot1.wav</key>
+=== Payload/ZENInjector.app/LaunchScreen.storyboard hits=0
+=== Payload/ZENInjector.app/jester_notif.mp3 hits=8
+   Njumdjson
+   ~json{"@context":"https://schema.org","@type":"CreativeWork","author":[{"@type":"Organization","name":"Eleven Labs Inc."}]}
+   c2pa.actions.v2
+   c2pa.claim.v2
+   jinstanceIDx,xmp:iid:81576e2b-3173-4ac3-bb69-e4f89bffdb11tclaim_generator_info
+   curlx*self#jumbf=c2pa.assertions/c2pa.actions.v2dhashX 
+   AImo
+   v2(P
+=== Payload/ZENInjector.app/SignedByEsign hits=0
+=== Payload/ZENInjector.app/welcome.wav hits=1
+   5"4V2
+=== Payload/ZENInjector.app/Info.plist hits=1
+   <key>CFBundlePackageType</key>
+=== Payload/ZENInjector.app/ZENInjector hits=246
+   v20@?0B8@"NSError"12
+   v24@0:8@16
+   v24@0:8@"UIApplication"16
+   v24@0:8@"UIWindow"16
+   v24@0:8@?16
+   WQScanSlot
+   v24@0:8d16
+   v24@0:8Q16
+   v20@?0@"NSString"8i16
+   v28@0:8B16Q20
+   v24@0:8@?<v@?@"NSArray"@"NSError">16
+   Documents/contentcache
+   com.apple.AppleCashStickerPackHost
+   zen_session_key_v2
+   zen_session_token_v2
+   zen_session_enc_key_v2
+   Ab slot dubara ON karo.
+   Slot
+   ffthPath
+   ffmaxPath
+   subPath
+   directPath
+   option1Slots
+   option2Slots
+   option3Slots
+   option4Slots
+   option5Slots
+   %@/slot-cover/3/%ld
+   FFMAX
+   FFTH
+   ZENSavedContainerV2_com.dts.freefireth
+   ZENSavedContainerV2_com.dts.freefiremax
+   ZENSavedContainerV2_
+   v24@?0Q8Q16
+   application/json
+   [ZEN] Usage ping JSON encoding failed: %@
+   v24@?0@"ZENConfig"8@"NSError"16
+   %@/slot-file/%ld/%ld
+   assetindexer
+   Set FFTH/FFMAX path in bot
+   localConfig.json
+   Set FFTH or FFMAX path in bot
+   AIMs
+   INJECTION SLOTS
+   1. Turn ON desired Aimbot slot.
+   4. Turn OFF slot anytime to restore original file.
+   jester_slot_snd_%ld_%ld.%@
+   jester_slot_snd_url_%ld_%ld
+   com.dts.freefiremax/Documents/contentcache
+   com.dts.freefireth/Documents/contentcache
+   Documents/contentcache/Compulsory/ios/gameassetbundles/avatar
+   %@_opt%ld_slot%ld
+   ZENSlot
+   ZENSlotCell
+   v24@0:8@"UIDocumentPickerViewController"16
+   v20@0:8B16
+   v24@0:8q16
+   v24@0:8@"UITextField"16
+   v28@0:8@16B24
+   v24@0:8@"UIScrollView"16
+   v28@0:8@"UIScrollView"16B24
+   v24@0:8@"UITableView"16
+   JSONObjectWithData:options:error:
+   slotId
+   setSlotId:
+   setFfthPath:
+   setFfmaxPath:
+   setSubPath:
+   setDirectPath:
+   _slotId
+   _ffthPath
+   _ffmaxPath
+   _subPath
+   _directPath
+   Tq,V_slotId
+   T@"NSString",&,V_ffthPath
+   T@"NSString",&,V_ffmaxPath
+   T@"NSString",&,V_subPath
+   T@"NSString",&,V_directPath
+   setRm1ffth:
+   setRm1ffmax:
+   setRm2ffth:
+   setRm2ffmax:
+   slotFrom:
+   rm1ffth
+   rm1ffmax
+   rm2ffth
+   rm2ffmax
+   _rm1ffth
+   _rm1ffmax
+   _rm2ffth
+   _rm2ffmax
+   T@"NSString",&,V_rm1ffth
+   T@"NSString",&,V_rm1ffmax
+   T@"NSString",&,V_rm2ffth
+   T@"NSString",&,V_rm2ffmax
+   _aimIcon
+   dataWithJSONObject:options:error:
+   refreshAimNote
+   currentSlots
+   targetPathForSubPath:gameMode:
+   _OBJC_CLASS_$_NSJSONSerialization
+   _objc_unsafeClaimAutoreleasedReturnValue
+   _wq_scan_slot.once
+   _wq_scan_slot.slots
+   -[WQScanSlot demand]
+   -[WQScanSlot setDemand:]
+   -[WQScanSlot scan]
+   -[WQScanSlot setScan:]
+   -[WQScanSlot at]
+   -[WQScanSlot setAt:]
+   -[WQScanSlot group]
+   -[WQScanSlot setGroup:]
+   -[WQScanSlot box]
+   -[WQScanSlot setBox:]
+   -[WQScanSlot generation]
+   -[WQScanSlot setGeneration:]
+   -[WQScanSlot previous]
+   -[WQScanSlot setPrevious:]
+   -[WQScanSlot .cxx_destruct]
+   ___wq_scan_slot_block_invoke
+   __OBJC_METACLASS_RO_$_WQScanSlot
+   __OBJC_$_INSTANCE_METHODS_WQScanSlot
+   __OBJC_$_INSTANCE_VARIABLES_WQScanSlot
+   __OBJC_$_PROP_LIST_WQScanSlot
+   __OBJC_CLASS_RO_$_WQScanSlot
+   -[ZENSlot slotId]
+   -[ZENSlot setSlotId:]
+   -[ZENSlot name]
+   -[ZENSlot setName:]
+   -[ZENSlot desc]
+   -[ZENSlot setDesc:]
+   -[ZENSlot fileUrl]
+   -[ZENSlot setFileUrl:]
+   -[ZENSlot fileName]
+   -[ZENSlot setFileName:]
+   -[ZENSlot imageUrl]
+   -[ZENSlot setImageUrl:]
+   -[ZENSlot soundUrl]
+   -[ZENSlot setSoundUrl:]
+   -[ZENSlot tier]
+   -[ZENSlot setTier:]
+   -[ZENSlot ffthPath]
+   -[ZENSlot setFfthPath:]
+   -[ZENSlot ffmaxPath]
+   -[ZENSlot setFfmaxPath:]
+   -[ZENSlot subPath]
+   -[ZENSlot setSubPath:]
+   -[ZENSlot directPath]
+   -[ZENSlot setDirectPath:]
+   -[ZENSlot locked]
+   -[ZENSlot setLocked:]
+   -[ZENSlot .cxx_destruct]
+   +[ZENConfig slotFrom:]
+   -[ZENConfig rm1ffth]
+   -[ZENConfig setRm1ffth:]
+   -[ZENConfig rm1ffmax]
+   -[ZENConfig setRm1ffmax:]
+   -[ZENConfig rm2ffth]
+   -[ZENConfig setRm2ffth:]
+   -[ZENConfig rm2ffmax]
+   -[ZENConfig setRm2ffmax:]
+   -[ZENSlotCell initWithStyle:reuseIdentifier:]
+   -[ZENSlotCell configure:idx:]
+   -[ZENSlotCell setStatus:color:]
+   -[ZENSlotCell injectTap:]
+   -[ZENSlotCell swCh:]
+   -[ZENSlotCell onToggle]
+   -[ZENSlotCell setOnToggle:]
+   -[ZENSlotCell injectBtn]
+   -[ZENSlotCell setInjectBtn:]
+   -[ZENSlotCell sw]
+   -[ZENSlotCell setSw:]
+   -[ZENSlotCell statusLbl]
+   -[ZENSlotCell setStatusLbl:]
+   -[ZENSlotCell .cxx_destruct]
+   _ZENStopSlotSounds
+   -[ZENMainVC currentSlots]
+   -[ZENMainVC targetPathForSubPath:gameMode:]
+   _ZENPlaySlotSound
+   ___ZENPlaySlotSound_block_invoke
+   _ZENRestoreOriginalFilesForSlot
+   -[ZENMainVC refreshAimNote]
+   ___ZENStopSlotSounds_block_invoke
+   ___ZENPlaySlotSound_block_invoke_2
+   ___ZENPlaySlotSound_block_invoke_3
+   __OBJC_METACLASS_RO_$_ZENSlot
+   __OBJC_$_INSTANCE_METHODS_ZENSlot
+   __OBJC_$_INSTANCE_VARIABLES_ZENSlot
+   __OBJC_$_PROP_LIST_ZENSlot
+   __OBJC_CLASS_RO_$_ZENSlot
+   __OBJC_CLASS_RO_$_ZENSlotCell
+   __OBJC_METACLASS_RO_$_ZENSlotCell
+   __OBJC_$_INSTANCE_METHODS_ZENSlotCell
+   __OBJC_$_INSTANCE_VARIABLES_ZENSlotCell
+   __OBJC_$_PROP_LIST_ZENSlotCell
+   ___block_descriptor_32_e20_v20
+   _OBJC_METACLASS_$_WQScanSlot
+   _OBJC_CLASS_$_WQScanSlot
+   _OBJC_IVAR_$_WQScanSlot._demand
+   _OBJC_IVAR_$_WQScanSlot._scan
+   _OBJC_IVAR_$_WQScanSlot._at
+   _OBJC_IVAR_$_WQScanSlot._group
+   _OBJC_IVAR_$_WQScanSlot._box
+   _OBJC_IVAR_$_WQScanSlot._generation
+   _OBJC_IVAR_$_WQScanSlot._previous
+   ___block_descriptor_48_e8_32r40r_e21_v20
+   ___block_descriptor_224_e8_32s40r48r56r_e11_v24
+   ___block_descriptor_40_e8_32s_e31_v24
+   ___block_descriptor_48_e8_32s40r_e31_v24
+   ___block_descriptor_40_e8_32bs_e20_v20
+   ___block_descriptor_64_e8_32s40s48s56s_e31_v24
+   _OBJC_METACLASS_$_ZENSlot
+   _OBJC_CLASS_$_ZENSlot
+   _OBJC_CLASS_$_ZENSlotCell
+   _OBJC_METACLASS_$_ZENSlotCell
+   _OBJC_IVAR_$_ZENSlot._locked
+   _OBJC_IVAR_$_ZENSlot._slotId
+   _OBJC_IVAR_$_ZENSlot._name
+   _OBJC_IVAR_$_ZENSlot._desc
+   _OBJC_IVAR_$_ZENSlot._fileUrl
+   _OBJC_IVAR_$_ZENSlot._fileName
+   _OBJC_IVAR_$_ZENSlot._imageUrl
+   _OBJC_IVAR_$_ZENSlot._soundUrl
+   _OBJC_IVAR_$_ZENSlot._tier
+   _OBJC_IVAR_$_ZENSlot._ffthPath
+   _OBJC_IVAR_$_ZENSlot._ffmaxPath
+   _OBJC_IVAR_$_ZENSlot._subPath
+   _OBJC_IVAR_$_ZENSlot._directPath
+   _OBJC_IVAR_$_ZENConfig._rm1ffth
+   _OBJC_IVAR_$_ZENConfig._rm1ffmax
+   _OBJC_IVAR_$_ZENConfig._rm2ffth
+   _OBJC_IVAR_$_ZENConfig._rm2ffmax
+   _OBJC_IVAR_$_ZENSlotCell._card
+   _OBJC_IVAR_$_ZENSlotCell._accentStrip
+   _OBJC_IVAR_$_ZENSlotCell._numBadge
+   _OBJC_IVAR_$_ZENSlotCell._num
+   _OBJC_IVAR_$_ZENSlotCell._aimIcon
+   _OBJC_IVAR_$_ZENSlotCell._name
+   _OBJC_IVAR_$_ZENSlotCell._desc
+   _OBJC_IVAR_$_ZENSlotCell._onToggle
+   _OBJC_IVAR_$_ZENSlotCell._injectBtn
+   _OBJC_IVAR_$_ZENSlotCell._sw
+   _OBJC_IVAR_$_ZENSlotCell._statusLbl
+   <string>packet-tunnel-provider</string>
+   packet-tunnel-provider
+=== Payload/ZENInjector.app/activate.wav hits=1
+   0G4v2
+=== Payload/ZENInjector.app/remove.wav hits=0
+=== Payload/ZENInjector.app/option1.wav hits=0
