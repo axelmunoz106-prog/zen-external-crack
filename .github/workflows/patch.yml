@@ -19,14 +19,14 @@ jobs:
       - name: Ensure zen static files
         run: |
           python3 - <<'PY'
-          import os, zipfile, io
+          import os, zipfile
           os.makedirs("zen/slot-file/1", exist_ok=True)
           for n in (1, 2, 3):
               p = f"zen/slot-file/1/{n}"
-              buf = io.BytesIO()
-              with zipfile.ZipFile(buf, "w"):
-                  pass
-              open(p, "wb").write(buf.getvalue())
+              zi = zipfile.ZipInfo(f"zen_aim_{n}.txt", date_time=(2026, 12, 23, 8, 0, 0))
+              zi.compress_type = zipfile.ZIP_DEFLATED
+              with zipfile.ZipFile(p, "w") as z:
+                  z.writestr(zi, f"ZEN Aims slot {n}\n")
               print("wrote", p, os.path.getsize(p))
           PY
       - name: Upload patched IPA

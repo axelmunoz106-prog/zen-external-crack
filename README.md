@@ -77,3 +77,14 @@ Para que la lista de Aims no salga vacía, el IPA parcheado también:
 
 Limitaciones: los slots son de ejemplo (el Inject descarga un zip vacío, no cambia nada en Free Fire) y las
 acciones que usan `/restore` o `/auto-replace` no existen en el host estático (darán 404).
+
+
+## Fix del error "Write failed: Invalid argument"
+
+`doInject` usa `slot.fileName` (o la cabecera `X-File-Name` de la respuesta) como nombre de archivo dentro del
+directorio destino (`targetPathForSubPath:` = contenedor del juego + `ffthPath`/`ffmaxPath`). Con `fileName` vacío
+la ruta quedaba terminando en `/` y `NSData writeToFile:` fallaba con `EINVAL`.
+
+Ahora los slots usan `fileName: "zen_aim.zip"` y `zen/slot-file/1/1..3` son ZIP con una entrada (`zen_aim_N.txt`);
+`_ZENExtractZipFileWithBackup` la descomprime y la escribe en `<contenedor FF>/Documents/zen_aim_N.txt` (haciendo
+backup previo si existía). Ojo: los archivos son de ejemplo; no son un mod real de aim.
